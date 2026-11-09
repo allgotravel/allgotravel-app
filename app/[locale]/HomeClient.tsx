@@ -362,7 +362,14 @@ export default function HomeClient() {
               <p style={{ maxWidth: 280 }}>{t('footTagline')}</p>
             </div>
             <div><h4>{t('footExplore')}</h4><a href="#guias">{t('footLinkGuides')}</a><a href="#historia">{t('footLinkStory')}</a><a href="#faq">{t('footLinkFaq')}</a></div>
-            <div><h4>{t('footResources')}</h4><a href="https://ig.me/m/allgotravelapp" target="_blank" rel="noopener">{t('footLinkContact')}</a></div>
+            <div><h4>{t('footResources')}</h4>
+              {/* SEO: enlaces internos para que Google descubra y rastree estas páginas */}
+              <a href="/perro.html">{locale === 'en' ? 'Service dog guide' : 'Guía perro de servicio'}</a>
+              <a href="/turismo.html">Turismo Sin Fronteras</a>
+              <a href="/mexico.html">{locale === 'en' ? 'Dog travel US ⇄ Mexico' : 'Viajar con tu perro EE. UU. ⇄ México'}</a>
+              <a href="/kit.html">{locale === 'en' ? 'Pre-flight review' : 'Revisión Pre-Vuelo'}</a>
+              <a href={`/${locale}/nosotros`}>{locale === 'en' ? 'About us' : 'Quiénes somos'}</a>
+              <a href="https://ig.me/m/allgotravelapp" target="_blank" rel="noopener">{t('footLinkContact')}</a></div>
             <div><h4>{t('footCommunity')}</h4><a href="https://instagram.com/allgotravelapp" target="_blank" rel="noopener">Instagram @allgotravelapp</a></div>
           </div>
           <div className="legal">{t('footLegal')}</div>
