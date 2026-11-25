@@ -246,7 +246,7 @@ const privacyEs: LegalDoc = {
       'Meta (Facebook/Instagram) y Microsoft Clarity: solo en páginas públicas de venta, para medir anuncios y visitas. Nunca con datos de salud.',
     ] },
     { h: '9. Dónde se guardan y cómo se protegen', p: [
-      'Tus datos se guardan en servidores de Supabase y Vercel, que pueden estar en Estados Unidos u otros países. Cada persona solo puede ver y cambiar sus propios datos (reglas de acceso en la base de datos). La bóveda es privada y sus archivos se abren con enlaces temporales. Ningún sistema es 100% seguro: si ocurre una filtración que te afecte, te avisaremos según la ley.',
+      'Tus datos se guardan en servidores de Supabase y Vercel, que pueden estar en Estados Unidos u otros países. Cada persona solo puede ver y cambiar sus propios datos (reglas de acceso en la base de datos). La bóveda es privada y sus archivos se abren con enlaces temporales. Ningún sistema es 100% seguro: si ocurre una filtración o un uso no autorizado de tus datos de salud, te avisaremos sin demora y a más tardar en 60 días, como pide la regla de la FTC sobre apps de salud (Health Breach Notification Rule).',
     ] },
     { h: '10. Cuánto tiempo los guardamos', ul: [
       'Cuenta, perfil, bóveda y conversaciones con Alli: mientras tu cuenta exista. Si la borras, se eliminan de inmediato de la app; las copias de seguridad se borran en su ciclo normal.',
@@ -257,7 +257,7 @@ const privacyEs: LegalDoc = {
       'Ver y corregir tus datos: desde tu Perfil, cuando quieras.',
       `Borrar tu cuenta y tus datos: desde Perfil → «Borrar mi cuenta». Se borran tu cuenta, tu perfil, tus documentos de la bóveda y tus conversaciones. También puedes pedirlo a ${EMAIL} desde el correo de tu cuenta.`,
       'Apagar la tarjeta pública, retirar tu permiso para datos de salud o darte de baja de los correos, cuando quieras.',
-      `Pedirnos una copia de tus datos u otros derechos que te dé la ley de tu país: escríbenos a ${EMAIL}. Respondemos en un máximo de 30 días.`,
+      `Pedirnos una copia de tus datos u otros derechos que te dé la ley de tu estado o país (por ejemplo, la ley My Health My Data del estado de Washington): escríbenos a ${EMAIL}. Respondemos en un máximo de 30 días.`,
     ] },
     { h: '12. Menores de edad', p: [
       'AllGo Travel App es para personas de 18 años o más. Una madre, padre o tutor puede cargar datos de sus hijos dentro de su perfil familiar, bajo su responsabilidad. Si crees que un menor nos dio datos sin permiso, escríbenos y los borramos.',
@@ -327,7 +327,7 @@ const privacyEn: LegalDoc = {
       'Meta (Facebook/Instagram) and Microsoft Clarity: only on public sales pages, to measure ads and visits. Never with health data.',
     ] },
     { h: '9. Where it is stored and how it is protected', p: [
-      'Your data is stored on Supabase and Vercel servers, which may be in the United States or other countries. Each person can only see and change their own data (access rules in the database). The vault is private and its files open with temporary links. No system is 100% secure: if a breach affects you, we will notify you as the law requires.',
+      'Your data is stored on Supabase and Vercel servers, which may be in the United States or other countries. Each person can only see and change their own data (access rules in the database). The vault is private and its files open with temporary links. No system is 100% secure: if a breach or unauthorized disclosure of your health data occurs, we will notify you without unreasonable delay and no later than 60 days, as required by the FTC Health Breach Notification Rule.',
     ] },
     { h: '10. How long we keep it', ul: [
       'Account, profile, vault and Alli conversations: while your account exists. If you delete it, they are removed from the app right away; backups are erased in their normal cycle.',
