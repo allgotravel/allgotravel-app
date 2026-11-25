@@ -75,22 +75,28 @@ export default function ChatWidget({ userId }: ChatWidgetProps) {
   const [conversationId, setConversationId] = useState<string | undefined>()
   const [isListening, setIsListening] = useState(false)
   const [micHint, setMicHint] = useState<'' | 'keyboard' | 'denied'>('')
-  const [ttsSupported] = useState(() => typeof window !== 'undefined' && 'speechSynthesis' in window)
+  // Voz de Alli (Google, Chirp 3 HD Aoede) desde /api/tts. Si no hay clave en el servidor,
+  // Alli queda solo en texto: no se usa la voz robótica del navegador.
+  const [ttsSupported, setTtsSupported] = useState(false)
+  const [ttsLoading, setTtsLoading] = useState<number | null>(null)
+  const audioRef = useRef<HTMLAudioElement | null>(null)
   const [speakingIndex, setSpeakingIndex] = useState<number | null>(null)
-  // Bloqueo: sin membresía se muestra el panel con las guías y el Pack (no el Club).
+  // Bloqueo: sin plan se muestra el panel con los planes del app ($29/mes o $290/año).
   const [gate, setGate] = useState(false)
   const bottomRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const recognitionRef = useRef<SpeechRecognitionInstance | null>(null)
 
   useEffect(() => {
-    if (ttsSupported) {
-      // Precargar las voces (iOS/Chrome las cargan async)
-      window.speechSynthesis.getVoices()
-    }
-  }, [ttsSupported])
+    let alive = true
+    fetch('/api/tts')
+      .then(r => (r.ok ? r.json() : { enabled: false }))
+      .then((j: { enabled?: boolean }) => { if (alive) setTtsSupported(Boolean(j.enabled)) })
+      .catch(() => {})
+    return () => { alive = false }
+  }, [])
 
-  // Idioma para dictado y lectura: español de EE.UU./Latinoamérica (es-US) salvo que el
+  // Idioma para el dictado: español de EE.UU./Latinoamérica (es-US) salvo que el
   // navegador esté en español de España (es-ES). En inglés, en-US.
   function speechLang(): string {
     if (en) return 'en-US'
@@ -98,59 +104,50 @@ export default function ChatWidget({ userId }: ChatWidgetProps) {
     return nav.toLowerCase() === 'es-es' ? 'es-ES' : 'es-US'
   }
 
-  function pickBestVoice(lang: string): SpeechSynthesisVoice | null {
-    const voices = window.speechSynthesis.getVoices()
-    const norm = (l: string) => l.toLowerCase().replace('_', '-')
-    const want = norm(lang)
-    const prefix = want.slice(0, 2)
-    // Misma variante (es-US) → cualquier español latino (es-MX, es-419…) → cualquier español.
-    // Si no hay voz en ese idioma, null: el navegador elige según utterance.lang.
-    return (
-      voices.find(v => norm(v.lang) === want) ??
-      (prefix === 'es' ? voices.find(v => /^es-(mx|419|us|co|ar|cl|pe)/.test(norm(v.lang))) : undefined) ??
-      voices.find(v => norm(v.lang).startsWith(prefix)) ??
-      null
-    )
+  function stopAudio() {
+    const a = audioRef.current
+    if (a) {
+      a.pause()
+      if (a.src.startsWith('blob:')) URL.revokeObjectURL(a.src)
+      a.removeAttribute('src')
+    }
+    setSpeakingIndex(null)
   }
 
-  function speakText(text: string, index: number) {
+  async function speakText(text: string, index: number) {
     if (!ttsSupported) return
-    if (speakingIndex === index) {
-      window.speechSynthesis.cancel()
-      setSpeakingIndex(null)
+    if (speakingIndex === index || ttsLoading === index) {
+      stopAudio()
+      setTtsLoading(null)
       return
     }
-    window.speechSynthesis.cancel()
-    // Sin símbolos de formato ni emojis, para que la lectura suene natural
-    const clean = text
-      .replace(/\*\*(.*?)\*\*/g, '$1')
-      .replace(/\*(.*?)\*/g, '$1')
-      .replace(/#{1,3} /g, '')
-      .replace(/^\s*[-*] /gm, '')
-      .replace(/https?:\/\/\S+/g, '')
-      .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '')
-      // Pronunciación: la voz en español lee "Alli" como "allí"; se dice "Ali".
-      // Solo en lo hablado; en pantalla sigue "Alli".
-      .replace(/(?<![\p{L}\p{N}])alli(?![\p{L}\p{N}])/giu, 'Ali')
-    const utterance = new SpeechSynthesisUtterance(clean)
-    utterance.lang = speechLang()
-    utterance.rate = 0.95
-    utterance.pitch = 1
-    utterance.volume = 1
-    // Wait for voices to load (Chrome needs this)
-    const assignVoice = () => {
-      const voice = pickBestVoice(utterance.lang)
-      if (voice) utterance.voice = voice
+    stopAudio()
+    // El elemento de audio se crea dentro del toque (iPhone solo deja sonar audio iniciado por el usuario).
+    const audio = audioRef.current ?? new Audio()
+    audioRef.current = audio
+    setTtsLoading(index)
+    try {
+      const res = await fetch('/api/tts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text, locale }),
+      })
+      if (res.status === 503) {
+        setTtsSupported(false)
+        return
+      }
+      if (!res.ok) return
+      const blob = await res.blob()
+      audio.src = URL.createObjectURL(blob)
+      audio.onended = () => stopAudio()
+      audio.onerror = () => stopAudio()
+      setSpeakingIndex(index)
+      await audio.play()
+    } catch {
+      stopAudio()
+    } finally {
+      setTtsLoading(null)
     }
-    if (window.speechSynthesis.getVoices().length > 0) {
-      assignVoice()
-    } else {
-      window.speechSynthesis.addEventListener('voiceschanged', assignVoice, { once: true })
-    }
-    utterance.onstart = () => setSpeakingIndex(index)
-    utterance.onend = () => setSpeakingIndex(null)
-    utterance.onerror = () => setSpeakingIndex(null)
-    window.speechSynthesis.speak(utterance)
   }
 
   useEffect(() => {
@@ -163,10 +160,10 @@ export default function ChatWidget({ userId }: ChatWidgetProps) {
   // Al cerrar el chat se detienen la lectura y el micrófono.
   useEffect(() => {
     if (!open) {
-      if (ttsSupported) window.speechSynthesis.cancel()
+      audioRef.current?.pause()
       recognitionRef.current?.stop()
     }
-  }, [open, ttsSupported])
+  }, [open])
 
   function toggleListening() {
     if (isListening) {
@@ -255,19 +252,19 @@ export default function ChatWidget({ userId }: ChatWidgetProps) {
         if (res.status === 401) {
           note = en ? 'Log in to talk to Alli, your AI assistant.' : 'Inicia sesión para hablar con Alli, tu asistente con IA.'
         } else if (body.error === 'monthly_cap') {
-          // Tope de gasto del mes: se renueva el día 1. Sin acceso de pago, se muestran las guías y el Pack.
+          // Tope de gasto del mes: se renueva el día 1. Sin acceso de pago, se muestran los planes del app.
           const resets = body.resets_at
             ? new Date(body.resets_at).toLocaleDateString(en ? 'en-US' : 'es', { day: 'numeric', month: 'long', timeZone: 'UTC' })
             : ''
           const free = body.tier !== 'paid'
           note = en
-            ? `You've reached Alli's limit for this month.${resets ? ` It renews on ${resets}.` : ''}${free ? ' In the meantime, everything you need for your trip is in the guides:' : ''}`
-            : `Llegaste al límite de Alli de este mes.${resets ? ` Se renueva el ${resets}.` : ''}${free ? ' Mientras tanto, todo lo que necesitas para tu viaje está en las guías:' : ''}`
+            ? `You've reached Alli's limit for this month.${resets ? ` It renews on ${resets}.` : ''}${free ? ' To keep going, activate your AllGo Travel App plan:' : ''}`
+            : `Llegaste al límite de Alli de este mes.${resets ? ` Se renueva el ${resets}.` : ''}${free ? ' Para seguir, activa tu plan de AllGo Travel App:' : ''}`
           if (free) setGate(true)
         } else if (res.status === 429) {
           note = en ? "You've reached the question limit for now. Please try again in a while." : 'Llegaste al límite de preguntas por ahora. Intenta de nuevo en un rato.'
         } else {
-          note = en ? 'Detailed answers are part of your complete preparation:' : 'Las respuestas detalladas son parte de tu preparación completa:'
+          note = en ? 'Alli, your AI assistant, is part of your AllGo Travel App plan:' : 'Alli, tu asistente con IA, es parte de tu plan de AllGo Travel App:'
           setGate(true)
         }
         setMessages(prev => {
@@ -332,7 +329,7 @@ export default function ChatWidget({ userId }: ChatWidgetProps) {
     <>
       {/* Floating button */}
       <button
-        onClick={() => setOpen(o => !o)}
+        onClick={() => { if (open) stopAudio(); setOpen(o => !o) }}
         aria-label={open ? t('close') : t('open')}
         className="allgo-float allgo-glow fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full allgo-aurora ring-2 ring-white/40 text-white shadow-lg flex items-center justify-center text-2xl transition-transform active:scale-95"
       >
@@ -365,8 +362,8 @@ export default function ChatWidget({ userId }: ChatWidgetProps) {
                     aria-pressed={speakingIndex === -1}
                     className="flex min-h-[44px] items-center gap-1.5 rounded-full border border-gray-200 bg-white px-3 text-sm font-medium text-gray-600 hover:bg-blue-50 hover:text-blue-700"
                   >
-                    <span aria-hidden="true">{speakingIndex === -1 ? '⏹' : '🔊'}</span>
-                    {speakingIndex === -1 ? (en ? 'Stop' : 'Detener') : (en ? 'Listen' : 'Escuchar')}
+                    <span aria-hidden="true">{speakingIndex === -1 || ttsLoading === -1 ? '⏹' : '🔊'}</span>
+                    {ttsLoading === -1 ? (en ? 'Loading…' : 'Cargando…') : speakingIndex === -1 ? (en ? 'Stop' : 'Detener') : (en ? 'Listen' : 'Escuchar')}
                   </button>
                 )}
               </div>
@@ -407,8 +404,8 @@ export default function ChatWidget({ userId }: ChatWidgetProps) {
                           : 'text-gray-600 hover:text-blue-700 hover:bg-blue-50 border border-gray-200 bg-white'
                       }`}
                     >
-                      <span aria-hidden="true">{speakingIndex === i ? '⏹' : '🔊'}</span>
-                      {speakingIndex === i ? (en ? 'Stop' : 'Detener') : (en ? 'Listen' : 'Escuchar')}
+                      <span aria-hidden="true">{speakingIndex === i || ttsLoading === i ? '⏹' : '🔊'}</span>
+                      {ttsLoading === i ? (en ? 'Loading…' : 'Cargando…') : speakingIndex === i ? (en ? 'Stop' : 'Detener') : (en ? 'Listen' : 'Escuchar')}
                     </button>
                   )}
                 </div>

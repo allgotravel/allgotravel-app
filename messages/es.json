@@ -106,7 +106,7 @@
     "send": "Enviar",
     "empty": "¡Hola! Soy Alli, tu asistente con IA de AllGo Travel App 🌍 ¿Cómo te ayudo a preparar tu viaje?",
     "error": "Ocurrió un error. Por favor intenta de nuevo.",
-    "disclaimer": "Alli es una IA. Sus respuestas citan la fuente y la fecha de verificación."
+    "disclaimer": "Soy una IA y puedo equivocarme. Cito la fuente y la fecha: confirma lo importante con la fuente oficial. En una emergencia, llama al 911."
   },
   "destinations": {
     "title": "Destinos accesibles",
