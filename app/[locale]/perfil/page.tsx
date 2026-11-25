@@ -5,6 +5,9 @@ import ProfileForm from '@/components/profile/ProfileForm'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
 import { Link } from '@/i18n/navigation'
 import { Profile } from '@/types/profile'
+import DeleteAccount from '@/components/DeleteAccount'
+import LegalLinks from '@/components/LegalLinks'
+import { getLocale } from 'next-intl/server'
 
 function ProfileHeader() {
   const t = useTranslations('profile')
@@ -48,6 +51,7 @@ export default async function PerfilPage() {
   const supabase = await createSupabaseServer()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) redirect('/login')
+  const en = (await getLocale()) === 'en'
 
   const { data: profile } = await supabase
     .from('profiles')
@@ -96,6 +100,8 @@ export default async function PerfilPage() {
     <main className="min-h-screen bg-gradient-to-br from-blue-50 to-blue-100 py-10 px-4">
       <ProfileHeader />
       <ProfileForm profile={safeProfile} />
+      <DeleteAccount en={en} />
+      <LegalLinks en={en} className="max-w-2xl mx-auto mt-6 text-center" />
     </main>
   )
 }

@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation'
 import { hasPaidAccess } from '@/lib/access'
+import LegalLinks from '@/components/LegalLinks'
 import { useTranslations, useLocale } from 'next-intl'
 import { createSupabaseServer } from '@/lib/supabase-server'
 import { Link } from '@/i18n/navigation'
@@ -403,6 +404,8 @@ export default async function DashboardPage({
 
         {/* 8. Install PWA */}
         <InstallAppBanner />
+
+        <LegalLinks en={en} className="text-center" />
 
       </div>
 
