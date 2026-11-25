@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation'
+import { hasPaidAccess } from '@/lib/access'
 import { useTranslations, useLocale } from 'next-intl'
 import { createSupabaseServer } from '@/lib/supabase-server'
 import { Link } from '@/i18n/navigation'
@@ -330,7 +331,7 @@ export default async function DashboardPage({
   const isDev = process.env.NODE_ENV === 'development'
   const en = locale === 'en'
   // Acceso por niveles: FREE entra al app; las funciones premium se muestran con candado.
-  const member = isDev || profile?.subscription_status === 'active'
+  const member = isDev || hasPaidAccess(profile)
 
   const safeProfile: Profile = {
     id: user.id,

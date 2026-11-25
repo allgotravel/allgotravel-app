@@ -1,8 +1,9 @@
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
+import { hasPaidAccess } from '@/lib/access'
 
-// Miembro = suscripción activa. En desarrollo se trata como miembro para no bloquear el trabajo local.
+// Miembro = suscripción activa y no vencida (ver lib/access.ts). En desarrollo se trata como miembro para no bloquear el trabajo local.
 export function isDevBypass() {
   return process.env.NODE_ENV === 'development'
 }
@@ -14,8 +15,8 @@ export async function isMember(): Promise<boolean> {
   return isSubscribed
 }
 
-// Guard para páginas premium: si no hay sesión → login; si no es miembro → panel con las guías
-// y el Pack (no el Club). `tema` decide qué guía se muestra primero.
+// Guard para páginas premium: si no hay sesión → login; si no es miembro → planes del app
+// ($29/mes o $290/año). `tema` decide qué guía se sugiere como alternativa.
 export async function requireMember(locale: string, tema: 'perro' | 'movilidad' = 'perro') {
   if (isDevBypass()) return
   const { user, isSubscribed } = await checkSubscription()
@@ -36,12 +37,12 @@ export async function checkSubscription() {
 
   const { data: profile } = await supabase
     .from('profiles')
-    .select('subscription_status')
+    .select('subscription_status, subscription_expires_at')
     .eq('id', user.id)
     .maybeSingle()
 
-  // Sin perfil (o sin estado) NO es miembro: solo cuenta una suscripción activa.
-  const isSubscribed = profile?.subscription_status === 'active'
+  // Sin perfil (o sin estado) NO es miembro: solo cuenta una suscripción activa y no vencida.
+  const isSubscribed = hasPaidAccess(profile)
 
   return { user, isSubscribed }
 }

@@ -4,6 +4,7 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { MODEL, STATIC_SYSTEM, buildUserContext, runAlli, type AlliUsage, type ContextDoc, type ContextProfile } from '@/lib/alli'
 import { getSessionUser, checkRateLimitWithId, recordUsageDetails } from '@/lib/apiGuard'
 import { createSupabaseServer } from '@/lib/supabase-server'
+import { hasPaidAccess } from '@/lib/access'
 import { ALLI_FREE_ACCESS, ALLI_MONTHLY_CAP_USD, monthWindow, monthlySpendUSD, type SpendTier } from '@/lib/alliSpend'
 
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
@@ -42,14 +43,14 @@ export async function POST(req: NextRequest) {
     const supabase = await createSupabaseServer()
     const { data: profileData } = await supabase
       .from('profiles')
-      .select('full_name, disability_types, service_dog, preferred_language, primary_language, subscription_status')
+      .select('full_name, disability_types, service_dog, preferred_language, primary_language, subscription_status, subscription_expires_at')
       .eq('id', userId)
       .maybeSingle()
-    const profile = profileData as (ContextProfile & { subscription_status?: string }) | null
+    const profile = profileData as (ContextProfile & { subscription_status?: string; subscription_expires_at?: string | null }) | null
 
-    // Acceso de pago: hoy solo se reconoce por subscription_status = 'active'.
+    // Acceso de pago: suscripción activa y no vencida (incluye el bono de 30 días por guía).
     const isDev = process.env.NODE_ENV === 'development'
-    const tier: SpendTier = profile?.subscription_status === 'active' ? 'paid' : 'free'
+    const tier: SpendTier = hasPaidAccess(profile) ? 'paid' : 'free'
     if (!ALLI_FREE_ACCESS && !isDev && tier === 'free') {
       return NextResponse.json({ error: 'membership_required' }, { status: 403 })
     }

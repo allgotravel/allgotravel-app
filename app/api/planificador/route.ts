@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { hasPaidAccess, type AccessFields } from '@/lib/access'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import type { Profile } from '@/types/profile'
 import { getSessionUser, checkRateLimit } from '@/lib/apiGuard'
@@ -96,7 +97,7 @@ export async function POST(req: NextRequest) {
 
     // Función de miembros (igual que la página). Sin perfil o sin suscripción activa = no miembro.
     const isDev = process.env.NODE_ENV === 'development'
-    if (!isDev && (profile as { subscription_status?: string } | null)?.subscription_status !== 'active') {
+    if (!isDev && !hasPaidAccess(profile as AccessFields | null)) {
       return NextResponse.json({ error: 'membership_required' }, { status: 403 })
     }
 

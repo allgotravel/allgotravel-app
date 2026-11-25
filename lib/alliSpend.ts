@@ -12,13 +12,14 @@ export const AI_PRICES_USD_PER_MTOK: Record<string, { input: number; cacheWrite:
 
 // Tope mensual por persona, en USD.
 //  - free: cuenta sin acceso de pago.
-//  - paid: con acceso de pago. Hoy el app solo lo reconoce por subscription_status = 'active';
-//    las compras de guías y del Pack no se registran en la base (el webhook de Hotmart las ignora).
+//  - paid: con acceso de pago (suscripción $29/$290 activa o bono de 30 días por comprar una guía;
+//    ver lib/access.ts).
 export const ALLI_MONTHLY_CAP_USD = { free: 0.5, paid: 3 } as const
 
-// true: Alli funciona para cualquier cuenta con sesión, con el tope "free".
-// false: solo con acceso de pago (como antes: 403 y panel de guías/Pack).
-export const ALLI_FREE_ACCESS = true
+// Regla de Yadi "nada gratis antes de comprar": por defecto Alli es solo para quien tiene acceso
+// de pago (sin pago: 403 y los planes del app). Para abrirla a cuentas sin pago, con el tope
+// "free", poner ALLI_FREE_ACCESS=true en Vercel.
+export const ALLI_FREE_ACCESS = process.env.ALLI_FREE_ACCESS === 'true'
 
 export type SpendTier = keyof typeof ALLI_MONTHLY_CAP_USD
 

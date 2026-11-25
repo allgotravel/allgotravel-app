@@ -2,6 +2,11 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { timingSafeEqual } from 'crypto'
 import { guideProduct, handleGuidePurchase, normalizeGuideEvent, safeLog } from '@/lib/hotmartPurchases'
+import {
+  bonusAction, bonusExpiry, bonusGuide, buyerEmail, isMembershipPurchase, membershipAction, parseIdList,
+  type HotmartData, type PlanType,
+} from '@/lib/hotmartMembership'
+import { GUIDE_BONUS_DAYS } from '@/lib/pricing'
 
 const HOTMART_HOTTOK = process.env.HOTMART_HOTTOK
 
@@ -28,32 +33,10 @@ function getAdmin() {
   return _supabaseAdmin
 }
 
-// Offer codes from the Hotmart product (Q107023060D)
-const OFFER_PLAN: Record<string, PlanType> = {
-  osgbatei: 'founding', // Club fundador $14.99/mo (oferta activa)
-  ghy5gvr9: 'founding', // Founding $19/mo (oferta vieja/eliminada)
-  zk0d9b2e: 'monthly', // Mensual $29/mo
-  '2nx7unav': 'annual', // Anual $290/yr
-}
-
-// Optional: numeric Hotmart product IDs of the membership product, comma-separated
-// (Vercel env HOTMART_MEMBERSHIP_PRODUCT_IDS). Guides (Perro, Turismo, Pack) must never
-// grant or remove membership, so anything that is not the membership is ignored.
-const MEMBERSHIP_PRODUCT_IDS = (process.env.HOTMART_MEMBERSHIP_PRODUCT_IDS ?? '')
-  .split(',')
-  .map(x => x.trim())
-  .filter(Boolean)
-
-function offerCode(data: HotmartData): string | undefined {
-  return data.purchase?.offer?.code ?? data.subscription?.plan?.offer?.code
-}
-
-function isMembershipPurchase(data: HotmartData): boolean {
-  const code = offerCode(data)
-  if (code && OFFER_PLAN[code]) return true
-  const pid = data.product?.id
-  return pid !== undefined && MEMBERSHIP_PRODUCT_IDS.includes(String(pid))
-}
+// Productos de la suscripción del app ($29/mes y $290/año): id numérico o código (ucode) de Hotmart,
+// separados por coma, en la variable de Vercel HOTMART_MEMBERSHIP_PRODUCT_IDS. Además se reconocen
+// las ofertas del producto de membresía que ya existe (Q107023060D), ver lib/hotmartMembership.ts.
+const MEMBERSHIP_PRODUCT_IDS = parseIdList(process.env.HOTMART_MEMBERSHIP_PRODUCT_IDS)
 
 export async function POST(req: NextRequest) {
   // Hotmart sends the token either as a header or in the body ("hottok")
@@ -76,7 +59,8 @@ export async function POST(req: NextRequest) {
 
   // Guías (Perro, Turismo, Pack, Kit, Kit Silla, México): se guardan en hotmart_purchases y,
   // solo si BUYER_SYNC_ENABLED=true, el comprador entra/sale del grupo "Compradores · <Producto>"
-  // en MailerLite. No toca la membresía: después sigue el flujo del Club igual que antes.
+  // en MailerLite. El estado guardado (idempotente) decide luego el bono de 30 días del app.
+  let guideStatus: string | undefined
   if (data && guideProduct(data.product?.id)) {
     const p = normalizeGuideEvent(body)
     if (p.transaction_id) {
@@ -86,6 +70,7 @@ export async function POST(req: NextRequest) {
           fetchFn: fetch,
           env: process.env,
         })
+        guideStatus = r.status
         console.log('[hotmart] guía', safeLog(p, { status: r.status, changed: r.changed, dup: r.duplicate, action: r.action, sync: r.sync, ml: r.mlError ? 'error' : 'ok' }))
       } catch (e) {
         console.error('[hotmart] guía: no se pudo guardar', safeLog(p, { err: String(e).slice(0, 120) }))
@@ -94,142 +79,223 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  // Solo el producto de membresía toca el acceso. Compras de guías se registran y se ignoran.
-  if (!data || !isMembershipPurchase(data)) {
-    console.log(`[hotmart] Ignored ${event}: not the membership product (offer=${data ? offerCode(data) ?? '-' : '-'}, product=${data?.product?.id ?? '-'})`)
+  // Bono: quien compra la guía Perro, Turismo o el Pack recibe 30 días del app (después de comprar).
+  // Se usa el estado guardado de la compra: una aprobación reenviada después de un reembolso no da bono.
+  if (data && bonusGuide(data) && guideStatus) {
+    try {
+      await applyGuideBonus(event, data, guideStatus)
+    } catch (e) {
+      console.error('[hotmart] bono guía: error', String(e).slice(0, 160))
+      return NextResponse.json({ error: 'bonus_failed' }, { status: 500 }) // Hotmart reintenta
+    }
+  }
+
+  // Solo la suscripción del app da o quita el acceso completo.
+  if (!data || !isMembershipPurchase(data, MEMBERSHIP_PRODUCT_IDS)) {
     return NextResponse.json({ received: true, ignored: true })
   }
 
-  switch (event) {
-    case 'PURCHASE_APPROVED':
-    case 'PURCHASE_COMPLETE':
-      await handlePurchase(data, 'active')
-      break
-
-    case 'PURCHASE_REFUNDED':
-    case 'PURCHASE_CHARGEBACK':
-    case 'PURCHASE_CANCELED':
-    case 'PURCHASE_CANCELLED':
-      await handleStatusChange(buyerEmail(data), 'cancelled')
-      break
-
-    case 'SUBSCRIPTION_CANCELLATION':
-      await handleStatusChange(buyerEmail(data), 'cancelled')
-      break
-
-    default:
-      console.log(`[hotmart] Unhandled event: ${event}`)
+  const action = membershipAction(event, data)
+  try {
+    switch (action.kind) {
+      case 'grant':
+        await grantMembership(data, action.plan)
+        break
+      case 'revoke':
+        await setAccess(buyerEmail(data), { subscription_status: 'cancelled', subscription_expires_at: null }, 'cancelled')
+        break
+      case 'end_at':
+        // Canceló la renovación: conserva el acceso hasta el fin del período ya pagado.
+        await setAccess(buyerEmail(data), { subscription_status: 'active', subscription_expires_at: action.until.toISOString() }, 'active')
+        break
+      default:
+        console.log(`[hotmart] Unhandled event: ${event}`)
+    }
+  } catch (e) {
+    console.error('[hotmart] membresía: error', String(e).slice(0, 160))
+    return NextResponse.json({ error: 'update_failed' }, { status: 500 })
   }
 
-  // Always 200 so Hotmart doesn't retry indefinitely on handled events
+  // 200 para que Hotmart no reintente eventos ya procesados
   return NextResponse.json({ received: true })
 }
 
 // ─── Handlers ──────────────────────────────────────────────────────────────
 
-async function handlePurchase(data: HotmartData, status: SubscriptionStatus) {
+async function grantMembership(data: HotmartData, plan: PlanType) {
   const email = buyerEmail(data)
   if (!email) {
     console.warn('[hotmart] Purchase event without buyer email')
     return
   }
-
-  const plan = detectPlan(data)
-  const purchaseId =
-    data.purchase?.transaction ?? data.subscription?.subscriber?.code ?? null
-
+  const purchaseId = data.purchase?.transaction ?? data.subscription?.subscriber?.code ?? null
   const userId = await getUserIdByEmail(email)
 
   if (!userId) {
-    // Buyer paid before creating an app account. Store the entitlement so it is
-    // granted automatically the moment they sign up with this email.
-    await getAdmin()
+    // Pagó antes de crear su cuenta: se guarda y se aplica sola al registrarse con este correo
+    // (trigger handle_new_user, ver supabase/migrations/20261125120000_pending_entitlements_bonus.sql).
+    const { error } = await getAdmin()
       .from('pending_entitlements')
       .upsert(
         {
           email,
-          subscription_status: status,
+          subscription_status: 'active',
           subscription_plan: plan,
           subscription_provider: 'hotmart',
           purchase_id: purchaseId,
+          access_days: null,
           claimed_at: null,
           claimed_user_id: null,
         },
         { onConflict: 'email' }
       )
-    console.log(`[hotmart] Stored pending entitlement (${plan}) for ${email}`)
+    if (error) throw new Error(error.message)
+    console.log(`[hotmart] Pending entitlement stored (${plan})`)
     return
   }
 
-  await getAdmin()
+  const { error } = await getAdmin()
     .from('profiles')
     .update({
-      subscription_status: status,
+      subscription_status: 'active',
       subscription_provider: 'hotmart',
       subscription_plan: plan,
+      subscription_expires_at: null,
       hotmart_purchase_id: purchaseId,
       updated_at: new Date().toISOString(),
     })
     .eq('id', userId)
+  if (error) throw new Error(error.message)
 
   await upsertMembership(userId, plan, 'active', purchaseId)
-  console.log(`[hotmart] Activated ${plan} for ${email}`)
+  console.log(`[hotmart] Activated ${plan}`)
 }
 
-async function handleStatusChange(email: string | undefined, status: SubscriptionStatus) {
+async function setAccess(
+  email: string | undefined,
+  fields: { subscription_status: 'active' | 'cancelled'; subscription_expires_at: string | null },
+  membershipStatus: 'active' | 'cancelled',
+) {
   if (!email) return
-
   const userId = await getUserIdByEmail(email)
 
   if (!userId) {
-    // Not signed up yet — reflect the change on the pending entitlement so a
-    // refunded/cancelled buyer never gets access on later signup.
-    await getAdmin()
-      .from('pending_entitlements')
-      .update({ subscription_status: status })
-      .eq('email', email)
-      .is('claimed_at', null)
+    // Aún no se registró: se refleja en el pendiente para que un reembolso no dé acceso después.
+    if (fields.subscription_status === 'cancelled') {
+      await getAdmin()
+        .from('pending_entitlements')
+        .update({ subscription_status: 'cancelled' })
+        .eq('email', email)
+        .is('claimed_at', null)
+        .is('access_days', null)
+    }
     return
   }
 
-  await getAdmin()
+  const { error } = await getAdmin()
     .from('profiles')
-    .update({ subscription_status: status, updated_at: new Date().toISOString() })
+    .update({ ...fields, updated_at: new Date().toISOString() })
     .eq('id', userId)
+  if (error) throw new Error(error.message)
 
   await getAdmin()
     .from('memberships')
-    .update({ status: status, updated_at: new Date().toISOString() })
+    .update({
+      status: membershipStatus,
+      expires_at: fields.subscription_expires_at,
+      updated_at: new Date().toISOString(),
+    })
     .eq('user_id', userId)
+}
+
+// Bono de 30 días del app por comprar una guía. No toca a quien ya paga la suscripción.
+async function applyGuideBonus(event: string, data: HotmartData, storedStatus: string) {
+  const email = buyerEmail(data)
+  if (!email) return
+  const action = bonusAction(event)
+  if (action.kind === 'ignore') return
+  if (action.kind === 'bonus' && storedStatus !== 'active') return
+  if (action.kind === 'revoke_bonus' && storedStatus === 'active') return
+  const userId = await getUserIdByEmail(email)
+
+  if (action.kind === 'bonus') {
+    if (!userId) {
+      // Si ya hay un pendiente de suscripción pagada, no se pisa.
+      const { data: pend } = await getAdmin()
+        .from('pending_entitlements')
+        .select('subscription_status, access_days, claimed_at')
+        .eq('email', email)
+        .maybeSingle()
+      if (pend && !pend.claimed_at && pend.subscription_status === 'active' && pend.access_days === null) return
+      const { error } = await getAdmin()
+        .from('pending_entitlements')
+        .upsert(
+          {
+            email,
+            subscription_status: 'active',
+            subscription_plan: 'bonus',
+            subscription_provider: 'hotmart',
+            purchase_id: data.purchase?.transaction ?? null,
+            access_days: GUIDE_BONUS_DAYS,
+            claimed_at: null,
+            claimed_user_id: null,
+          },
+          { onConflict: 'email' }
+        )
+      if (error) throw new Error(error.message)
+      console.log('[hotmart] Pending guide bonus stored')
+      return
+    }
+
+    const { data: prof } = await getAdmin()
+      .from('profiles')
+      .select('subscription_status, subscription_expires_at')
+      .eq('id', userId)
+      .maybeSingle()
+    const until = bonusExpiry(prof, GUIDE_BONUS_DAYS)
+    if (!until) return // ya tiene la suscripción pagada
+    const { error } = await getAdmin()
+      .from('profiles')
+      .update({
+        subscription_status: 'active',
+        subscription_plan: 'bonus',
+        subscription_provider: 'hotmart',
+        subscription_expires_at: until.toISOString(),
+        updated_at: new Date().toISOString(),
+      })
+      .eq('id', userId)
+    if (error) throw new Error(error.message)
+    console.log('[hotmart] Guide bonus applied')
+    return
+  }
+
+  // Reembolso o contracargo de la guía: se quita solo el bono (nunca una suscripción pagada).
+  if (!userId) {
+    await getAdmin()
+      .from('pending_entitlements')
+      .update({ subscription_status: 'cancelled' })
+      .eq('email', email)
+      .is('claimed_at', null)
+      .not('access_days', 'is', null)
+    return
+  }
+  await getAdmin()
+    .from('profiles')
+    .update({ subscription_status: 'cancelled', subscription_expires_at: null, updated_at: new Date().toISOString() })
+    .eq('id', userId)
+    .eq('subscription_plan', 'bonus')
 }
 
 // ─── Helpers ───────────────────────────────────────────────────────────────
 
-function buyerEmail(data: HotmartData): string | undefined {
-  const raw =
-    data.buyer?.email ??
-    data.subscriber?.email ??
-    data.subscription?.subscriber?.email
-  return raw ? raw.trim().toLowerCase() : undefined
-}
-
-function detectPlan(data: HotmartData): PlanType {
-  const code = offerCode(data)
-  if (code && OFFER_PLAN[code]) return OFFER_PLAN[code]
-
-  const name = `${data.subscription?.plan?.name ?? ''} ${data.product?.name ?? ''}`
-  if (/found/i.test(name)) return 'founding'
-  if (/anual|annual|yearly|year/i.test(name)) return 'annual'
-  return 'monthly'
-}
-
-// Look up the user by email via the profiles table (email is stored there on
-// signup). More reliable than paginating auth.admin.listUsers().
+// Busca la cuenta por correo en profiles (se guarda al registrarse), sin distinguir mayúsculas.
 async function getUserIdByEmail(email: string): Promise<string | null> {
+  const pattern = email.replace(/[\\%_]/g, (c) => `\\${c}`)
   const { data } = await getAdmin()
     .from('profiles')
     .select('id')
-    .eq('email', email)
+    .ilike('email', pattern)
+    .limit(1)
     .maybeSingle()
   return data?.id ?? null
 }
@@ -252,6 +318,7 @@ async function upsertMembership(
       .update({
         plan_type: plan,
         status,
+        expires_at: null,
         hotmart_subscription_id: purchaseId,
         updated_at: new Date().toISOString(),
       })
@@ -268,27 +335,9 @@ async function upsertMembership(
 
 // ─── Types ─────────────────────────────────────────────────────────────────
 
-type SubscriptionStatus = 'active' | 'cancelled' | 'free' | 'expired'
-type PlanType = 'founding' | 'monthly' | 'annual'
-
 interface HotmartEvent {
   event: string
   version?: string
   hottok?: string
   data: HotmartData
-}
-
-interface HotmartOffer {
-  code?: string
-}
-
-interface HotmartData {
-  buyer?: { email?: string; name?: string }
-  subscriber?: { email?: string }
-  purchase?: { transaction?: string; status?: string; offer?: HotmartOffer }
-  product?: { id?: number; name?: string }
-  subscription?: {
-    subscriber?: { code?: string; email?: string }
-    plan?: { name?: string; offer?: HotmartOffer }
-  }
 }
