@@ -3,7 +3,7 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { timingSafeEqual } from 'crypto'
 import { guideProduct, handleGuidePurchase, normalizeGuideEvent, safeLog } from '@/lib/hotmartPurchases'
 import {
-  bonusAction, bonusExpiry, bonusGuide, buyerEmail, isMembershipPurchase, membershipAction, parseIdList,
+  bonusAction, bonusExpiry, bonusGuide, buyerEmail, isFounderPurchase, isMembershipPurchase, membershipAction, parseIdList, priceUSD,
   type HotmartData, type PlanType,
 } from '@/lib/hotmartMembership'
 import { GUIDE_BONUS_DAYS } from '@/lib/pricing'
@@ -37,6 +37,11 @@ function getAdmin() {
 // separados por coma, en la variable de Vercel HOTMART_MEMBERSHIP_PRODUCT_IDS. Además se reconocen
 // las ofertas del producto de membresía que ya existe (Q107023060D), ver lib/hotmartMembership.ts.
 const MEMBERSHIP_PRODUCT_IDS = parseIdList(process.env.HOTMART_MEMBERSHIP_PRODUCT_IDS)
+
+// Ofertas de fundadora ($19/mes y $197/año) del producto Q107023060D: códigos de oferta separados
+// por coma en HOTMART_FOUNDER_OFFER_CODES. Quien compra con ellas queda marcada is_founder = true
+// (cuenta para los 50 cupos). Hotmart le sigue cobrando esa oferta: el app no cambia su precio.
+const FOUNDER_OFFER_CODES = parseIdList(process.env.HOTMART_FOUNDER_OFFER_CODES)
 
 export async function POST(req: NextRequest) {
   // Hotmart sends the token either as a header or in the body ("hottok")
@@ -91,7 +96,7 @@ export async function POST(req: NextRequest) {
   }
 
   // Solo la suscripción del app da o quita el acceso completo.
-  if (!data || !isMembershipPurchase(data, MEMBERSHIP_PRODUCT_IDS)) {
+  if (!data || !isMembershipPurchase(data, MEMBERSHIP_PRODUCT_IDS, FOUNDER_OFFER_CODES)) {
     return NextResponse.json({ received: true, ignored: true })
   }
 
@@ -150,6 +155,7 @@ async function grantMembership(data: HotmartData, plan: PlanType) {
         { onConflict: 'email' }
       )
     if (error) throw new Error(error.message)
+    await markFounder('pending_entitlements', 'email', email, data)
     console.log(`[hotmart] Pending entitlement stored (${plan})`)
     return
   }
@@ -168,7 +174,22 @@ async function grantMembership(data: HotmartData, plan: PlanType) {
   if (error) throw new Error(error.message)
 
   await upsertMembership(userId, plan, 'active', purchaseId)
+  await markFounder('profiles', 'id', userId, data)
   console.log(`[hotmart] Activated ${plan}`)
+}
+
+// Marca de fundadora (columnas is_founder / founder_price, migración 20261125130000_founder_price.sql).
+// Va aparte del acceso: si la migración aún no se corrió, el acceso se activa igual y solo se registra el aviso.
+async function markFounder(table: 'profiles' | 'pending_entitlements', key: 'id' | 'email', value: string, data: HotmartData) {
+  const founder = isFounderPurchase(data, FOUNDER_OFFER_CODES)
+  if (founder === undefined) return // no se sabe: no se cambia
+  const fields = founder
+    ? { is_founder: true, founder_price: priceUSD(data) }
+    : { is_founder: false, founder_price: null }
+  const q = getAdmin().from(table).update(fields).eq(key, value)
+  const { error } = table === 'pending_entitlements' ? await q.is('claimed_at', null) : await q
+  if (error) console.warn('[hotmart] fundadora: no se pudo guardar la marca', String(error.message).slice(0, 120))
+  else if (founder) console.log('[hotmart] Founder price purchase marked')
 }
 
 async function setAccess(

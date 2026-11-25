@@ -7,7 +7,8 @@ import { useRouter, usePathname } from '@/i18n/navigation'
 import { useLocale } from 'next-intl'
 import { createSupabaseBrowser } from '@/lib/supabase-browser'
 import LegalLinks from '@/components/LegalLinks'
-import { ANNUAL_SAVINGS, APP_PRICE, CHECKOUT_URL, FOUNDER_SPOTS } from '@/lib/pricing'
+import { founderLines } from '@/lib/pricing'
+import { useFounderPricing } from '@/lib/useFounderPricing'
 
 // ── Brand type system — mismo Poppins/Inter que el landing ───────────────
 const poppins = Poppins({ subsets: ['latin'], weight: ['600', '700', '800'], variable: '--font-poppins' })
@@ -678,6 +679,9 @@ function StepPricing({ t, uid }: { t: T; uid: string | null }) { // step 6
   const router = useRouter()
   const supabase = createSupabaseBrowser()
   const [finishing, setFinishing] = useState(false)
+  const pricing = useFounderPricing()
+  const en = t('es', 'en') === 'en'
+  const fl = founderLines(pricing, en)
 
   const finish = async (destination: string) => {
     setFinishing(true)
@@ -734,7 +738,7 @@ function StepPricing({ t, uid }: { t: T; uid: string | null }) { // step 6
         ))}
       </div>
 
-      {/* Pricing cards — precio único (lib/pricing.ts) */}
+      {/* Pricing cards — precios de lib/pricing.ts (fundadora $19/$197 mientras esté abierto; normal $29/$290) */}
       <div
         className="flex flex-col gap-4 w-full max-w-sm mb-4"
         style={{ animation: 'fadeInUp 0.5s ease-out 1.1s both' }}
@@ -750,20 +754,25 @@ function StepPricing({ t, uid }: { t: T; uid: string | null }) { // step 6
                 {t('Plan Anual', 'Annual Plan')}
               </p>
               <p className="text-orange-200 text-xs mt-1 font-semibold">
-                {t(`2 meses incluidos · ahorras $${ANNUAL_SAVINGS}`, `2 months included · save $${ANNUAL_SAVINGS}`)}
+                {pricing.annual.founder
+                  ? t(`Precio de fundadora · normal $${pricing.annual.regular}`, `Founding member price · regular $${pricing.annual.regular}`)
+                  : t(`2 meses incluidos · ahorras $${pricing.annualSavings}`, `2 months included · save $${pricing.annualSavings}`)}
               </p>
             </div>
             <div className="text-right shrink-0">
-              <p className="text-orange-300 font-extrabold text-3xl leading-none">${APP_PRICE.annual}</p>
+              {pricing.annual.founder && (
+                <p className="text-white/50 text-sm line-through leading-none mb-1">${pricing.annual.regular}</p>
+              )}
+              <p className="text-orange-300 font-extrabold text-3xl leading-none">${pricing.annual.price}</p>
               <p className="text-white/55 text-xs mt-0.5">{t('/año', '/year')}</p>
             </div>
           </div>
           <button
-            onClick={() => finish(CHECKOUT_URL.annual)}
+            onClick={() => finish(pricing.annual.href)}
             disabled={finishing}
             className="w-full bg-orange-500 hover:bg-orange-400 hover:-translate-y-0.5 active:scale-[0.98] disabled:opacity-60 text-white font-extrabold text-base py-4 rounded-xl shadow-lg shadow-orange-500/30 transition-all duration-200"
           >
-            {finishing ? '···' : t(`Comenzar anual — $${APP_PRICE.annual}`, `Start annual — $${APP_PRICE.annual}`)} →
+            {finishing ? '···' : t(`Comenzar anual — $${pricing.annual.price}`, `Start annual — $${pricing.annual.price}`)} →
           </button>
           <p className="text-center text-orange-200/70 text-xs mt-2">
             {t('✅ Pago seguro en Hotmart · 🔒 Garantía 7 días', '✅ Secure payment on Hotmart · 🔒 7-day guarantee')}
@@ -778,28 +787,40 @@ function StepPricing({ t, uid }: { t: T; uid: string | null }) { // step 6
                 {t('Plan Mensual', 'Monthly Plan')}
               </p>
               <p className="text-white/50 text-xs mt-1">
-                {t('Sin permanencia', 'No long-term commitment')}
+                {pricing.monthly.founder
+                  ? t(`Precio de fundadora · normal $${pricing.monthly.regular}`, `Founding member price · regular $${pricing.monthly.regular}`)
+                  : t('Sin permanencia', 'No long-term commitment')}
               </p>
             </div>
             <div className="text-right shrink-0">
-              <p className="text-white font-extrabold text-3xl leading-none">${APP_PRICE.monthly}</p>
+              {pricing.monthly.founder && (
+                <p className="text-white/50 text-sm line-through leading-none mb-1">${pricing.monthly.regular}</p>
+              )}
+              <p className="text-white font-extrabold text-3xl leading-none">${pricing.monthly.price}</p>
               <p className="text-white/55 text-xs mt-0.5">{t('/mes', '/month')}</p>
             </div>
           </div>
           <button
-            onClick={() => finish(CHECKOUT_URL.monthly)}
+            onClick={() => finish(pricing.monthly.href)}
             disabled={finishing}
             className="w-full bg-white/20 hover:bg-white/30 active:scale-[0.98] disabled:opacity-60 border border-white/30 text-white font-bold text-base py-4 rounded-xl transition-all duration-200"
           >
-            {finishing ? '···' : t(`Comenzar mensual — $${APP_PRICE.monthly}`, `Start monthly — $${APP_PRICE.monthly}`)} →
+            {finishing ? '···' : t(`Comenzar mensual — $${pricing.monthly.price}`, `Start monthly — $${pricing.monthly.price}`)} →
           </button>
         </div>
 
+        {fl && (
+          <div className="bg-white/10 border border-orange-300/40 rounded-xl px-4 py-3 text-center">
+            <p className="text-orange-200 text-[11px] font-extrabold tracking-wide">{fl.title}</p>
+            {fl.prices.map(line => (
+              <p key={line} className="text-white text-xs font-semibold mt-1 leading-relaxed">{line}</p>
+            ))}
+            <p className="text-orange-200 text-xs font-bold mt-1">{fl.seats}</p>
+            <p className="text-white/70 text-xs mt-1">{fl.locked}</p>
+          </div>
+        )}
         <p className="text-white/70 text-xs text-center leading-relaxed">
-          {t(
-            `Las primeras ${FOUNDER_SPOTS} personas conservan $${APP_PRICE.monthly}/mes para siempre, aunque el precio suba. Usa en Hotmart el mismo correo de tu cuenta.`,
-            `The first ${FOUNDER_SPOTS} members keep $${APP_PRICE.monthly}/month forever, even if the price goes up. Use the same email in Hotmart as in your account.`
-          )}
+          {t('Usa en Hotmart el mismo correo de tu cuenta.', 'Use the same email in Hotmart as in your account.')}
         </p>
       </div>
 

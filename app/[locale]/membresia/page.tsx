@@ -3,7 +3,8 @@ import { localizedMetadata } from '@/lib/seo'
 import { getLocale } from 'next-intl/server'
 import PlanButton from './PlanButton'
 import LegalLinks from '@/components/LegalLinks'
-import { ANNUAL_SAVINGS, APP_PRICE, CHECKOUT_URL, FOUNDER_SPOTS } from '@/lib/pricing'
+import { founderLines, getPricing } from '@/lib/pricing'
+import { fetchFounderSeatsTaken } from '@/lib/founderSeats'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
@@ -52,6 +53,9 @@ export default async function MembresiaPage() {
   const locale = await getLocale()
   const en = locale === 'en'
   const COMPARISON = getComparison(en)
+  // Precio de fundadora ($19/$197) si está abierto y hay enlace de pago; si no, $29/$290.
+  const pricing = getPricing(await fetchFounderSeatsTaken())
+  const fl = founderLines(pricing, en)
 
   return (
     <main className="min-h-screen bg-[#f5f8f8] text-[#16292b]">
@@ -96,10 +100,15 @@ export default async function MembresiaPage() {
             </div>
             <h3 className="text-lg font-extrabold" style={{ color: BLUE }}>{en ? 'Annual' : 'Anual'}</h3>
             <p className="mt-1 text-xs font-semibold" style={{ color: ORANGE }}>
-              {en ? `2 months included · save $${ANNUAL_SAVINGS}` : `2 meses incluidos · ahorras $${ANNUAL_SAVINGS}`}
+              {pricing.annual.founder
+                ? (en ? `Founding member price (regular price $${pricing.annual.regular})` : `Precio de fundadora (precio normal $${pricing.annual.regular})`)
+                : (en ? `2 months included · save $${pricing.annualSavings}` : `2 meses incluidos · ahorras $${pricing.annualSavings}`)}
             </p>
             <div className="mt-4">
-              <span className="text-4xl font-extrabold">${APP_PRICE.annual}</span>
+              {pricing.annual.founder && (
+                <span className="mr-2 text-xl font-bold text-gray-400 line-through">${pricing.annual.regular}</span>
+              )}
+              <span className="text-4xl font-extrabold">${pricing.annual.price}</span>
               <span className="text-gray-500">{en ? '/yr' : '/año'}</span>
             </div>
             <ul className="mt-4 space-y-2 text-sm text-gray-700 flex-1">
@@ -108,10 +117,10 @@ export default async function MembresiaPage() {
               <li>{en ? '✅ Renews once a year; cancel anytime' : '✅ Se renueva una vez al año; cancela cuando quieras'}</li>
             </ul>
             <PlanButton
-              href={CHECKOUT_URL.annual}
+              href={pricing.annual.href}
               label={en ? 'Choose annual →' : 'Elegir anual →'}
-              plan="annual"
-              value={APP_PRICE.annual}
+              plan={pricing.annual.founder ? 'annual_founder' : 'annual'}
+              value={pricing.annual.price}
               className="allgo-tap allgo-cta mt-5 block rounded-full py-3 text-center font-bold text-white hover:opacity-90"
               style={{ backgroundColor: ORANGE }}
             />
@@ -120,9 +129,16 @@ export default async function MembresiaPage() {
           {/* Mensual */}
           <div className="rounded-2xl bg-white p-6 shadow-sm border border-gray-100 flex flex-col">
             <h3 className="text-lg font-extrabold" style={{ color: BLUE }}>{en ? 'Monthly' : 'Mensual'}</h3>
-            <p className="mt-1 text-xs text-gray-500">{en ? 'Flexible, cancel anytime' : 'Flexible, cancela cuando quieras'}</p>
+            <p className="mt-1 text-xs text-gray-500">
+              {pricing.monthly.founder
+                ? (en ? `Founding member price (regular price $${pricing.monthly.regular})` : `Precio de fundadora (precio normal $${pricing.monthly.regular})`)
+                : (en ? 'Flexible, cancel anytime' : 'Flexible, cancela cuando quieras')}
+            </p>
             <div className="mt-4">
-              <span className="text-4xl font-extrabold">${APP_PRICE.monthly}</span>
+              {pricing.monthly.founder && (
+                <span className="mr-2 text-xl font-bold text-gray-400 line-through">${pricing.monthly.regular}</span>
+              )}
+              <span className="text-4xl font-extrabold">${pricing.monthly.price}</span>
               <span className="text-gray-500">{en ? '/mo' : '/mes'}</span>
             </div>
             <ul className="mt-4 space-y-2 text-sm text-gray-700 flex-1">
@@ -131,24 +147,26 @@ export default async function MembresiaPage() {
               <li>{en ? '✅ No commitment, cancel anytime' : '✅ Sin permanencia, cancela cuando quieras'}</li>
             </ul>
             <PlanButton
-              href={CHECKOUT_URL.monthly}
+              href={pricing.monthly.href}
               label={en ? 'Choose monthly' : 'Elegir mensual'}
-              plan="monthly"
-              value={APP_PRICE.monthly}
+              plan={pricing.monthly.founder ? 'monthly_founder' : 'monthly'}
+              value={pricing.monthly.price}
               className="allgo-tap mt-5 block rounded-full py-3 text-center font-bold border hover:bg-gray-50"
               style={{ borderColor: BLUE, color: BLUE }}
             />
           </div>
         </div>
 
-        <div className="mx-auto mt-6 max-w-2xl rounded-2xl bg-white p-5 shadow-sm" style={{ border: `2px solid ${BLUE}` }}>
-          <p className="text-xs font-bold" style={{ color: ORANGE }}>{en ? 'FOUNDING MEMBERS' : 'FUNDADORAS Y FUNDADORES'}</p>
-          <p className="mt-1 text-sm text-gray-700">
-            {en
-              ? `The first ${FOUNDER_SPOTS} members keep $${APP_PRICE.monthly}/month forever, even if the price goes up later.`
-              : `Las primeras ${FOUNDER_SPOTS} personas conservan $${APP_PRICE.monthly}/mes para siempre, aunque el precio suba después.`}
-          </p>
-        </div>
+        {fl && (
+          <div className="mx-auto mt-6 max-w-2xl rounded-2xl bg-white p-5 shadow-sm" style={{ border: `2px solid ${BLUE}` }}>
+            <p className="text-xs font-bold" style={{ color: ORANGE }}>{fl.title}</p>
+            {fl.prices.map(line => (
+              <p key={line} className="mt-1 text-sm font-semibold text-gray-800">{line}</p>
+            ))}
+            <p className="mt-2 text-sm font-bold" style={{ color: ORANGE }}>{fl.seats}</p>
+            <p className="mt-1 text-sm text-gray-700">{fl.locked}</p>
+          </div>
+        )}
 
         <p className="mt-4 text-center text-xs text-gray-500">
           {en

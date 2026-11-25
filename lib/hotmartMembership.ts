@@ -1,4 +1,4 @@
-// Reglas del webhook de Hotmart para el ACCESO al app (suscripción $29/$290 y bono de 30 días por guía).
+// Reglas del webhook de Hotmart para el ACCESO al app (suscripción $29/$290, fundadora $19/$197, y bono de 30 días por guía).
 // Sin imports con alias "@/" ni de Next para poder probarlo fuera de Next (lib/hotmartMembership.test.ts).
 
 export type PlanType = 'founding' | 'monthly' | 'annual'
@@ -26,7 +26,7 @@ export interface HotmartOffer { code?: string }
 export interface HotmartData {
   buyer?: { email?: string; name?: string }
   subscriber?: { email?: string; code?: string }
-  purchase?: { transaction?: string; status?: string; offer?: HotmartOffer; price?: { value?: number } }
+  purchase?: { transaction?: string; status?: string; offer?: HotmartOffer; price?: { value?: number; currency_value?: string } }
   product?: { id?: number | string; ucode?: string; name?: string }
   subscription?: {
     subscriber?: { code?: string; email?: string }
@@ -51,10 +51,40 @@ function productKeys(data: HotmartData): string[] {
   return keys
 }
 
-export function isMembershipPurchase(data: HotmartData, membershipIds: string[]): boolean {
+export function isMembershipPurchase(data: HotmartData, membershipIds: string[], founderCodes: string[] = []): boolean {
   const code = offerCode(data)
-  if (code && OFFER_PLAN[code]) return true
+  if (code && (OFFER_PLAN[code] || founderCodes.includes(code))) return true
   return productKeys(data).some(k => membershipIds.includes(k))
+}
+
+// Precio de fundadora (25-nov-2026): $19/mes o $197/año en ofertas nuevas del producto Q107023060D.
+// Sus códigos de oferta van en la variable HOTMART_FOUNDER_OFFER_CODES (separados por coma).
+export const FOUNDER_PRICES_USD = [19, 197] as const
+
+/** Precio en dólares de la compra, o null si no viene o viene en otra moneda. */
+export function priceUSD(data: HotmartData): number | null {
+  const price = data.purchase?.price
+  if (!price || price.value === undefined || price.value === null) return null
+  const cur = String(price.currency_value ?? 'USD').toUpperCase()
+  if (cur !== 'USD') return null
+  const n = Number(price.value)
+  return isNaN(n) ? null : n
+}
+
+/**
+ * ¿La compra de la suscripción es de una oferta de fundadora?
+ *   true  = oferta en HOTMART_FOUNDER_OFFER_CODES, oferta vieja de fundador (OFFER_PLAN 'founding'),
+ *           o precio de $19 / $197 en dólares.
+ *   false = trae un código de oferta que no es de fundadora (por ejemplo $29 o $290).
+ *   undefined = no se puede saber (sin código y sin precio de fundadora): no se cambia la marca.
+ */
+export function isFounderPurchase(data: HotmartData, founderCodes: string[]): boolean | undefined {
+  const code = offerCode(data)
+  if (code && (founderCodes.includes(code) || OFFER_PLAN[code] === 'founding')) return true
+  const usd = priceUSD(data)
+  if (usd !== null && FOUNDER_PRICES_USD.some(p => Math.abs(p - usd) < 0.005)) return true
+  if (code) return false
+  return undefined
 }
 
 export function bonusGuide(data: HotmartData): 'perro' | 'turismo' | 'pack' | undefined {

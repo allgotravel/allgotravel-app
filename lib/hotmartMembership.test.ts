@@ -2,7 +2,7 @@
 // Correr desde la raíz del repo:  npx jiti lib/hotmartMembership.test.ts
 import assert from 'node:assert/strict'
 import {
-  bonusAction, bonusExpiry, bonusGuide, buyerEmail, detectPlan, isMembershipPurchase, membershipAction, parseIdList,
+  bonusAction, bonusExpiry, bonusGuide, buyerEmail, detectPlan, isFounderPurchase, isMembershipPurchase, membershipAction, parseIdList,
 } from './hotmartMembership'
 import { hasPaidAccess } from './access'
 
@@ -79,6 +79,21 @@ test('acceso de pago: activo y no vencido', () => {
   assert.equal(hasPaidAccess({ subscription_status: 'active', subscription_expires_at: new Date(now.getTime() - DAY).toISOString() }, now), false)
   assert.equal(hasPaidAccess({ subscription_status: 'cancelled' }, now), false)
   assert.equal(hasPaidAccess(null, now), false)
+})
+
+test('fundadora: por código de oferta (variable), oferta vieja o precio $19/$197 en dólares', () => {
+  const codes = ['fund19m', 'fund197y']
+  assert.equal(isMembershipPurchase({ product: { id: 1 }, purchase: { offer: { code: 'fund19m' } } }, [], codes), true)
+  assert.equal(isFounderPurchase({ purchase: { offer: { code: 'fund197y' } } }, codes), true)
+  assert.equal(isFounderPurchase({ subscription: { plan: { offer: { code: 'fund19m' } } } }, codes), true)
+  assert.equal(isFounderPurchase({ purchase: { offer: { code: 'ghy5gvr9' } } }, []), true) // oferta vieja de fundador
+  assert.equal(isFounderPurchase({ purchase: { price: { value: 19 } } }, []), true)
+  assert.equal(isFounderPurchase({ purchase: { price: { value: 197, currency_value: 'USD' } } }, []), true)
+  assert.equal(isFounderPurchase({ purchase: { price: { value: 19, currency_value: 'MXN' } } }, []), undefined)
+  assert.equal(isFounderPurchase({ purchase: { offer: { code: 'zk0d9b2e' }, price: { value: 29 } } }, codes), false)
+  assert.equal(isFounderPurchase({ purchase: { price: { value: 29 } } }, codes), undefined)
+  assert.equal(detectPlan({ purchase: { offer: { code: 'fund197y' }, price: { value: 197 } } }), 'annual')
+  assert.equal(detectPlan({ purchase: { offer: { code: 'fund19m' }, price: { value: 19 } } }), 'monthly')
 })
 
 console.log(`\n${passed} pruebas OK`)

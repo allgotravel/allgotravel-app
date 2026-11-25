@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { usePathname } from 'next/navigation'
 import PrepUpsell from '@/components/PrepUpsell'
+import { useFounderPricing } from '@/lib/useFounderPricing'
 
 function renderMarkdown(text: string) {
   const lines = text.split('\n')
@@ -81,8 +82,10 @@ export default function ChatWidget({ userId }: ChatWidgetProps) {
   const [ttsLoading, setTtsLoading] = useState<number | null>(null)
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const [speakingIndex, setSpeakingIndex] = useState<number | null>(null)
-  // Bloqueo: sin plan se muestra el panel con los planes del app ($29/mes o $290/año).
+  // Bloqueo: sin plan se muestra el panel con los planes del app ($29/mes o $290/año;
+  // precio de fundadora mientras esté abierto).
   const [gate, setGate] = useState(false)
+  const pricing = useFounderPricing(gate)
   const bottomRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const recognitionRef = useRef<SpeechRecognitionInstance | null>(null)
@@ -411,7 +414,7 @@ export default function ChatWidget({ userId }: ChatWidgetProps) {
                 </div>
               </div>
             ))}
-            {gate && <PrepUpsell en={en} tema="perro" />}
+            {gate && <PrepUpsell en={en} tema="perro" pricing={pricing} />}
             <div ref={bottomRef} />
           </div>
 

@@ -50,9 +50,12 @@ const termsEs: LegalDoc = {
     { h: '7. Planes y precios', p: [
       'Puedes usar AllGo Travel App con una cuenta y, para tener todo (Alli, reglas de aerolíneas y cruceros, planificador, alertas y más), pagar un plan:',
     ], ul: [
-      'Plan mensual: US$29 al mes.',
-      'Plan anual: US$290 al año (equivale a 2 meses incluidos).',
-      'Precio de fundadoras y fundadores: las primeras 50 personas que paguen un plan conservan su precio mientras mantengan su plan activo, aunque el precio suba después.',
+      'Plan mensual: US$29 al mes (precio normal).',
+      'Plan anual: US$290 al año (precio normal; equivale a 2 meses incluidos).',
+      'Precio de fundadoras y fundadores: US$19 al mes o US$197 al año. Es solo para las primeras 50 personas que paguen un plan, o hasta el 31 de enero de 2027 a las 11:59 p. m. (hora de Nueva York), lo que pase primero.',
+      'Después de esa fecha, o cuando se llenen los 50 cupos, quien se suscriba paga el precio normal (US$29 al mes o US$290 al año).',
+      'Si pagaste el precio de fundadora o fundador, lo conservas mientras tu plan siga activo sin interrupción, aunque el precio normal suba después.',
+      'Si cancelas tu plan, o termina por falta de pago, reembolso o contracargo, pierdes el precio de fundadora o fundador. Si vuelves a suscribirte, pagas el precio normal de ese momento.',
       'El cobro lo hace Hotmart, que procesa el pago y emite el recibo. Nosotros no vemos ni guardamos los datos de tu tarjeta.',
       'Los planes se renuevan solos al final de cada período (cada mes o cada año) hasta que los canceles.',
       'Si cambiamos el precio, te avisaremos con al menos 30 días de anticipación, y el cambio se aplicará en tu siguiente renovación.',
@@ -137,9 +140,12 @@ const termsEn: LegalDoc = {
     { h: '7. Plans and prices', p: [
       'You can use AllGo Travel App with an account and, to get everything (Alli, airline and cruise rules, planner, alerts and more), pay for a plan:',
     ], ul: [
-      'Monthly plan: US$29 per month.',
-      'Annual plan: US$290 per year (2 months included).',
-      'Founding member price: the first 50 people who pay for a plan keep their price while their plan stays active, even if the price goes up later.',
+      'Monthly plan: US$29 per month (regular price).',
+      'Annual plan: US$290 per year (regular price; 2 months included).',
+      'Founding member price: US$19 per month or US$197 per year. It is only for the first 50 people who pay for a plan, or until January 31, 2027 at 11:59 p.m. (New York time), whichever comes first.',
+      'After that date, or once the 50 spots are taken, new subscribers pay the regular price (US$29 per month or US$290 per year).',
+      'If you paid the founding member price, you keep it while your plan stays active without interruption, even if the regular price goes up later.',
+      'If you cancel your plan, or it ends because of a failed payment, a refund or a chargeback, you lose the founding member price. If you subscribe again, you pay the regular price at that time.',
       'Payment is processed by Hotmart, which issues the receipt. We never see or store your card details.',
       'Plans renew automatically at the end of each period (monthly or yearly) until you cancel.',
       'If we change the price, we will tell you at least 30 days in advance, and it will apply at your next renewal.',
