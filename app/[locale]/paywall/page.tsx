@@ -3,8 +3,8 @@ import PrepUpsell, { type PrepTema } from '@/components/PrepUpsell'
 
 export const dynamic = 'force-dynamic'
 
-// Página a la que llevan las funciones bloqueadas. Ya no manda al Club (pausado):
-// ofrece las guías y el Pack. ?tema=perro|movilidad decide qué guía va primero.
+// Página a la que llevan las funciones bloqueadas: planes de AllGo Travel App ($29/mes o $290/año).
+// ?tema=perro|movilidad decide qué guía se sugiere como alternativa.
 export default async function PaywallPage({
   params,
   searchParams,
@@ -26,8 +26,8 @@ export default async function PaywallPage({
         <PrepUpsell en={en} tema={t} />
         <p className="text-xs text-gray-500 text-center">
           {en
-            ? 'AllGo Travel App · one-time payment on Hotmart · 7-day guarantee'
-            : 'AllGo Travel App · pago único en Hotmart · garantía de 7 días'}
+            ? 'AllGo Travel App · secure payment on Hotmart · automatic renewal, cancel anytime · 7-day guarantee'
+            : 'AllGo Travel App · pago seguro en Hotmart · se renueva solo, cancela cuando quieras · garantía de 7 días'}
         </p>
       </div>
     </main>

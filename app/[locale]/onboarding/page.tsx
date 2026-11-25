@@ -6,6 +6,8 @@ import { Poppins, Inter } from 'next/font/google'
 import { useRouter, usePathname } from '@/i18n/navigation'
 import { useLocale } from 'next-intl'
 import { createSupabaseBrowser } from '@/lib/supabase-browser'
+import LegalLinks from '@/components/LegalLinks'
+import { ANNUAL_SAVINGS, APP_PRICE, CHECKOUT_URL, FOUNDER_SPOTS } from '@/lib/pricing'
 
 // ── Brand type system — mismo Poppins/Inter que el landing ───────────────
 const poppins = Poppins({ subsets: ['latin'], weight: ['600', '700', '800'], variable: '--font-poppins' })
@@ -39,14 +41,14 @@ const DISABILITY_OPTIONS = [
 ]
 
 const FEATURES = [
-  { es: '🌍 Alli, tu asistente IA — responde en segundos, 24/7',           en: '🌍 Alli, your AI assistant — responds in seconds, 24/7' },
-  { es: '✈️ Planificador de viajes personalizado a tus necesidades',       en: '✈️ Trip planner personalized to your disability' },
-  { es: '🗺️ 24+ destinos con rating real de accesibilidad verificado',     en: '🗺️ 24+ destinations with verified real accessibility ratings' },
-  { es: '🏥 Tarjeta Médica de Viaje — lista para imprimir o mostrar',      en: '🏥 Travel Medical Card — ready to print or show' },
-  { es: '💬 Tarjeta de Comunicación de emergencia en tu idioma',           en: '💬 Emergency Communication Card in your language' },
-  { es: '🐕 Guías de regulaciones para animales de servicio en 22 países', en: '🐕 Service animal regulation guides for 22 countries' },
-  { es: '📱 Funciona en iPhone, Android y tablet — siempre contigo',       en: '📱 Works on iPhone, Android and tablet — always with you' },
-  { es: '🇺🇸🇲🇽 Todo en español e inglés — sin barreras de idioma',       en: '🇺🇸🇲🇽 Everything in English and Spanish — no language barriers' },
+  { es: '🌍 Alli, tu asistente con IA — responde con la fuente y la fecha',  en: '🌍 Alli, your AI assistant — answers with source and date' },
+  { es: '✈️ Reglas de aerolíneas y cruceros para tu tipo de viaje',          en: '✈️ Airline and cruise rules for your kind of trip' },
+  { es: '🏥 Tarjeta Médica con QR — lista para imprimir o mostrar',          en: '🏥 Medical Card with QR — ready to print or show' },
+  { es: '🗂️ Bóveda de documentos con avisos de vencimiento',                en: '🗂️ Document vault with expiry reminders' },
+  { es: '💬 Tarjeta de Comunicación en tu idioma',                           en: '💬 Communication Card in your language' },
+  { es: '🐕 Reglas para viajar con perro de servicio por país',              en: '🐕 Service dog travel rules by country' },
+  { es: '📱 Funciona en iPhone, Android y tablet',                           en: '📱 Works on iPhone, Android and tablet' },
+  { es: '🇺🇸🇲🇽 Todo en español e inglés',                                   en: '🇺🇸🇲🇽 Everything in Spanish and English' },
 ]
 
 type T = (es: string, en: string) => string
@@ -692,22 +694,6 @@ function StepPricing({ t, uid }: { t: T; uid: string | null }) { // step 6
   return (
     <div className="min-h-screen overflow-y-auto flex flex-col items-center pt-8 pb-12 px-4">
 
-      {/* 🔥 Urgency banner — founder pricing */}
-      <div
-        className="w-full max-w-sm mb-5 mt-10"
-        style={{ animation: 'fadeInUp 0.4s ease-out 0.05s both' }}
-      >
-        <div className="bg-orange-500/20 border border-orange-400/50 rounded-xl px-4 py-2.5 flex items-center gap-2">
-          <span className="text-lg shrink-0">🔥</span>
-          <p className="text-orange-300 text-xs font-bold leading-snug">
-            {t(
-              'Precio de fundadores — solo por tiempo limitado. El precio subirá pronto.',
-              'Founder pricing — limited time only. Price will increase soon.'
-            )}
-          </p>
-        </div>
-      </div>
-
       {/* Emotional hook */}
       <div
         className="text-center mb-6 max-w-xs"
@@ -730,8 +716,8 @@ function StepPricing({ t, uid }: { t: T; uid: string | null }) { // step 6
         style={{ animation: 'fadeInUp 0.5s ease-out 0.25s both' }}
       >
         {t(
-          'Todo esto incluido con AllGo Travel',
-          'Everything included with AllGo Travel'
+          'Todo esto incluido con AllGo Travel App',
+          'Everything included with AllGo Travel App'
         )}
       </h1>
 
@@ -748,79 +734,43 @@ function StepPricing({ t, uid }: { t: T; uid: string | null }) { // step 6
         ))}
       </div>
 
-      {/* Social proof */}
-      <div
-        className="flex items-center gap-2 mb-6 max-w-xs"
-        style={{ animation: 'fadeInUp 0.4s ease-out 1.0s both' }}
-      >
-        <div className="flex -space-x-1.5 shrink-0">
-          {['#F97316', '#1B6FB5', '#0D9488', '#8B5CF6'].map((c, i) => (
-            <div
-              key={i}
-              className="w-7 h-7 rounded-full border-2 border-blue-900 flex items-center justify-center text-xs font-bold text-white shadow"
-              style={{ backgroundColor: c }}
-            >
-              {['M', 'L', 'A', 'R'][i]}
-            </div>
-          ))}
-        </div>
-        <p className="text-white/60 text-xs leading-snug">
-          {t(
-            'Cientos de viajeros con movilidad reducida ya confían en AllGo para cada viaje',
-            'Hundreds of travelers with disabilities already trust AllGo for every trip'
-          )}
-        </p>
-      </div>
-
-      {/* Pricing cards */}
+      {/* Pricing cards — precio único (lib/pricing.ts) */}
       <div
         className="flex flex-col gap-4 w-full max-w-sm mb-4"
         style={{ animation: 'fadeInUp 0.5s ease-out 1.1s both' }}
       >
-        {/* Annual — recommended */}
+        {/* Anual — recomendado */}
         <div className="relative bg-gradient-to-br from-orange-500/25 to-orange-600/10 border-2 border-orange-400 rounded-2xl p-5 shadow-xl shadow-orange-500/20">
           <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-orange-400 text-white text-xs font-extrabold px-4 py-1 rounded-full shadow-md whitespace-nowrap">
-            ⭐ {t('Más popular', 'Most popular')}
+            ⭐ {t('Mejor valor', 'Best value')}
           </div>
-
-          <div className="flex items-start justify-between mb-1 mt-1">
+          <div className="flex items-start justify-between mb-4 mt-1">
             <div>
               <p className="text-white font-extrabold text-lg leading-tight">
-                {t('Plan Fundador', 'Founding Plan')}
+                {t('Plan Anual', 'Annual Plan')}
               </p>
-              <div className="flex items-center gap-2 mt-1 flex-wrap">
-                <span className="bg-orange-400 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">
-                  {t('Precio de fundador', 'Founder price')}
-                </span>
-                <span className="text-white/50 text-xs line-through">$29</span>
-              </div>
+              <p className="text-orange-200 text-xs mt-1 font-semibold">
+                {t(`2 meses incluidos · ahorras $${ANNUAL_SAVINGS}`, `2 months included · save $${ANNUAL_SAVINGS}`)}
+              </p>
             </div>
             <div className="text-right shrink-0">
-              <p className="text-orange-300 font-extrabold text-3xl leading-none">$19</p>
-              <p className="text-white/55 text-xs mt-0.5">{t('/mes', '/month')}</p>
+              <p className="text-orange-300 font-extrabold text-3xl leading-none">${APP_PRICE.annual}</p>
+              <p className="text-white/55 text-xs mt-0.5">{t('/año', '/year')}</p>
             </div>
           </div>
-
-          {/* Price anchoring — per day & per month */}
-          <div className="flex items-center gap-3 mb-4 mt-2">
-            <span className="bg-blue-500/20 border border-blue-400/40 rounded-lg px-3 py-1 text-xs text-blue-300 font-semibold">
-              {t('🔥 Cupos de fundador limitados', '🔥 Limited founding spots')}
-            </span>
-          </div>
-
           <button
-            onClick={() => finish('https://pay.hotmart.com/Q107023060D?off=osgbatei')}
+            onClick={() => finish(CHECKOUT_URL.annual)}
             disabled={finishing}
             className="w-full bg-orange-500 hover:bg-orange-400 hover:-translate-y-0.5 active:scale-[0.98] disabled:opacity-60 text-white font-extrabold text-base py-4 rounded-xl shadow-lg shadow-orange-500/30 transition-all duration-200"
           >
-            {finishing ? '···' : t('Unirme por $14.99/mes', 'Join for $14.99/mo')} →
+            {finishing ? '···' : t(`Comenzar anual — $${APP_PRICE.annual}`, `Start annual — $${APP_PRICE.annual}`)} →
           </button>
           <p className="text-center text-orange-200/70 text-xs mt-2">
-            {t('✅ Pago seguro · 🔒 Garantía 7 días', '✅ Secure payment · 🔒 7-day guarantee')}
+            {t('✅ Pago seguro en Hotmart · 🔒 Garantía 7 días', '✅ Secure payment on Hotmart · 🔒 7-day guarantee')}
           </p>
         </div>
 
-        {/* Monthly */}
+        {/* Mensual */}
         <div className="bg-white/10 border border-white/20 rounded-2xl p-5">
           <div className="flex items-start justify-between mb-4">
             <div>
@@ -828,47 +778,29 @@ function StepPricing({ t, uid }: { t: T; uid: string | null }) { // step 6
                 {t('Plan Mensual', 'Monthly Plan')}
               </p>
               <p className="text-white/50 text-xs mt-1">
-                {t('Sin compromiso de largo plazo', 'No long-term commitment')}
+                {t('Sin permanencia', 'No long-term commitment')}
               </p>
             </div>
             <div className="text-right shrink-0">
-              <p className="text-white font-extrabold text-3xl leading-none">$29</p>
+              <p className="text-white font-extrabold text-3xl leading-none">${APP_PRICE.monthly}</p>
               <p className="text-white/55 text-xs mt-0.5">{t('/mes', '/month')}</p>
             </div>
           </div>
           <button
-            onClick={() => finish('https://pay.hotmart.com/Q107023060D?off=zk0d9b2e')}
+            onClick={() => finish(CHECKOUT_URL.monthly)}
             disabled={finishing}
             className="w-full bg-white/20 hover:bg-white/30 active:scale-[0.98] disabled:opacity-60 border border-white/30 text-white font-bold text-base py-4 rounded-xl transition-all duration-200"
           >
-            {finishing ? '···' : t('Comenzar mensual — $29', 'Start monthly — $29')} →
+            {finishing ? '···' : t(`Comenzar mensual — $${APP_PRICE.monthly}`, `Start monthly — $${APP_PRICE.monthly}`)} →
           </button>
         </div>
 
-        {/* Anual */}
-        <div className="bg-white/10 border border-white/20 rounded-2xl p-5">
-          <div className="flex items-start justify-between mb-4">
-            <div>
-              <p className="text-white font-extrabold text-lg leading-tight">
-                {t('Plan Anual', 'Annual Plan')}
-              </p>
-              <p className="text-white/50 text-xs mt-1">
-                {t('Ahorra vs mensual', 'Save vs monthly')}
-              </p>
-            </div>
-            <div className="text-right shrink-0">
-              <p className="text-white font-extrabold text-3xl leading-none">$290</p>
-              <p className="text-white/55 text-xs mt-0.5">{t('/año', '/year')}</p>
-            </div>
-          </div>
-          <button
-            onClick={() => finish('https://pay.hotmart.com/Q107023060D?off=2nx7unav')}
-            disabled={finishing}
-            className="w-full bg-white/20 hover:bg-white/30 active:scale-[0.98] disabled:opacity-60 border border-white/30 text-white font-bold text-base py-4 rounded-xl transition-all duration-200"
-          >
-            {finishing ? '···' : t('Comenzar anual — $290', 'Start annual — $290')} →
-          </button>
-        </div>
+        <p className="text-white/70 text-xs text-center leading-relaxed">
+          {t(
+            `Las primeras ${FOUNDER_SPOTS} personas conservan $${APP_PRICE.monthly}/mes para siempre, aunque el precio suba. Usa en Hotmart el mismo correo de tu cuenta.`,
+            `The first ${FOUNDER_SPOTS} members keep $${APP_PRICE.monthly}/month forever, even if the price goes up. Use the same email in Hotmart as in your account.`
+          )}
+        </p>
       </div>
 
       {/* 7-day guarantee */}
@@ -884,8 +816,8 @@ function StepPricing({ t, uid }: { t: T; uid: string | null }) { // step 6
             </p>
             <p className="text-white/50 text-xs mt-0.5 leading-relaxed">
               {t(
-                'Si no estás satisfecho en los primeros 7 días, te devolvemos tu dinero. Sin preguntas.',
-                'If you\'re not satisfied in the first 7 days, we refund you. No questions asked.'
+                'Si en los primeros 7 días no te sirve, pides el reembolso en Hotmart o escribiéndonos.',
+                'If it doesn\'t work for you in the first 7 days, request a refund in Hotmart or write to us.'
               )}
             </p>
           </div>
@@ -893,15 +825,18 @@ function StepPricing({ t, uid }: { t: T; uid: string | null }) { // step 6
       </div>
 
       <p className="text-white/40 text-xs text-center mb-6">
-        {t('Cancela cuando quieras. Sin compromisos.', 'Cancel anytime. No commitments.')}
+        {t('Se renueva solo. Cancela cuando quieras desde Hotmart.', 'Renews automatically. Cancel anytime in Hotmart.')}
       </p>
+      <div className="mb-6 text-center [&_a]:text-white/60 [&_p]:text-white/50">
+        <LegalLinks en={t('es', 'en') === 'en'} />
+      </div>
 
       <button
         onClick={() => finish('dashboard')}
         disabled={finishing}
         className="text-white/45 hover:text-white/80 text-sm transition-colors underline underline-offset-2 disabled:opacity-40"
       >
-        {t('Ya tengo membresía →', 'I already have a membership →')}
+        {t('Ya tengo un plan · ir a mi panel →', 'I already have a plan · go to my dashboard →')}
       </button>
     </div>
   )
