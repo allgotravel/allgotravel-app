@@ -273,7 +273,7 @@ document.addEventListener('DOMContentLoaded', function(){
   window.ALLGO_SCK = src || DEF;
   function tag(){
     document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(function(a){
-      try{ var u=new URL(a.href); u.searchParams.set('sck', window.ALLGO_SCK); a.href=u.toString(); }catch(e){}
+      try{ var u=new URL(a.href); u.searchParams.set('sck', window.ALLGO_SCK); if(!u.searchParams.get('src')) u.searchParams.set('src', window.ALLGO_SCK); a.href=u.toString(); }catch(e){}
     });
   }
   if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', tag); } else { tag(); }

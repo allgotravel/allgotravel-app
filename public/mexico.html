@@ -264,7 +264,7 @@ var HOTMART_MEXICO_URL = 'https://pay.hotmart.com/T107935222A';
   function wire(){
     document.querySelectorAll('a.buy').forEach(function(a){
       if(!ready){ a.setAttribute('href','#precio'); return; }
-      try{ var u=new URL(HOTMART_MEXICO_URL); u.searchParams.set('sck', window.ALLGO_SCK); a.href=u.toString(); }catch(e){ a.href=HOTMART_MEXICO_URL; }
+      try{ var u=new URL(HOTMART_MEXICO_URL); u.searchParams.set('sck', window.ALLGO_SCK); u.searchParams.set('src', window.ALLGO_SCK); a.href=u.toString(); }catch(e){ a.href=HOTMART_MEXICO_URL; }
       a.target='_blank'; a.rel='noopener';
       a.addEventListener('click', function(){
         if (typeof window.fbq === 'function') {
