@@ -220,6 +220,33 @@
  .cost .src{display:block;margin-top:8px;font-size:.85rem;color:var(--grey)}
  .cost .src a{color:var(--teal)}
 
+
+/* v5: primera pantalla (filtro, garantía, prueba) + desvío apoyo emocional */
+.fit-q{margin:0 0 8px;font-weight:800;color:#fff;font-size:.98rem}
+.fit-chips{display:flex;gap:10px;margin:0 0 18px;max-width:460px}
+.fit-chip{flex:1 1 0;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 8px;border-radius:14px;font-weight:800;font-size:.95rem;text-decoration:none;line-height:1.2}
+.fit-chip small{display:block;font-weight:600;font-size:.76rem;margin-top:3px;opacity:.85}
+.fit-chip.yes{background:#fff;color:var(--teald)}
+.fit-chip.esa{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.75)}
+.hero .checks{margin-bottom:20px}
+.guar-box{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.13);border:1.5px solid rgba(255,255,255,.45);border-radius:14px;padding:12px 14px;margin:16px 0 0;max-width:460px;font-size:.94rem;line-height:1.4;color:#fff;text-align:left}
+.guar-box .gi{font-size:1.3rem;line-height:1}
+.hero .hero-pay{margin:10px 0 0;color:#DCF0F1}
+.hero-proof{margin:16px 0 0;max-width:460px;border-top:1px solid rgba(255,255,255,.25);padding-top:12px}
+.hero-proof p{margin:0 0 6px;font-size:.9rem;line-height:1.4;color:#DCF0F1}
+.hero-proof .hp-quote{font-style:italic;color:#fff}
+.hero-proof .hp-quote b{font-style:normal;font-weight:700;color:#DCF0F1}
+.esa{padding:34px 0;background:#F4F8FB;scroll-margin-top:10px}
+.esa-card{max-width:760px;margin:0 auto;background:#fff;border:2px solid #CFE3F2;border-radius:18px;padding:22px}
+.esa-card h2{font-size:1.4rem;margin:0 0 10px;color:var(--teald)}
+.esa-card p,.esa-card li{font-size:1rem;line-height:1.5;color:var(--ink)}
+.esa-card ul{margin:10px 0 14px;padding-left:20px;display:grid;gap:6px}
+.esa-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 12px}
+.esa-btn{display:inline-block;background:var(--teal);color:#fff;font-weight:800;padding:13px 22px;border-radius:40px;text-decoration:none}
+.esa-link{font-weight:700;color:var(--teald)}
+.esa-note{font-size:.9rem!important;color:var(--grey)!important;margin:0}
+#para-servicio{scroll-margin-top:20px}
+@media(max-width:800px){ .hero{padding-top:44px} .hero .tag{font-size:.74rem;padding:5px 10px;margin-bottom:12px} .hero h1{font-size:1.5rem;margin-bottom:14px} .hero .checks{gap:7px} .hero .checks li{font-size:.97rem} .hero .btn{display:block;text-align:center} .esa-btn{display:block;text-align:center;width:100%} }
 </style>
 <!-- Meta Pixel Code (AllGo Travel App) -->
 <script>
@@ -323,18 +350,25 @@ document.addEventListener('DOMContentLoaded', function(){
  <div class="wrap">
   <div class="grid">
    <div>
-    <span class="tag"><span class="es">AllGo Travel App · Guía digital · Revisado: noviembre 2026</span><span class="en">AllGo Travel App · Digital guide · Reviewed: November 2026</span></span>
-    <h1><span class="es">Vuela con tu perro de servicio sabiendo qué preparar, qué presentar y qué hacer si te ponen una objeción.</span><span class="en">Fly with your service dog knowing what to prepare, what to present and what to do if someone raises an objection.</span></h1>
-    <p class="line"><span class="es">Una guía digital (PDF) en español e inglés para que <b>tú</b> prepares tu viaje paso a paso. No es un servicio: no hacemos el trámite por ti, te enseñamos a hacerlo bien.</span><span class="en">A digital guide (PDF) in Spanish and English so <b>you</b> can prepare your trip step by step. It's not a service: we don't do the paperwork for you, we show you how to do it right.</span></p>
-    <ul class="checks">
+    <span class="tag"><span class="es">Guía digital (PDF) · Español + inglés · Revisada: noviembre 2026</span><span class="en">Digital guide (PDF) · Spanish + English · Reviewed: November 2026</span></span>
+    <h1><span class="es">Vuela con tu perro de servicio sabiendo qué preparar, qué presentar y qué responder en el mostrador.</span><span class="en">Fly with your service dog knowing what to prepare, what to present and how to respond at the counter.</span></h1>
+    <p class="fit-q"><span class="es">¿Es para ti? Tu perro es…</span><span class="en">Is it for you? Your dog is…</span></p>
+    <div class="fit-chips">
+     <a class="fit-chip yes" href="#para-servicio"><span class="es">🦮 De servicio<small>entrenado en tareas</small></span><span class="en">🦮 A service dog<small>task-trained</small></span></a>
+     <a class="fit-chip esa" href="#apoyo-emocional"><span class="es">💙 De apoyo emocional<small>mira qué sí te sirve</small></span><span class="en">💙 Emotional support<small>see what does help</small></span></a>
+    </div>
+    <ul class="checks" id="para-servicio">
      <li><span class="es">Completa el formulario del DOT sin adivinar qué poner</span><span class="en">Fill out the DOT form without guessing what to write</span></li>
      <li><span class="es">Revisa los requisitos de tu aerolínea y destino antes del vuelo</span><span class="en">Check your airline and destination requirements before the flight</span></li>
      <li><span class="es">Llega al mostrador sabiendo qué presentar y cómo responder</span><span class="en">Get to the counter knowing what to present and how to respond</span></li>
     </ul>
     <a class="btn" href="https://payhip.com/buy?link=s1x5w" target="_blank" rel="noopener"><span class="es">QUIERO PREPARAR MI VIAJE — $37.00</span><span class="en">GET MY TRIP READY — $37.00</span></a>
-    <p class="fit-note"><span class="es">Para perros de servicio (no apoyo emocional) · Tú haces el trámite, la guía te lleva paso a paso · Garantía de 7 días</span><span class="en">For service dogs (not emotional support) · You do the paperwork, the guide walks you through it · 7-day guarantee</span></p>
-    <p class="guar"><span class="es">🛡️ Garantía de 7 días sobre el contenido de la guía · Revisado: noviembre 2026</span><span class="en">🛡️ 7-day guarantee on the guide’s content · Reviewed: November 2026</span></p>
-    <p class="pay-note"><span class="es">🔒 Pago seguro con PayPal o tarjeta, con recibo · solo te pedimos tu email y tu código postal · la guía llega a tu email al instante</span><span class="en">🔒 Secure payment with PayPal or card, with a receipt · we only ask for your email and ZIP code · the guide arrives in your email instantly</span></p>
+    <div class="guar-box"><span class="gi" aria-hidden="true">🛡️</span><span><span class="es"><b>Garantía de 7 días:</b> si la guía no es lo que esperabas, te devolvemos el 100%. Solo escríbenos.</span><span class="en"><b>7-day guarantee:</b> if the guide isn’t what you expected, we refund 100%. Just write to us.</span></span></div>
+    <p class="pay-note hero-pay"><span class="es">🔒 Pago único con PayPal o tarjeta · la guía llega a tu email al instante</span><span class="en">🔒 One-time payment with PayPal or card · the guide arrives in your email instantly</span></p>
+    <div class="hero-proof">
+     <p class="hp-quote"><span class="es">“Es espectacular, muy práctico y una excelente ayuda.” <b>— Bertha, Instagram</b></span><span class="en">“It’s spectacular, very practical and a great help.” <b>— Bertha, Instagram</b></span></p>
+     <p class="hp-facts"><span class="es">Basada en fuentes oficiales (DOT, ADA y CDC) · Hecha por Yadira, que viaja con su papá y con Luna, su perrita de servicio</span><span class="en">Based on official sources (DOT, ADA and CDC) · Made by Yadira, who travels with her dad and with Luna, her service dog</span></p>
+    </div>
    </div>
    <div><img src="/img/perro-hero.webp" width="700" height="1244" alt="Perro de servicio con mochila de AllGo Travel App en la sala de embarque" data-alt-es="Perro de servicio con mochila de AllGo Travel App en la sala de embarque" data-alt-en="Service dog with an AllGo Travel App backpack in the boarding lounge"></div>
   </div>
@@ -342,6 +376,25 @@ document.addEventListener('DOMContentLoaded', function(){
  </div>
 </div>
 <div class="brandbar"></div>
+
+<!-- NUEVO v5: desvío honesto para perro de apoyo emocional -->
+<section class="esa" id="apoyo-emocional">
+ <div class="wrap">
+  <div class="esa-card">
+   <h2><span class="es">💙 ¿Tu perro es de apoyo emocional?</span><span class="en">💙 Is your dog an emotional support animal?</span></h2>
+   <p><span class="es">Esta guía no es para ti, y prefiero decírtelo antes de que pagues. Desde 2021, en vuelos de EE. UU., el perro de apoyo emocional viaja como mascota (con tarifa y transportadora). Ninguna carta comprada por internet lo convierte en perro de servicio.</span><span class="en">This guide isn’t for you, and I’d rather tell you before you pay. Since 2021, on U.S. flights, emotional support dogs travel as pets (with a fee and a carrier). No letter bought online turns them into a service dog.</span></p>
+   <ul>
+    <li><span class="es"><b>¿Viajas entre EE. UU. y México?</b> La guía Patitas Viajeras Sin Fronteras ($17) es para mascotas y perros de servicio, con el calendario de ida y regreso.</span><span class="en"><b>Traveling between the U.S. and Mexico?</b> The Patitas Viajeras Sin Fronteras guide ($17, in Spanish) is for pets and service dogs, with a round-trip calendar.</span></li>
+    <li><span class="es"><b>¿Otro destino?</b> Escríbeme por WhatsApp y te digo qué te sirve.</span><span class="en"><b>Another destination?</b> Message me on WhatsApp and I’ll tell you what helps.</span></li>
+   </ul>
+   <div class="esa-btns">
+    <a class="esa-btn" href="/mexico.html?src=perro-esa"><span class="es">Ver la guía de México — $17</span><span class="en">See the Mexico guide — $17</span></a>
+    <a class="esa-link" href="https://wa.me/19545464344" target="_blank" rel="noopener"><span class="es">💬 Escribir por WhatsApp</span><span class="en">💬 Message on WhatsApp</span></a>
+   </div>
+   <p class="esa-note"><span class="es">¿Tu perro está entrenado en tareas (por ejemplo, servicio psiquiátrico)? Entonces es perro de servicio y esta guía sí es para ti. <a href="#para-servicio">Volver arriba</a></span><span class="en">Is your dog task-trained (for example, a psychiatric service dog)? Then it’s a service dog and this guide is for you. <a href="#para-servicio">Back to top</a></span></p>
+  </div>
+ </div>
+</section>
 
 <!-- NUEVO v4: responde la objeción de buscarlo sola -->
 <section class="why" id="por-que">
