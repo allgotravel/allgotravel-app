@@ -1,9 +1,10 @@
 'use client'
 import { useState } from 'react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { useRouter, Link } from '@/i18n/navigation'
 import { createSupabaseBrowser } from '@/lib/supabase-browser'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
+import { LEGAL_VERSION } from '@/lib/legalVersion'
 
 export default function RegisterPage() {
   const t = useTranslations('register')
@@ -14,15 +15,32 @@ export default function RegisterPage() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [acceptTerms, setAcceptTerms] = useState(false)
+  const [acceptHealth, setAcceptHealth] = useState(false)
+  const locale = useLocale()
+  const en = locale === 'en'
 
   async function handleRegister(e: React.FormEvent) {
     e.preventDefault()
+    if (!acceptTerms || !acceptHealth) {
+      setError(en ? 'Please check both boxes to create your account.' : 'Marca las dos casillas para crear tu cuenta.')
+      return
+    }
     setLoading(true)
     setError('')
+    const acceptedAt = new Date().toISOString()
     const { error } = await supabase.auth.signUp({
       email,
       password,
-      options: { data: { full_name: fullName } },
+      options: {
+        data: {
+          full_name: fullName,
+          // Prueba de aceptación (fecha y versión de los textos legales).
+          terms_accepted_at: acceptedAt,
+          terms_version: LEGAL_VERSION,
+          health_consent_at: acceptedAt,
+        },
+      },
     })
     if (error) {
       setError(error.message)
@@ -73,10 +91,40 @@ export default function RegisterPage() {
               className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
+          <label className="flex items-start gap-3 text-sm text-gray-700">
+            <input
+              type="checkbox"
+              required
+              checked={acceptTerms}
+              onChange={e => setAcceptTerms(e.target.checked)}
+              className="mt-0.5 h-5 w-5 shrink-0 accent-blue-600"
+            />
+            <span>
+              {en ? 'I am 18 or older and I accept the ' : 'Tengo 18 años o más y acepto los '}
+              <a href={`/${locale}/terminos`} target="_blank" rel="noopener" className="text-blue-600 underline">{en ? 'Terms' : 'Términos'}</a>
+              {en ? ' and the ' : ' y la '}
+              <a href={`/${locale}/privacidad`} target="_blank" rel="noopener" className="text-blue-600 underline">{en ? 'Privacy Policy' : 'Privacidad'}</a>
+              {en ? ' of AllGo Travel App.' : ' de AllGo Travel App.'}
+            </span>
+          </label>
+          <label className="flex items-start gap-3 text-sm text-gray-700">
+            <input
+              type="checkbox"
+              required
+              checked={acceptHealth}
+              onChange={e => setAcceptHealth(e.target.checked)}
+              className="mt-0.5 h-5 w-5 shrink-0 accent-blue-600"
+            />
+            <span>
+              {en
+                ? 'I agree that AllGo Travel App stores the health data I choose to enter, only for my medical card, my reminders and my profile. It is never sold or used for ads.'
+                : 'Acepto que AllGo Travel App guarde los datos de salud que yo decida cargar, solo para mi tarjeta médica, mis recordatorios y mi perfil. Nunca se venden ni se usan para publicidad.'}
+            </span>
+          </label>
           {error && <p className="text-red-500 text-sm">{error}</p>}
           <button
             type="submit"
-            disabled={loading}
+            disabled={loading || !acceptTerms || !acceptHealth}
             className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-2 rounded-lg transition disabled:opacity-50"
           >
             {loading ? t('loading') : t('submit')}

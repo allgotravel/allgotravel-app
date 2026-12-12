@@ -351,7 +351,7 @@ export default function HomeClient() {
       </section>
 
       {/* ── PRÓXIMAMENTE: one short line only (out of the main flow) ── */}
-      <p className="soonline" id="pronto">{t('h3SoonLine')}</p>
+      <p className="soonline" id="pronto"><a href={`/${locale}/membresia`} style={{ textDecoration: 'underline' }}>{t('h3SoonLine')}</a></p>
 
       {/* ── FOOTER ── */}
       <footer>
@@ -369,7 +369,10 @@ export default function HomeClient() {
               <a href="/mexico.html">{locale === 'en' ? 'Dog travel US ⇄ Mexico' : 'Viajar con tu perro EE. UU. ⇄ México'}</a>
               <a href="/kit.html">{locale === 'en' ? 'Pre-flight review' : 'Revisión Pre-Vuelo'}</a>
               <a href={`/${locale}/nosotros`}>{locale === 'en' ? 'About us' : 'Quiénes somos'}</a>
-              <a href="https://ig.me/m/allgotravelapp" target="_blank" rel="noopener">{t('footLinkContact')}</a></div>
+              <a href="https://ig.me/m/allgotravelapp" target="_blank" rel="noopener">{t('footLinkContact')}</a>
+              <a href={`/${locale}/membresia`}>{locale === 'en' ? 'AllGo Travel App plans' : 'Planes de AllGo Travel App'}</a>
+              <a href={`/${locale}/terminos`}>{locale === 'en' ? 'Terms' : 'Términos'}</a>
+              <a href={`/${locale}/privacidad`}>{locale === 'en' ? 'Privacy' : 'Privacidad'}</a></div>
             <div><h4>{t('footCommunity')}</h4><a href="https://instagram.com/allgotravelapp" target="_blank" rel="noopener">Instagram @allgotravelapp</a></div>
           </div>
           <div className="legal">{t('footLegal')}</div>

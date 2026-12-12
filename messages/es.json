@@ -99,13 +99,14 @@
   },
   "chat": {
     "title": "Alli 🌍",
-    "subtitle": "Tu asistente de viajes accesibles",
+    "subtitle": "Tu asistente con IA",
     "open": "Abrir chat",
     "close": "Cerrar chat",
     "placeholder": "¿En qué te puedo ayudar?",
     "send": "Enviar",
-    "empty": "¡Hola! Soy Alli, tu asistente de viajes accesibles 🌍 ¿En qué te puedo ayudar hoy?",
-    "error": "Ocurrió un error. Por favor intenta de nuevo."
+    "empty": "¡Hola! Soy Alli, tu asistente con IA de AllGo Travel App 🌍 ¿Cómo te ayudo a preparar tu viaje?",
+    "error": "Ocurrió un error. Por favor intenta de nuevo.",
+    "disclaimer": "Soy una IA y puedo equivocarme. Cito la fuente y la fecha: confirma lo importante con la fuente oficial. En una emergencia, llama al 911."
   },
   "destinations": {
     "title": "Destinos accesibles",
@@ -496,7 +497,7 @@
     "h3Trust2026": "contenido revisado y actualizado",
     "h3FinalText": "No dejes para el mostrador las dudas que puedes resolver antes de salir de casa. Elige el sistema que corresponde a tu viaje y prepárate con información contrastada con fuentes oficiales.",
     "h3FinalFine": "Desde $17 · Pago único · Acceso inmediato · Garantía de 7 días · Revisado: septiembre y octubre 2026",
-    "h3SoonLine": "Próximamente: Alli, tu asistente con IA, la app y el Club.",
+    "h3SoonLine": "Nuevo: AllGo Travel App con Alli, tu asistente con IA. Ver planes →",
     "h3HeroCta": "Elegir mi guía →",
     "h3From": "Desde $17 · Pago único · Garantía de 7 días · Revisado: septiembre y octubre 2026",
     "h3DogSys": "Sistema de preparación para volar con tu perro de servicio",
