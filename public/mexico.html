@@ -310,6 +310,20 @@ var HOTMART_MEXICO_URL = 'https://pay.hotmart.com/T107935222A';
 }
 
 </style>
+<style>
+/* v8 comparación "por tu cuenta vs con la guía" y línea de confianza */
+.vs2{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:900px;margin:18px auto 0;text-align:left}
+.vs2 .col{border-radius:16px;padding:18px 18px 8px;background:#fff;border:1px solid #d9e3e5}
+.vs2 .col.solo{background:#F3F4F5}
+.vs2 .col.guia{border:2px solid #12867C}
+.vs2 h3{font-size:1.05rem;margin:0 0 10px;color:#1F2A2E}
+.vs2 ul{max-width:none!important;margin:0!important;padding:0;list-style:none;display:grid;gap:10px}
+.vs2 li{position:relative;padding-left:26px;font-size:.98rem;line-height:1.45}
+.vs2 .solo li:before{content:"✕";position:absolute;left:0;color:#8a949a;font-weight:800}
+.vs2 .guia li:before{content:"✓";position:absolute;left:0;color:#12867C;font-weight:800}
+.trustline{font-size:.84rem;line-height:1.45;margin:8px 0 0;opacity:.92}
+@media(max-width:800px){.vs2{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -328,6 +342,7 @@ var HOTMART_MEXICO_URL = 'https://pay.hotmart.com/T107935222A';
     </div>
     <a class="btn buy" href="#precio">QUIERO PREPARAR MI VIAJE CON MI PERRO — $17</a>
     <p class="pay-note">🛡️ <b>Garantía de 7 días sobre el contenido de la guía</b> · Revisado: diciembre 2026 · 🔒 Pago único en Hotmart, con recibo · Acceso inmediato por correo</p>
+    <p class="trustline">✔ No somos del gobierno ni vendemos certificados · All Go Travel LLC, empresa de Florida · Te responde una persona real por WhatsApp</p>
     <details class="fold"><summary class="fold-btn">Ver los 3 papeles que vas a necesitar ▾</summary>
 <div class="papers">
      <p class="pt">Los 3 papeles que vas a necesitar</p>
@@ -390,12 +405,12 @@ var HOTMART_MEXICO_URL = 'https://pay.hotmart.com/T107935222A';
   <p class="tease">¿Qué día vas a cada veterinario, cómo encuentras al de México antes de irte y qué revisas en cada papel? <b>Eso es lo que te da la guía, con fechas reales.</b></p>
   <div class="pub">
    <p class="pt">Sí, la información es pública. Esto es lo que pagas:</p>
-   <ul>
+   <div class="vs2"><div class="col solo"><h3>Si lo buscas por tu cuenta</h3><ul><li>4 agencias distintas (USDA, CDC, CBP y SENASICA), la mayoría en inglés.</li><li>Ninguna te dice qué día ir a cada veterinario.</li><li>Te enteras de que el papel no sirve en la garita.</li></ul></div><div class="col guia"><h3>Con la guía</h3><ul>
     <li>Todo en orden en una sola guía, en español, en vez de 4 agencias, la mayoría con páginas en inglés.</li>
     <li>Ejemplos con fechas concretas: el calendario de ida y de regreso, y el guion para llamar al veterinario.</li>
     <li>Los 9 errores que dejan a un perro en la frontera.</li>
     <li>La fuente oficial y la fecha de cada regla (USDA APHIS, CDC, CBP, SENASICA), para que lo verifiques tú.</li>
-   </ul>
+   </ul></div></div>
    <p class="cost"><b>El error más caro:</b> sacar en EE. UU. el papel para volver. Para regresar, el certificado de libre de gusano barrenador lo firma un veterinario autorizado <b>en México</b>, con la inspección hecha dentro de los 5 días antes de regresar. Si no lo tienes, tu perro no cumple el requisito para volver a entrar.
     <span class="src">Fuente: <a href="https://www.aphis.usda.gov/pet-travel/another-country-to-us-import/dogs" target="_blank" rel="noopener">USDA APHIS · Bring a Pet Dog into the United States</a>.</span></p>
   </div>

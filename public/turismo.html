@@ -309,6 +309,20 @@ document.addEventListener('DOMContentLoaded', function(){
 @media(min-width:900px){.peek .shots{justify-content:center}}
 
 </style>
+<style>
+/* v8 comparación "por tu cuenta vs con la guía" y línea de confianza */
+.vs2{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:900px;margin:18px auto 0;text-align:left}
+.vs2 .col{border-radius:16px;padding:18px 18px 8px;background:#fff;border:1px solid #d9e3e5}
+.vs2 .col.solo{background:#F3F4F5}
+.vs2 .col.guia{border:2px solid #0E7C86}
+.vs2 h3{font-size:1.05rem;margin:0 0 10px;color:#1F2A2E}
+.vs2 ul{max-width:none!important;margin:0!important;padding:0;list-style:none;display:grid;gap:10px}
+.vs2 li{position:relative;padding-left:26px;font-size:.98rem;line-height:1.45}
+.vs2 .solo li:before{content:"✕";position:absolute;left:0;color:#8a949a;font-weight:800}
+.vs2 .guia li:before{content:"✓";position:absolute;left:0;color:#0E7C86;font-weight:800}
+.trustline{font-size:.84rem;line-height:1.45;margin:8px 0 0;opacity:.92}
+@media(max-width:800px){.vs2{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -328,6 +342,7 @@ document.addEventListener('DOMContentLoaded', function(){
         </ul>
         <a class="btn" href="https://pay.hotmart.com/O106521584H" target="_blank" rel="noopener">QUIERO PREPARAR SU VIAJE — $37</a>
         <p class="guar">🛡️ Garantía de 7 días sobre el contenido de la guía · Revisado: septiembre 2026</p>
+        <p class="trustline">✔ No somos del gobierno ni vendemos certificados · All Go Travel LLC, empresa de Florida · Te responde una persona real por WhatsApp</p>
         <p class="pay-note">🔒 Pago seguro en Hotmart, con recibo · Acceso inmediato · Tarjeta, PayPal o Venmo · o paga en 30 días con Klarna (según tu país) · Sistema digital en español</p>
       </div>
       <div>
@@ -358,12 +373,12 @@ document.addEventListener('DOMContentLoaded', function(){
   <div class="wrap">
     <h2>“¿Por qué pagar si lo puedo buscar?”</h2>
     <p class="lead"><b>Sí, la información es pública. Esto es lo que pagas:</b></p>
-    <ul>
+    <div class="vs2"><div class="col solo"><h3>Si lo buscas por tu cuenta</h3><ul><li>Horas saltando entre decenas de páginas, casi todas en inglés.</li><li>Reglas viejas en blogs desactualizados.</li><li>Descubres lo que faltaba cuando ya estás en el aeropuerto.</li></ul></div><div class="col guia"><h3>Con Turismo Sin Fronteras</h3><ul>
       <li>Todo en orden en un solo sistema, en español, para no saltar entre decenas de páginas en inglés.</li>
       <li>Ejemplos listos para usar: 4 correos para copiar y enviar y más de 35 frases para el aeropuerto, el avión, el hotel y el transporte.</li>
       <li>Qué confirmar por escrito antes de salir, un plan B si la asistencia falla y qué debe cubrir tu seguro (incluida la pérdida o el daño de la silla y el equipo).</li>
       <li>Las fuentes oficiales citadas (TSA, la norma del DOT 14 CFR 382, el Reglamento europeo 1107/2006), para que lo verifiques tú.</li>
-    </ul>
+    </ul></div></div>
     <div class="cost"><b>Lo que cuesta no prepararse:</b> en 2025, las principales aerolíneas de EE. UU. que reportan al DOT transportaron 907,259 sillas de ruedas y scooters en vuelos nacionales, y el 1.09% (más de 9,800) se extravió, se dañó o se entregó con retraso. Es más de 1 de cada 100.
       <span class="src">Fuente: análisis de <a href="https://wheelchairtravel.org/ranking-airlines-wheelchair-damage-2026/" target="_blank" rel="noopener">WheelchairTravel.org</a> con datos del Departamento de Transporte de EE. UU. (<a href="https://www.transportation.gov/resources/individuals/aviation-consumer-protection/february-2026-air-travel-consumer-report" target="_blank" rel="noopener">Air Travel Consumer Report, feb. 2026</a>).</span>
     </div>
