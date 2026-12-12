@@ -279,6 +279,37 @@ var HOTMART_MEXICO_URL = 'https://pay.hotmart.com/T107935222A';
 })();
 </script>
 <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","z0dssbdtze");</script>
+<style>
+/* v7 landing corta: arriba = gancho, precio, botón y garantía; el detalle va tras un toque (acordeón) */
+.fold{margin:0}
+.fold>summary{list-style:none;cursor:pointer}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary.fold-btn{display:block;max-width:520px;margin:18px auto;text-align:center;font-weight:800;font-size:1rem;line-height:1.3;color:#0B1F3A;background:#fff;border:2px solid #12867C;border-radius:40px;padding:13px 20px;box-shadow:none;float:none}
+.fold>summary.fold-btn:after{content:none!important}
+.fold[open]>summary.fold-btn{margin-bottom:22px}
+.foldsec{padding:0 20px}
+.foldsec>.fold>summary.fold-btn{margin-top:26px;margin-bottom:26px}
+.foldsec>.fold[open]>summary.fold-btn{margin-bottom:6px}
+.fold-inline{margin:4px 0 8px}
+.fold-inline>summary{cursor:pointer;color:#12867C;font-weight:800;margin:4px 0 10px;list-style:none}
+.fold-inline>summary::-webkit-details-marker{display:none}
+.midcta{padding:30px 20px;text-align:center}
+.midcta .guar,.midcta .pay-note{margin:10px auto 0}
+.faq details.fold,.allgo-faq details.fold{background:none;border:0;border-left:0!important;box-shadow:none;overflow:visible;max-width:none;border-radius:0;margin:0}
+.short{list-style:none;margin:14px 0 6px;padding:0;display:grid;gap:9px;text-align:left}
+.short li{position:relative;padding-left:28px;font-size:1.02rem;line-height:1.45;font-weight:600}
+.short li:before{content:"✓";position:absolute;left:2px;top:0;color:#12867C;font-weight:800}
+
+.hero .fold>summary.fold-btn{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.65);margin:16px 0 4px;max-width:none}
+.hero .fold[open]>summary.fold-btn{margin-bottom:12px}
+.faq details.fold>summary.fold-btn{padding:13px 20px}
+@media(max-width:800px){
+ .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px}
+ .shots>figure{flex:0 0 72%;scroll-snap-align:start}
+ .shots .pv{height:240px}
+}
+
+</style>
 </head>
 <body>
 
@@ -289,10 +320,16 @@ var HOTMART_MEXICO_URL = 'https://pay.hotmart.com/T107935222A';
   <div class="grid">
    <div>
     <span class="tag">ALLGO TRAVEL APP · REVISADO: OCTUBRE 2026</span>
-    <p class="name">🐾 Patitas Viajeras Sin Fronteras · Sistema Ida y Regreso · Revisado: octubre 2026</p>
     <h1>¿Viajas a México con tu perro? <em>Prepara también su regreso a Estados Unidos.</em></h1>
     <p class="hook">Ir a México con tu perro es fácil. Volver a EE.UU. es lo que nadie te explica.</p>
-    <div class="papers">
+    <div class="pricebox">
+     <img class="thumb" src="/img/mexico/portada-mini.jpg" width="240" height="360" alt="">
+     <div><span class="big">$17</span><span class="what">Ebook en español de 37 páginas: calendario de ida y regreso, checklists, guion para el veterinario y plan B.</span></div>
+    </div>
+    <a class="btn buy" href="#precio">QUIERO PREPARAR MI VIAJE CON MI PERRO — $17</a>
+    <p class="pay-note">🛡️ <b>Garantía de 7 días sobre el contenido de la guía</b> · Revisado: octubre 2026 · 🔒 Pago único en Hotmart, con recibo · Acceso inmediato por correo</p>
+    <details class="fold"><summary class="fold-btn">Ver los 3 papeles que vas a necesitar ▾</summary>
+<div class="papers">
      <p class="pt">Los 3 papeles que vas a necesitar</p>
      <ol>
       <li><b>Ida:</b> Certificado de Inspección GBG, de un veterinario acreditado por USDA, dentro de los 5 días antes de llegar.</li>
@@ -300,13 +337,7 @@ var HOTMART_MEXICO_URL = 'https://pay.hotmart.com/T107935222A';
       <li><b>Regreso:</b> recibo del CDC Dog Import Form, que llenas tú en línea.</li>
      </ol>
     </div>
-    <p class="deadline">⏰ Si viajas el 20 de diciembre, agenda tu cita antes del 20 de noviembre.</p>
-    <div class="pricebox">
-     <img class="thumb" src="/img/mexico/portada-mini.jpg" width="240" height="360" alt="">
-     <div><span class="big">$17</span><span class="what">Ebook en español de 37 páginas: calendario de ida y regreso, checklists, guion para el veterinario y plan B.</span></div>
-    </div>
-    <a class="btn buy" href="#precio">QUIERO PREPARAR MI VIAJE CON MI PERRO — $17</a>
-    <p class="pay-note">🛡️ <b>Garantía de 7 días sobre el contenido de la guía</b> · Revisado: octubre 2026 · 🔒 Pago único en Hotmart, con recibo · Acceso inmediato por correo</p>
+    </details>
     <div class="more">
      <p class="sub">Organiza certificados, citas con el veterinario y fechas clave con un sistema paso a paso para viajar con tu perro entre EE.UU. y México, sin depender de información regada.</p>
      <ul class="checks">
@@ -331,10 +362,6 @@ var HOTMART_MEXICO_URL = 'https://pay.hotmart.com/T107935222A';
    <p>"Que me lo detengan en la frontera."</p>
    <p>"Hacer todo el viaje y que en la garita me digan que falta un papel."</p>
    <p>"Gastar en el veterinario y que el papel no sirva."</p>
-   <p>"Saqué el papel con tiempo… ¿y si ya no vale?"</p>
-   <p>"¿Cuál veterinario en México puede firmar? ¿Cualquiera?"</p>
-   <p>"Todo está en inglés y cada página dice algo distinto."</p>
-   <p>"¿Y si el veterinario de allá está cerrado el 1 de enero?"</p>
   </div>
   <p class="turn">La buena noticia: no es difícil. <b>Es cuestión de fechas</b>, y de saber desde antes quién firma el papel para volver.</p>
  </div>
@@ -375,6 +402,7 @@ var HOTMART_MEXICO_URL = 'https://pay.hotmart.com/T107935222A';
  </div>
 </section>
 
+<section class="midcta"><div class="wrap"><a class="btn buy" href="#precio">QUIERO PREPARAR MI VIAJE CON MI PERRO — $17</a><p class="pay-note">🛡️ <b>Garantía de 7 días sobre el contenido de la guía</b> · Revisado: octubre 2026 · 🔒 Pago único en Hotmart, con recibo · Acceso inmediato por correo</p></div></section>
 <section class="how" id="sistema">
  <div class="wrap">
   <span class="kick t">Sistema Ida y Regreso</span>
@@ -388,6 +416,8 @@ var HOTMART_MEXICO_URL = 'https://pay.hotmart.com/T107935222A';
  </div>
 </section>
 
+<section class="midcta"><div class="wrap"><a class="btn buy" href="#precio">QUIERO PREPARAR MI VIAJE CON MI PERRO — $17</a><p class="pay-note">🛡️ <b>Garantía de 7 días sobre el contenido de la guía</b> · Revisado: octubre 2026 · 🔒 Pago único en Hotmart, con recibo · Acceso inmediato por correo</p></div></section>
+<div class="foldsec"><details class="fold"><summary class="fold-btn">Ver el calendario y todo lo que incluye ▾</summary>
 <section class="cal" id="calendario">
  <div class="wrap">
   <span class="kick">El corazón del sistema</span>
@@ -423,6 +453,8 @@ var HOTMART_MEXICO_URL = 'https://pay.hotmart.com/T107935222A';
  </div>
 </section>
 
+</details></div>
+
 <section class="agf" id="quien">
  <div class="wrap">
   <div class="agf-card">
@@ -433,9 +465,9 @@ var HOTMART_MEXICO_URL = 'https://pay.hotmart.com/T107935222A';
     <div class="agf-body">
      <p>AllGo Travel App nació de mi propia experiencia viajando con mi papá, que utiliza un scooter de movilidad, y con Luna, mi perrita de servicio.</p>
      <p>Sé lo que significa organizar un viaje cuando existen necesidades especiales: investigar requisitos, preparar documentos, confirmar accesibilidad y tratar de evitar sorpresas de último momento.</p>
-     <p>Esa experiencia me inspiró a crear AllGo Travel App, un proyecto dedicado a ayudar a otras personas y familias a preparar sus viajes con más información, organización y tranquilidad.</p>
+     <details class="fold-inline"><summary>Leer más ▾</summary><p>Esa experiencia me inspiró a crear AllGo Travel App, un proyecto dedicado a ayudar a otras personas y familias a preparar sus viajes con más información, organización y tranquilidad.</p>
      <p>Porque viajar no debería ser un privilegio reservado para quienes no enfrentan barreras.</p>
-     <p>Detrás de estas guías hay una familia que también vive estos desafíos.</p>
+     <p>Detrás de estas guías hay una familia que también vive estos desafíos.</p></details>
     </div>
     <p class="agf-sig">Con cariño,<br>Yadira, fundadora de AllGo Travel App 💙</p>
     <p class="agf-legal">💬 Te responde una persona real: <a href="https://wa.me/19545464344" target="_blank" rel="noopener">WhatsApp +1 (954) 546-4344</a> · <a href="mailto:hola@allgotravel.app">hola@allgotravel.app</a> · All Go Travel LLC, Florida, Estados Unidos</p>
@@ -518,16 +550,18 @@ var HOTMART_MEXICO_URL = 'https://pay.hotmart.com/T107935222A';
   <span class="kick">Preguntas frecuentes</span>
   <h2>Lo que más nos preguntan</h2>
   <details><summary>¿La guía garantiza que dejen regresar a mi perro?</summary><div class="a">Nadie puede garantizarlo: al regresar, la decisión es de las autoridades de EE. UU. (CBP, la CDC y USDA), y al entrar a México, de SENASICA. Lo que sí está en tus manos es llegar con los papeles correctos, firmados por quien debe firmarlos y dentro de su ventana de 5 días. Para eso es el Sistema Ida y Regreso: el papel para volver se firma en México, y la guía te dice cómo encontrar a ese veterinario antes de irte.</div></details>
-  <details><summary>¿No lo puedo buscar en la página de la CDC o del USDA?</summary><div class="a">Sí, y está bien que lo hagas: todo lo que dice la guía sale de USDA APHIS, la CDC, CBP y SENASICA, que puedes consultar sin costo, y cada regla trae su fuente y su fecha. Lo que la guía agrega es el orden: son varias agencias, gran parte en inglés, y ninguna te dice qué día ir a cada veterinario. Aquí lo tienes junto, en español, convertido en fechas, checklists y guiones.</div></details>
-  <details><summary>Mi veterinario ya sabe, ¿para qué la necesito?</summary><div class="a">Qué bueno que tienes veterinario. Pregúntale dos cosas: ¿está acreditado por USDA? ¿Conoce el Certificado de Inspección GBG para México que se pide desde el 3 de agosto de 2026? Y ojo: el papel para volver no lo firma él, lo firma un veterinario autorizado en México. La guía trae el guion para llamarle, en español y en inglés.</div></details>
   <details><summary>¿$17 por un ebook?</summary><div class="a">Es un calendario con fechas reales para tu viaje, no lectura general. Si un papel queda fuera de su ventana de 5 días, toca repetir la cita con el veterinario, y eso normalmente cuesta más que la guía. Con $17 sabes qué día va cada cita, de ida y de regreso.</div></details>
+  <details><summary>¿No lo puedo buscar en la página de la CDC o del USDA?</summary><div class="a">Sí, y está bien que lo hagas: todo lo que dice la guía sale de USDA APHIS, la CDC, CBP y SENASICA, que puedes consultar sin costo, y cada regla trae su fuente y su fecha. Lo que la guía agrega es el orden: son varias agencias, gran parte en inglés, y ninguna te dice qué día ir a cada veterinario. Aquí lo tienes junto, en español, convertido en fechas, checklists y guiones.</div></details>
+  <details><summary>¿Cómo la recibo?</summary><div class="a">Recibes acceso inmediato por correo (Hotmart) apenas se confirma tu pago. Es un ebook de 37 páginas para leer en el celular. Tienes garantía de 7 días sobre el contenido de la guía (revisada en octubre de 2026); la decisión de dejar pasar a tu perro es de las autoridades.</div></details>
+  <details class="fold"><summary class="fold-btn">Ver más preguntas ▾</summary>
+  <details><summary>Mi veterinario ya sabe, ¿para qué la necesito?</summary><div class="a">Qué bueno que tienes veterinario. Pregúntale dos cosas: ¿está acreditado por USDA? ¿Conoce el Certificado de Inspección GBG para México que se pide desde el 3 de agosto de 2026? Y ojo: el papel para volver no lo firma él, lo firma un veterinario autorizado en México. La guía trae el guion para llamarle, en español y en inglés.</div></details>
   <details><summary>¿Sirve si mi perro es de servicio?</summary><div class="a">Sí. Las reglas de salud para entrar a México y para regresar a EE. UU. aplican también a los perros de servicio. La guía trae una sección con notas para perros de servicio.</div></details>
   <details><summary>¿AllGo Travel App me tramita los certificados?</summary><div class="a">No. AllGo Travel App no emite, vende ni tramita certificados ni registros. Los documentos oficiales los emiten veterinarios autorizados y las autoridades. La guía te explica cuáles son, cuándo pedirlos y cómo revisarlos. No somos del gobierno ni vendemos certificados o registros de perro de servicio. Material educativo. Pago seguro con recibo.</div></details>
   <details><summary>¿Sirve si voy por carretera?</summary><div class="a">Sí. La guía cubre el viaje por avión y por carretera, incluido el cruce por la garita y qué llevar a la mano en el carro.</div></details>
   <details><summary>Mi perro todavía no cumple 6 meses, ¿puede ir?</summary><div class="a">Según la CDC, si el día que regresas a EE. UU. todavía no cumple 6 meses, no podrá entrar. La guía te ayuda a revisarlo en el primer minuto, antes de reservar.</div></details>
   <details><summary>¿Y si las reglas cambian?</summary><div class="a">Pueden cambiar sin aviso. Si alguna regla de la guía cambia antes del 15 de enero de 2027, te enviamos una actualización con fecha a tu correo de compra.</div></details>
-  <details><summary>¿Cómo la recibo?</summary><div class="a">Recibes acceso inmediato por correo (Hotmart) apenas se confirma tu pago. Es un ebook de 37 páginas para leer en el celular. Tienes garantía de 7 días sobre el contenido de la guía (revisada en octubre de 2026); la decisión de dejar pasar a tu perro es de las autoridades.</div></details>
   <details><summary>¿En qué idioma está?</summary><div class="a">En español. El guion para llamar al veterinario en EE. UU. viene en español y en inglés.</div></details>
+  </details>
   <div class="cta">
    <a class="btn buy" href="#precio">QUIERO PREPARAR MI VIAJE CON MI PERRO — $17</a>
    <p class="pay-note">🛡️ <b>Garantía de 7 días sobre el contenido de la guía</b> · Revisado: octubre 2026 · 🔒 Pago único en Hotmart, con recibo · Acceso inmediato por correo</p>

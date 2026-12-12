@@ -337,6 +337,33 @@ document.addEventListener('DOMContentLoaded', function(){
 })();
 </script>
 <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","z0dssbdtze");</script>
+<style>
+/* v7 landing corta: arriba = gancho, precio, botón y garantía; el detalle va tras un toque (acordeón) */
+.fold{margin:0}
+.fold>summary{list-style:none;cursor:pointer}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary.fold-btn{display:block;max-width:520px;margin:18px auto;text-align:center;font-weight:800;font-size:1rem;line-height:1.3;color:#0A4F57;background:#fff;border:2px solid #0E7C86;border-radius:40px;padding:13px 20px;box-shadow:none;float:none}
+.fold>summary.fold-btn:after{content:none!important}
+.fold[open]>summary.fold-btn{margin-bottom:22px}
+.foldsec{padding:0 20px}
+.foldsec>.fold>summary.fold-btn{margin-top:26px;margin-bottom:26px}
+.foldsec>.fold[open]>summary.fold-btn{margin-bottom:6px}
+.fold-inline{margin:4px 0 8px}
+.fold-inline>summary{cursor:pointer;color:#0E7C86;font-weight:800;margin:4px 0 10px;list-style:none}
+.fold-inline>summary::-webkit-details-marker{display:none}
+.midcta{padding:30px 20px;text-align:center}
+.midcta .guar,.midcta .pay-note{margin:10px auto 0}
+.faq details.fold,.allgo-faq details.fold{background:none;border:0;border-left:0!important;box-shadow:none;overflow:visible;max-width:none;border-radius:0;margin:0}
+.short{list-style:none;margin:14px 0 6px;padding:0;display:grid;gap:9px;text-align:left}
+.short li{position:relative;padding-left:28px;font-size:1.02rem;line-height:1.45;font-weight:600}
+.short li:before{content:"✓";position:absolute;left:2px;top:0;color:#0E7C86;font-weight:800}
+
+.peek .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;max-width:none}
+.peek .shots>figure{flex:0 0 78%;max-width:420px;scroll-snap-align:start}
+.foldsec .peek{margin:0 -20px}
+.recibes .fold>summary.fold-btn{margin-top:22px}
+
+</style>
 </head>
 <body>
 
@@ -377,31 +404,13 @@ document.addEventListener('DOMContentLoaded', function(){
 </div>
 <div class="brandbar"></div>
 
-<!-- NUEVO v5: desvío honesto para perro de apoyo emocional -->
-<section class="esa" id="apoyo-emocional">
- <div class="wrap">
-  <div class="esa-card">
-   <h2><span class="es">💙 ¿Tu perro es de apoyo emocional?</span><span class="en">💙 Is your dog an emotional support animal?</span></h2>
-   <p><span class="es">Esta guía no es para ti, y prefiero decírtelo antes de que pagues. Desde 2021, en vuelos de EE. UU., el perro de apoyo emocional viaja como mascota (con tarifa y transportadora). Ninguna carta comprada por internet lo convierte en perro de servicio.</span><span class="en">This guide isn’t for you, and I’d rather tell you before you pay. Since 2021, on U.S. flights, emotional support dogs travel as pets (with a fee and a carrier). No letter bought online turns them into a service dog.</span></p>
-   <ul>
-    <li><span class="es"><b>¿Viajas entre EE. UU. y México?</b> La guía Patitas Viajeras Sin Fronteras ($17) es para mascotas y perros de servicio, con el calendario de ida y regreso.</span><span class="en"><b>Traveling between the U.S. and Mexico?</b> The Patitas Viajeras Sin Fronteras guide ($17, in Spanish) is for pets and service dogs, with a round-trip calendar.</span></li>
-    <li><span class="es"><b>¿Otro destino?</b> Escríbeme por WhatsApp y te digo qué te sirve.</span><span class="en"><b>Another destination?</b> Message me on WhatsApp and I’ll tell you what helps.</span></li>
-   </ul>
-   <div class="esa-btns">
-    <a class="esa-btn" href="/mexico.html?src=perro-esa"><span class="es">Ver la guía de México — $17</span><span class="en">See the Mexico guide — $17</span></a>
-    <a class="esa-link" href="https://wa.me/19545464344" target="_blank" rel="noopener"><span class="es">💬 Escribir por WhatsApp</span><span class="en">💬 Message on WhatsApp</span></a>
-   </div>
-   <p class="esa-note"><span class="es">¿Tu perro está entrenado en tareas (por ejemplo, servicio psiquiátrico)? Entonces es perro de servicio y esta guía sí es para ti. <a href="#para-servicio">Volver arriba</a></span><span class="en">Is your dog task-trained (for example, a psychiatric service dog)? Then it’s a service dog and this guide is for you. <a href="#para-servicio">Back to top</a></span></p>
-  </div>
- </div>
-</section>
-
 <!-- NUEVO v4: responde la objeción de buscarlo sola -->
 <section class="why" id="por-que">
  <div class="wrap">
   <h2><span class="es">“¿Por qué pagar si lo puedo averiguar por mi cuenta?”</span><span class="en">“Why pay if I can look it up on my own?”</span></h2>
   <p class="lead"><span class="es">Es la pregunta más común, y es justa. <b>Sí, la información es pública:</b> el formulario del DOT no tiene costo y las reglas están publicadas. <b>Esto es lo que pagas:</b> todo en orden, en una sola guía, en español e inglés, con ejemplos y los errores que pueden frenarte en el mostrador, para que los evites.</span><span class="en">It's the most common question, and it's fair. <b>Yes, the information is public:</b> the DOT form has no cost and the rules are published. <b>This is what you pay for:</b> everything in order, in one guide, in Spanish and English, with examples and the mistakes that can stop you at the counter, so you avoid them.</span></p>
-  <div class="vs">
+  <details class="fold"><summary class="fold-btn"><span class="es">Ver la comparación: buscarlo tú o tener la guía ▾</span><span class="en">See the comparison: DIY or with the guide ▾</span></summary>
+<div class="vs">
    <div class="col solo">
     <h3><span class="es">Si lo buscas por tu cuenta</span><span class="en">If you look it up on your own</span></h3>
     <ul>
@@ -420,11 +429,65 @@ document.addEventListener('DOMContentLoaded', function(){
     </ul>
    </div>
   </div>
+  </details>
   <p class="why-close"><span class="es">Los enlaces a las fuentes oficiales (DOT, ADA, CDC) vienen incluidos, para que puedas verificarlo por tu cuenta.</span><span class="en">Links to the official sources (DOT, ADA, CDC) are included, so you can verify it yourself.</span></p>
   <div class="cost"><span class="es"><b>Lo que cuesta equivocarse:</b> una familia de Florida voló a Boston con el perro de servicio de su hijo sin problemas. Al regresar, intentaron llenar el formulario del DOT en el aeropuerto; su vuelo salió sin ellos y luego lo rechazaron porque describieron el entrenamiento del perro de forma vaga, sin las tareas concretas que hace. Manejaron 18 horas para volver a casa.</span><span class="en"><b>What a mistake costs:</b> a Florida family flew to Boston with their son's service dog with no problems. On the way back, they tried to fill out the DOT form at the airport; their flight left without them, and then the form was rejected because they described the dog's training vaguely, without the specific tasks it performs. They drove 18 hours home.</span><span class="src"><span class="es">Fuente: reportaje de The New York Times, reproducido en</span><span class="en">Source: The New York Times report, republished in</span> <a href="https://www.sanjuandailystar.com/post/confused-frustrated-and-stranded-at-the-airport-with-a-service-animal" target="_blank" rel="noopener">The San Juan Daily Star</a>.</span></div>
  </div>
 </section>
 
+<section class="price recibes">
+ <div class="wrap">
+  <h2><span class="es">Esto es lo que recibes</span><span class="en">This is what you get</span></h2>
+  <p class="lead" style="margin:6px auto 0"><span class="es">La guía en español y en inglés, 4 herramientas para cada etapa del viaje y el bono Kit “Antes de Volar”.</span><span class="en">The guide in Spanish and English, 4 tools for each stage of the trip and the “Before You Fly” Kit bonus.</span></p>
+  <details class="fold"><summary class="fold-btn"><span class="es">Ver todo lo que incluye ▾</span><span class="en">See everything included ▾</span></summary>
+<div class="stages">
+   <a class="stage" href="#ver-precio"><span class="n">1</span>
+    <h3><span class="es">IDENTIFICA</span><span class="en">IDENTIFY</span></h3>
+    <div class="inc"><b><span class="es">Incluye</span><span class="en">Includes</span></b>
+     <ul>
+      <li><span class="ic" aria-hidden="true">📘</span><span class="es">La guía en español</span><span class="en">The guide in Spanish</span></li>
+      <li><span class="ic" aria-hidden="true">📗</span><span class="es">Travel With Your Service Dog (inglés)</span><span class="en">Travel With Your Service Dog (English)</span></li>
+      <li><span class="ic" aria-hidden="true">✈️</span><span class="es">Aerolíneas por Región 2026</span><span class="en">Airlines by Region 2026</span></li>
+     </ul>
+    </div>
+   </a>
+   <a class="stage" href="#ver-precio"><span class="n">2</span>
+    <h3><span class="es">PREPARA</span><span class="en">PREPARE</span></h3>
+    <div class="inc"><b><span class="es">Incluye</span><span class="en">Includes</span></b>
+     <ul>
+      <li><span class="ic" aria-hidden="true">📝</span><span class="es">Cheat-sheet DOT</span><span class="en">DOT Cheat-sheet</span></li>
+      <li><span class="ic" aria-hidden="true">🌎</span><span class="es">Requisitos por País</span><span class="en">Requirements by Country</span></li>
+      <li><span class="ic" aria-hidden="true">🎁</span><span class="es">Kit "Antes de Volar" (bono)</span><span class="en">"Before You Fly" Kit (bonus)</span></li>
+     </ul>
+    </div>
+   </a>
+   <a class="stage" href="#ver-precio"><span class="n">3</span>
+    <h3><span class="es">VIAJA CON TODO LISTO</span><span class="en">TRAVEL WITH EVERYTHING READY</span></h3>
+    <div class="inc"><b><span class="es">Incluye</span><span class="en">Includes</span></b>
+     <ul>
+      <li><span class="ic" aria-hidden="true">🪪</span><span class="es">Modo Mostrador</span><span class="en">Counter Mode</span></li>
+     </ul>
+    </div>
+   </a>
+  </div>
+  </details>
+  <p class="key" id="ver-precio"><span class="es">Todo lo que necesitas revisar antes del vuelo, en orden y en tu idioma.</span><span class="en">Everything you need to check before your flight, in order and in your language.</span></p>
+  <div class="card" id="precio">
+   <div class="big">$37.00 <small>USD</small></div>
+   <p class="once"><span class="es">Pago único · sin suscripción</span><span class="en">One-time payment · no subscription</span></p>
+   <a class="btn" href="https://payhip.com/buy?link=s1x5w" target="_blank" rel="noopener"><span class="es">QUIERO PREPARAR MI VIAJE — $37.00</span><span class="en">GET MY TRIP READY — $37.00</span></a>
+   <p class="fit-note"><span class="es">Para perros de servicio (no apoyo emocional) · Tú haces el trámite, la guía te lleva paso a paso · Garantía de 7 días</span><span class="en">For service dogs (not emotional support) · You do the paperwork, the guide walks you through it · 7-day guarantee</span></p>
+   <p class="guar"><span class="es">🛡️ Garantía de 7 días sobre el contenido de la guía · Revisado: noviembre 2026</span><span class="en">🛡️ 7-day guarantee on the guide’s content · Reviewed: November 2026</span></p>
+   <div class="paybox">
+    <p><span class="es">Si la guía no te sirve, te devolvemos el 100% dentro de 7 días: solo escríbenos. La garantía cubre el contenido; la aprobación del viaje la decide la aerolínea.</span><span class="en">If the guide doesn't help you, we refund 100% within 7 days: just write to us. The guarantee covers the content; the airline decides whether your trip is approved.</span></p>
+    <p><b>🔒 <span class="es">Pago seguro con PayPal o tarjeta, con recibo.</span><span class="en">Secure payment with PayPal or card, with a receipt.</span></b> <span class="es">En la página de pago solo escribes tu email y tu código postal (el país y el estado ya vienen marcados), y la guía llega a tu email al instante.</span><span class="en">On the payment page you only type your email and ZIP code (country and state are pre-filled), and the guide arrives in your email instantly.</span></p>
+    <p><b>📍 <span class="es">¿Por qué piden tu código postal?</span><span class="en">Why is your ZIP code requested?</span></b> <span class="es">Es para tu recibo y los impuestos según dónde vives. No te enviamos nada por correo postal: la guía llega a tu email.</span><span class="en">It's for your receipt and taxes based on where you live. We don't mail you anything: the guide arrives by email.</span></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="foldsec"><details class="fold"><summary class="fold-btn"><span class="es">Ver cómo se ve la guía por dentro ▾</span><span class="en">See what the guide looks like inside ▾</span></summary>
 <section class="peek" id="vistazo">
  <div class="wrap">
   <h2><span class="es">Así se ve la guía por dentro</span><span class="en">What the guide looks like inside</span></h2>
@@ -437,6 +500,7 @@ document.addEventListener('DOMContentLoaded', function(){
   <p class="diy"><span class="es">📘 Es una guía para que tú lo hagas, paso a paso. No hacemos el trámite por ti.</span><span class="en">📘 It's a guide for you to do it yourself, step by step. We don't do the paperwork for you.</span></p>
  </div>
 </section>
+</details></div>
 
 <section class="agf" id="quien">
  <div class="wrap">
@@ -495,56 +559,6 @@ document.addEventListener('DOMContentLoaded', function(){
  </div>
 </section>
 
-<section class="price recibes">
- <div class="wrap">
-  <h2><span class="es">Esto es lo que recibes</span><span class="en">This is what you get</span></h2>
-  <p class="lead" style="margin:6px auto 0"><span class="es">La guía en español y en inglés, 4 herramientas para cada etapa del viaje y el bono Kit “Antes de Volar”.</span><span class="en">The guide in Spanish and English, 4 tools for each stage of the trip and the “Before You Fly” Kit bonus.</span></p>
-  <div class="stages">
-   <a class="stage" href="#ver-precio"><span class="n">1</span>
-    <h3><span class="es">IDENTIFICA</span><span class="en">IDENTIFY</span></h3>
-    <div class="inc"><b><span class="es">Incluye</span><span class="en">Includes</span></b>
-     <ul>
-      <li><span class="ic" aria-hidden="true">📘</span><span class="es">La guía en español</span><span class="en">The guide in Spanish</span></li>
-      <li><span class="ic" aria-hidden="true">📗</span><span class="es">Travel With Your Service Dog (inglés)</span><span class="en">Travel With Your Service Dog (English)</span></li>
-      <li><span class="ic" aria-hidden="true">✈️</span><span class="es">Aerolíneas por Región 2026</span><span class="en">Airlines by Region 2026</span></li>
-     </ul>
-    </div>
-   </a>
-   <a class="stage" href="#ver-precio"><span class="n">2</span>
-    <h3><span class="es">PREPARA</span><span class="en">PREPARE</span></h3>
-    <div class="inc"><b><span class="es">Incluye</span><span class="en">Includes</span></b>
-     <ul>
-      <li><span class="ic" aria-hidden="true">📝</span><span class="es">Cheat-sheet DOT</span><span class="en">DOT Cheat-sheet</span></li>
-      <li><span class="ic" aria-hidden="true">🌎</span><span class="es">Requisitos por País</span><span class="en">Requirements by Country</span></li>
-      <li><span class="ic" aria-hidden="true">🎁</span><span class="es">Kit "Antes de Volar" (bono)</span><span class="en">"Before You Fly" Kit (bonus)</span></li>
-     </ul>
-    </div>
-   </a>
-   <a class="stage" href="#ver-precio"><span class="n">3</span>
-    <h3><span class="es">VIAJA CON TODO LISTO</span><span class="en">TRAVEL WITH EVERYTHING READY</span></h3>
-    <div class="inc"><b><span class="es">Incluye</span><span class="en">Includes</span></b>
-     <ul>
-      <li><span class="ic" aria-hidden="true">🪪</span><span class="es">Modo Mostrador</span><span class="en">Counter Mode</span></li>
-     </ul>
-    </div>
-   </a>
-  </div>
-  <p class="key" id="ver-precio"><span class="es">Todo lo que necesitas revisar antes del vuelo, en orden y en tu idioma.</span><span class="en">Everything you need to check before your flight, in order and in your language.</span></p>
-  <div class="card" id="precio">
-   <div class="big">$37.00 <small>USD</small></div>
-   <p class="once"><span class="es">Pago único · sin suscripción</span><span class="en">One-time payment · no subscription</span></p>
-   <a class="btn" href="https://payhip.com/buy?link=s1x5w" target="_blank" rel="noopener"><span class="es">QUIERO PREPARAR MI VIAJE — $37.00</span><span class="en">GET MY TRIP READY — $37.00</span></a>
-   <p class="fit-note"><span class="es">Para perros de servicio (no apoyo emocional) · Tú haces el trámite, la guía te lleva paso a paso · Garantía de 7 días</span><span class="en">For service dogs (not emotional support) · You do the paperwork, the guide walks you through it · 7-day guarantee</span></p>
-   <p class="guar"><span class="es">🛡️ Garantía de 7 días sobre el contenido de la guía · Revisado: noviembre 2026</span><span class="en">🛡️ 7-day guarantee on the guide’s content · Reviewed: November 2026</span></p>
-   <div class="paybox">
-    <p><span class="es">Si la guía no te sirve, te devolvemos el 100% dentro de 7 días: solo escríbenos. La garantía cubre el contenido; la aprobación del viaje la decide la aerolínea.</span><span class="en">If the guide doesn't help you, we refund 100% within 7 days: just write to us. The guarantee covers the content; the airline decides whether your trip is approved.</span></p>
-    <p><b>🔒 <span class="es">Pago seguro con PayPal o tarjeta, con recibo.</span><span class="en">Secure payment with PayPal or card, with a receipt.</span></b> <span class="es">En la página de pago solo escribes tu email y tu código postal (el país y el estado ya vienen marcados), y la guía llega a tu email al instante.</span><span class="en">On the payment page you only type your email and ZIP code (country and state are pre-filled), and the guide arrives in your email instantly.</span></p>
-    <p><b>📍 <span class="es">¿Por qué piden tu código postal?</span><span class="en">Why is your ZIP code requested?</span></b> <span class="es">Es para tu recibo y los impuestos según dónde vives. No te enviamos nada por correo postal: la guía llega a tu email.</span><span class="en">It's for your receipt and taxes based on where you live. We don't mail you anything: the guide arrives by email.</span></p>
-   </div>
-  </div>
- </div>
-</section>
-
 <!-- Bloque "No es para ti si" (nov-2026): filtra a quien no encaja; cada frase verificada contra el PDF ES (31-oct) -->
 <style>
  .nofit{background:var(--tealL)}
@@ -583,6 +597,26 @@ document.addEventListener('DOMContentLoaded', function(){
  </div>
 </section>
 
+<!-- NUEVO v5: desvío honesto para perro de apoyo emocional -->
+<section class="esa" id="apoyo-emocional">
+ <div class="wrap">
+  <div class="esa-card">
+   <h2><span class="es">💙 ¿Tu perro es de apoyo emocional?</span><span class="en">💙 Is your dog an emotional support animal?</span></h2>
+   <p><span class="es">Esta guía no es para ti, y prefiero decírtelo antes de que pagues. Desde 2021, en vuelos de EE. UU., el perro de apoyo emocional viaja como mascota (con tarifa y transportadora). Ninguna carta comprada por internet lo convierte en perro de servicio.</span><span class="en">This guide isn’t for you, and I’d rather tell you before you pay. Since 2021, on U.S. flights, emotional support dogs travel as pets (with a fee and a carrier). No letter bought online turns them into a service dog.</span></p>
+   <ul>
+    <li><span class="es"><b>¿Viajas entre EE. UU. y México?</b> La guía Patitas Viajeras Sin Fronteras ($17) es para mascotas y perros de servicio, con el calendario de ida y regreso.</span><span class="en"><b>Traveling between the U.S. and Mexico?</b> The Patitas Viajeras Sin Fronteras guide ($17, in Spanish) is for pets and service dogs, with a round-trip calendar.</span></li>
+    <li><span class="es"><b>¿Otro destino?</b> Escríbeme por WhatsApp y te digo qué te sirve.</span><span class="en"><b>Another destination?</b> Message me on WhatsApp and I’ll tell you what helps.</span></li>
+   </ul>
+   <div class="esa-btns">
+    <a class="esa-btn" href="/mexico.html?src=perro-esa"><span class="es">Ver la guía de México — $17</span><span class="en">See the Mexico guide — $17</span></a>
+    <a class="esa-link" href="https://wa.me/19545464344" target="_blank" rel="noopener"><span class="es">💬 Escribir por WhatsApp</span><span class="en">💬 Message on WhatsApp</span></a>
+   </div>
+   <p class="esa-note"><span class="es">¿Tu perro está entrenado en tareas (por ejemplo, servicio psiquiátrico)? Entonces es perro de servicio y esta guía sí es para ti. <a href="#para-servicio">Volver arriba</a></span><span class="en">Is your dog task-trained (for example, a psychiatric service dog)? Then it’s a service dog and this guide is for you. <a href="#para-servicio">Back to top</a></span></p>
+  </div>
+ </div>
+</section>
+
+
 <style>
  .allgo-faq{background:#fff;padding:56px 20px;color:#173F3A}
  .allgo-faq .allgo-faq-inner{max-width:780px;margin:0 auto}
@@ -620,7 +654,8 @@ document.addEventListener('DOMContentLoaded', function(){
    <div class="faq-a"><span class="es">Sí. En EE. UU., las aerolíneas aceptan en cabina, sin cargo, a los perros de servicio entrenados. Va en el piso, a tus pies, dentro de tu espacio (no en filas de salida de emergencia). Pueden pedirte el formulario del DOT (Departamento de Transporte), que va lleno antes del vuelo, no en el mostrador. La guía te explica cómo llenarlo y cuándo presentarlo.</span><span class="en">Yes. In the U.S., airlines accept trained service dogs in the cabin at no charge. The dog stays on the floor, at your feet, within your space (not in emergency exit rows). They may ask for the DOT (Department of Transportation) form, which you fill out before your flight, not at the counter. The guide explains how to complete it and when to submit it.</span></div>
   </details>
 
-  <details class="faq-item">
+  <details class="fold"><summary class="fold-btn"><span class="es">Ver más preguntas ▾</span><span class="en">See more questions ▾</span></summary>
+<details class="faq-item">
    <summary><span class="es">¿Y si mi perro es grande o pesa más de 8 kilos?</span><span class="en">What if my dog is large or weighs more than 8 kg (about 17 lb)?</span></summary>
    <div class="faq-a"><span class="es">Depende de si viaja como perro de servicio o como mascota. Como perro de servicio viaja en tu espacio; si no cabe, la aerolínea debe ofrecerte otro asiento con más lugar si hay disponibles. Como mascota, muchas aerolíneas solo aceptan en cabina perros pequeños dentro de su transportadora. La guía te lo explica paso a paso.</span><span class="en">It depends on whether they fly as a service dog or as a pet. As a service dog, they travel in your space; if they don't fit, the airline must offer you another seat with more room if available. As a pet, many airlines only accept small dogs in the cabin inside their carrier. The guide walks you through it step by step.</span></div>
   </details>
@@ -668,6 +703,7 @@ document.addEventListener('DOMContentLoaded', function(){
   <details class="faq-item">
    <summary><span class="es">¿Qué es el Pack Viajero Completo?</span><span class="en">What is the Complete Traveler Pack?</span></summary>
    <div class="faq-a"><span class="es">Son las 2 guías juntas en un solo pago de $59: Viaja con tu Perro de Servicio (español e inglés) y Turismo Sin Fronteras (solo en español). Por separado costarían $74, así que tienes un 20% de ahorro. También tiene garantía de 7 días.</span><span class="en">It's both guides together in one $59 payment: Travel With Your Service Dog (Spanish and English) and Turismo Sin Fronteras (Spanish only). Separately they would cost $74, so you save 20%. It also has a 7-day guarantee.</span></div>
+  </details>
   </details>
  </div>
 </section>
