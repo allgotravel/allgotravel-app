@@ -6,7 +6,7 @@ import { getPricing } from '@/lib/pricing'
 export const dynamic = 'force-dynamic'
 
 // Página a la que llevan las funciones bloqueadas: planes de AllGo Travel App ($29/mes o $290/año;
-// precio de fundadora $19/$197 mientras haya cupos y antes del 31-ene-2027).
+// precio de fundadora $19/$197 mientras haya cupos).
 // ?tema=perro|movilidad decide qué guía se sugiere como alternativa.
 export default async function PaywallPage({
   params,

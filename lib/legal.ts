@@ -52,8 +52,8 @@ const termsEs: LegalDoc = {
     ], ul: [
       'Plan mensual: US$29 al mes (precio normal).',
       'Plan anual: US$290 al año (precio normal; equivale a 2 meses incluidos).',
-      'Precio de fundadoras y fundadores: US$19 al mes o US$197 al año. Es solo para las primeras 50 personas que paguen un plan, o hasta el 31 de enero de 2027 a las 11:59 p. m. (hora de Nueva York), lo que pase primero.',
-      'Después de esa fecha, o cuando se llenen los 50 cupos, quien se suscriba paga el precio normal (US$29 al mes o US$290 al año).',
+      'Precio de fundadoras y fundadores: US$19 al mes o US$197 al año. Es solo para las primeras 50 personas que paguen un plan cuando el app abra a fundadoras y fundadores (previsto para abril de 2027).',
+      'Cuando se llenen los 50 cupos, quien se suscriba paga el precio normal (US$29 al mes o US$290 al año).',
       'Si pagaste el precio de fundadora o fundador, lo conservas mientras tu plan siga activo sin interrupción, aunque el precio normal suba después.',
       'Si cancelas tu plan, o termina por falta de pago, reembolso o contracargo, pierdes el precio de fundadora o fundador. Si vuelves a suscribirte, pagas el precio normal de ese momento.',
       'El cobro lo hace Hotmart, que procesa el pago y emite el recibo. Nosotros no vemos ni guardamos los datos de tu tarjeta.',
@@ -142,8 +142,8 @@ const termsEn: LegalDoc = {
     ], ul: [
       'Monthly plan: US$29 per month (regular price).',
       'Annual plan: US$290 per year (regular price; 2 months included).',
-      'Founding member price: US$19 per month or US$197 per year. It is only for the first 50 people who pay for a plan, or until January 31, 2027 at 11:59 p.m. (New York time), whichever comes first.',
-      'After that date, or once the 50 spots are taken, new subscribers pay the regular price (US$29 per month or US$290 per year).',
+      'Founding member price: US$19 per month or US$197 per year. It is only for the first 50 people who pay for a plan when the app opens to founding members (planned for April 2027).',
+      'Once the 50 spots are taken, new subscribers pay the regular price (US$29 per month or US$290 per year).',
       'If you paid the founding member price, you keep it while your plan stays active without interruption, even if the regular price goes up later.',
       'If you cancel your plan, or it ends because of a failed payment, a refund or a chargeback, you lose the founding member price. If you subscribe again, you pay the regular price at that time.',
       'Payment is processed by Hotmart, which issues the receipt. We never see or store your card details.',

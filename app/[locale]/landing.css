@@ -467,3 +467,10 @@ html.lp-hero-visible .allgo-float{opacity:0;pointer-events:none}
 .lp .ggo{margin-bottom:28px}
 }
 @media(max-width:400px){.lp .gcost-big{font-size:22px}}
+
+/* Lista de espera de la app (portada) */
+.lp .waitband{background:#fff4e6;border-top:3px solid #F5A628;border-bottom:3px solid #F5A628;text-align:center;padding:36px 0}
+.lp .waitband .kicker{display:inline-block;margin-bottom:10px}
+.lp .waitband h2{font-size:1.5rem;line-height:1.25;margin:0 auto 10px;max-width:760px}
+.lp .waitband p{max-width:700px;margin:0 auto 16px;color:#33444a}
+.lp .waitband .waitfine{font-size:.85rem;color:#5B686D;margin:12px auto 0}

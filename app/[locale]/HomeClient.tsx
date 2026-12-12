@@ -85,6 +85,7 @@ export default function HomeClient() {
               <a href="#guias">{t('h3NavGuides')}</a>
               <a href="#historia">{t('navAbout')}</a>
               <a href="#faq">{t('navFaq')}</a>
+              <a href={`/${locale}/membresia?src=web`}>{t('wlNav')}</a>
             </nav>
             <a href={`/${other}`} className="pill" style={{ cursor: 'pointer', background: '#fff', border: '1.5px solid var(--tealb)', color: 'var(--teal)', fontWeight: 800 }}>{t('toggleLabel')}</a>
             <Link href="/login" className="pill" style={{ fontWeight: 700 }}>{t('navLogin')}</Link>
@@ -125,6 +126,18 @@ export default function HomeClient() {
           </div>
         </div>
       </section>
+
+      {/* ── LISTA DE ESPERA DE LA APP (abre a fundadoras en abril de 2027) ── */}
+      <section className="section waitband" id="lista-espera">
+        <div className="wrap reveal">
+          <span className="kicker">{t('wlKicker')}</span>
+          <h2>{t('wlTitle')}</h2>
+          <p>{t('wlText')}</p>
+          <a className="btn btn-primary" href={`/${locale}/membresia?src=web`}>{t('wlCta')}</a>
+          <p className="waitfine">{t('wlFine')}</p>
+        </div>
+      </section>
+
 
       {/* ── ¿NO SABES CUÁL ELEGIR? 4 situations, right after the hero ── */}
       <section className="section selector" id="viaje">

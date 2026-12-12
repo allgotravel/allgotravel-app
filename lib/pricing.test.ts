@@ -1,7 +1,7 @@
 // Pruebas del precio de fundadora (datos falsos).
 // Correr desde la raíz del repo:  npx jiti lib/pricing.test.ts
 import assert from 'node:assert/strict'
-import { CHECKOUT_URL, FOUNDER_DEADLINE, founderLines, founderSeatsLeft, getPricing, isFounderWindowOpen } from './pricing'
+import { APP_OPEN, CHECKOUT_URL, FOUNDER_CHECKOUT_URL, FOUNDER_DEADLINE, founderLines, founderSeatsLeft, getPricing, isFounderWindowOpen } from './pricing'
 import { parseSeats } from './founderSeats'
 
 let passed = 0
@@ -12,10 +12,15 @@ const none = { monthly: null, annual: null }
 
 console.log('pricing')
 
-test('fecha límite: 31-ene-2027 11:59:59 p. m. hora de Nueva York', () => {
-  assert.equal(FOUNDER_DEADLINE.toISOString(), '2027-02-01T04:59:59.000Z')
-  assert.equal(isFounderWindowOpen(0, new Date('2027-02-01T04:59:58Z')), true)
-  assert.equal(isFounderWindowOpen(0, new Date('2027-02-01T04:59:59Z')), false)
+test('sin fecha límite por defecto: dura hasta llenar los cupos; el app arranca como lista de espera', () => {
+  assert.equal(FOUNDER_DEADLINE, null)
+  assert.equal(isFounderWindowOpen(0, new Date('2027-06-01T00:00:00Z')), true)
+  assert.equal(APP_OPEN, false)
+})
+
+test('ofertas de fundadora de Hotmart por defecto: $19 y $197', () => {
+  assert.equal(FOUNDER_CHECKOUT_URL.monthly, 'https://pay.hotmart.com/Q107023060D?off=v9l1z7tt')
+  assert.equal(FOUNDER_CHECKOUT_URL.annual, 'https://pay.hotmart.com/Q107023060D?off=5a14m9dw')
 })
 
 test('cupos: abierto con menos de 50, cerrado con 50; sin conteo decide la fecha', () => {
@@ -36,9 +41,9 @@ test('abierto y con enlaces: $19/$197 con enlaces de fundadora', () => {
   assert.equal(p.seatsLeft, 40)
   const es = founderLines(p, false)!
   assert.deepEqual(es.prices, ['Precio de fundadora: $19/mes (precio normal $29)', '$197/año (precio normal $290)'])
-  assert.equal(es.seats, 'Quedan 40 de 50 cupos · hasta el 31 de enero')
+  assert.equal(es.seats, 'Quedan 40 de 50 cupos')
   assert.equal(es.locked, 'Tu precio queda congelado mientras sigas suscrita')
-  assert.equal(founderLines(p, true)!.seats, '40 of 50 spots left · until January 31')
+  assert.equal(founderLines(p, true)!.seats, '40 of 50 spots left')
 })
 
 test('sin enlaces de fundadora: nunca $19 con el enlace de $29', () => {
@@ -53,8 +58,8 @@ test('sin enlaces de fundadora: nunca $19 con el enlace de $29', () => {
   assert.equal(half.annual.href, CHECKOUT_URL.annual)
 })
 
-test('cerrado (50 cupos o pasó la fecha): solo $29/$290', () => {
-  for (const p of [getPricing(50, now, urls), getPricing(3, new Date('2027-02-02T00:00:00Z'), urls)]) {
+test('cerrado (50 cupos): solo $29/$290', () => {
+  for (const p of [getPricing(50, now, urls)]) {
     assert.equal(p.founder, false)
     assert.equal(p.monthly.price, 29)
     assert.equal(p.annual.price, 290)

@@ -1,8 +1,9 @@
 // Precios de AllGo Travel App. Cualquier precio del app se lee de aquí.
 // Decisión de Yadi (25-nov-2026):
 //   • Precio normal: $29/mes y $290/año.
-//   • Precio de fundadora/fundador: $19/mes o $197/año para las primeras 50 personas que paguen
-//     O hasta el 31-ene-2027 a las 11:59 p. m. (hora de Nueva York), lo que pase primero.
+//   • Precio de fundadora/fundador: $19/mes o $197/año para las primeras 50 personas que paguen.
+//     (12-dic-2026: Yadi quitó la fecha 31-ene-2027 porque el app abre a fundadoras en abril de 2027.
+//      Si más adelante quiere una fecha límite, se pone en NEXT_PUBLIC_FOUNDER_DEADLINE, ej. 2027-05-31T23:59:59-04:00.)
 //     Quien entra con ese precio lo conserva mientras siga suscrita (Hotmart le sigue cobrando
 //     la misma oferta); si cancela, lo pierde.
 // Sin imports de Next ni alias "@/": se usa en servidor, en cliente y en pruebas.
@@ -17,10 +18,17 @@ export const FOUNDER_PRICE = {
   monthly: 19,
   yearly: 197,
   seats: 50,
-  deadline: '2027-01-31T23:59:59-05:00', // 31 de enero de 2027, 11:59 p. m., hora de Nueva York (EST)
+  // Fecha límite opcional (ISO). Sin ella, el precio de fundadora dura hasta llenar los cupos.
+  deadline: process.env.NEXT_PUBLIC_FOUNDER_DEADLINE?.trim() || null,
 } as const
 
-export const FOUNDER_DEADLINE = new Date(FOUNDER_PRICE.deadline)
+const parsedDeadline = FOUNDER_PRICE.deadline ? new Date(FOUNDER_PRICE.deadline) : null
+export const FOUNDER_DEADLINE: Date | null = parsedDeadline && !Number.isNaN(parsedDeadline.getTime()) ? parsedDeadline : null
+
+// ¿Ya abrió el app a fundadoras? Mientras sea false (por defecto), /membresia es una LISTA DE ESPERA:
+// muestra el precio de fundadora pero NO vende. El día del lanzamiento: en Vercel poner
+// NEXT_PUBLIC_APP_OPEN=true y volver a publicar (Redeploy).
+export const APP_OPEN = process.env.NEXT_PUBLIC_APP_OPEN === 'true'
 export const FOUNDER_SPOTS = FOUNDER_PRICE.seats
 
 // Compatibilidad con el código que ya usa APP_PRICE (precio normal).
@@ -43,11 +51,11 @@ export const CHECKOUT_URL = {
 } as const
 
 // Enlaces de pago de las ofertas de fundadora ($19/mes y $197/año) del mismo producto Q107023060D.
-// Sin estas variables en Vercel NO se muestra el precio de fundadora de ese plan
-// (nunca se enseña $19 con un enlace que cobra $29).
+// Códigos de oferta leídos en Hotmart el 11-dic-2026: mensual v9l1z7tt, anual 5a14m9dw (Yadi: confirmar).
+// Se pueden cambiar con las variables de Vercel NEXT_PUBLIC_HOTMART_CHECKOUT_FOUNDER_MONTHLY / _YEARLY.
 export const FOUNDER_CHECKOUT_URL: { monthly: string | null; annual: string | null } = {
-  monthly: process.env.NEXT_PUBLIC_HOTMART_CHECKOUT_FOUNDER_MONTHLY?.trim() || null,
-  annual: process.env.NEXT_PUBLIC_HOTMART_CHECKOUT_FOUNDER_YEARLY?.trim() || null,
+  monthly: process.env.NEXT_PUBLIC_HOTMART_CHECKOUT_FOUNDER_MONTHLY?.trim() || 'https://pay.hotmart.com/Q107023060D?off=v9l1z7tt',
+  annual: process.env.NEXT_PUBLIC_HOTMART_CHECKOUT_FOUNDER_YEARLY?.trim() || 'https://pay.hotmart.com/Q107023060D?off=5a14m9dw',
 }
 
 // Ahorro del plan anual normal frente a 12 meses: $348 - $290 = $58 (2 meses incluidos).
@@ -66,7 +74,7 @@ export function founderSeatsLeft(seatsTaken: number | null | undefined): number 
  * Si no se pudo leer el conteo (null), se decide solo por la fecha.
  */
 export function isFounderWindowOpen(seatsTaken: number | null | undefined, now: Date = new Date()): boolean {
-  if (now.getTime() >= FOUNDER_DEADLINE.getTime()) return false
+  if (FOUNDER_DEADLINE && now.getTime() >= FOUNDER_DEADLINE.getTime()) return false
   const left = founderSeatsLeft(seatsTaken)
   return left === null || left > 0
 }
@@ -131,10 +139,9 @@ export function founderLines(p: PricingView, en: boolean): { title: string; pric
   if (!p.monthly.founder && p.annual.founder) {
     prices[0] = en ? `Founding member price: ${prices[0]}` : `Precio de fundadora: ${prices[0]}`
   }
-  const until = en ? 'until January 31' : 'hasta el 31 de enero'
   const seats = p.seatsLeft === null
-    ? (en ? `Only the first ${p.seats} members · ${until}` : `Solo para las primeras ${p.seats} personas · ${until}`)
-    : (en ? `${p.seatsLeft} of ${p.seats} spots left · ${until}` : `Quedan ${p.seatsLeft} de ${p.seats} cupos · ${until}`)
+    ? (en ? `Only the first ${p.seats} members` : `Solo para las primeras ${p.seats} personas`)
+    : (en ? `${p.seatsLeft} of ${p.seats} spots left` : `Quedan ${p.seatsLeft} de ${p.seats} cupos`)
   return {
     title: en ? 'FOUNDING MEMBERS' : 'FUNDADORAS Y FUNDADORES',
     prices,

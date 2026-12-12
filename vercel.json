@@ -1,5 +1,8 @@
 {
   "redirects": [
+    { "source": "/lista-de-espera", "destination": "/es/membresia?src=web", "permanent": false },
+    { "source": "/ali", "destination": "/es/membresia?src=ali", "permanent": false },
+    { "source": "/waitlist", "destination": "/en/membresia?src=web", "permanent": false },
     { "source": "/adelanto-perro.html", "destination": "/perro.html", "permanent": true },
     { "source": "/adelanto-perro", "destination": "/perro.html", "permanent": true },
     { "source": "/kit-perro-gratis.html", "destination": "/perro.html", "permanent": true },
