@@ -4,6 +4,7 @@ import { getLocale } from 'next-intl/server'
 import PlanButton from './PlanButton'
 import LegalLinks from '@/components/LegalLinks'
 import WaitlistForm from '@/components/WaitlistForm'
+import WaitlistLanding from '@/components/WaitlistLanding'
 import { APP_OPEN, FOUNDER_PRICE, REGULAR_PRICE, founderLines, getPricing } from '@/lib/pricing'
 import { fetchFounderSeatsTaken } from '@/lib/founderSeats'
 
@@ -61,6 +62,7 @@ export default async function MembresiaPage({ searchParams }: { searchParams: Pr
   const locale = await getLocale()
   const en = locale === 'en'
   const COMPARISON = getComparison(en)
+  if (!APP_OPEN) return <WaitlistLanding en={en} locale={locale} src={(src ?? '').toString()} />
   // Precio de fundadora ($19/$197) si está abierto y hay enlace de pago; si no, $29/$290.
   const pricing = getPricing(await fetchFounderSeatsTaken())
   const fl = founderLines(pricing, en)

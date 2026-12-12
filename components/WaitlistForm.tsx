@@ -54,11 +54,11 @@ export default function WaitlistForm({ en, source, locale }: { en: boolean; sour
       <label className="sr-only" htmlFor="wl-name">{en ? 'Your first name' : 'Tu nombre'}</label>
       <input id="wl-name" type="text" value={name} onChange={e => setName(e.target.value)} autoComplete="given-name"
         placeholder={en ? 'Your first name' : 'Tu nombre'}
-        className="mb-3 w-full rounded-xl border border-gray-300 px-4 py-3 text-base outline-none focus:border-orange-500" />
+        className="mb-3 w-full rounded-xl border-2 border-gray-200 bg-gray-50 px-4 py-3.5 text-base outline-none focus:border-orange-500 focus:bg-white" />
       <label className="sr-only" htmlFor="wl-email">{en ? 'Your email' : 'Tu correo'}</label>
       <input id="wl-email" type="email" required value={email} onChange={e => setEmail(e.target.value)} autoComplete="email"
         placeholder={en ? 'Your email' : 'Tu correo'}
-        className="mb-3 w-full rounded-xl border border-gray-300 px-4 py-3 text-base outline-none focus:border-orange-500" />
+        className="mb-3 w-full rounded-xl border-2 border-gray-200 bg-gray-50 px-4 py-3.5 text-base outline-none focus:border-orange-500 focus:bg-white" />
       {/* Campo trampa para robots */}
       <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', height: 0, overflow: 'hidden' }}>
         <input type="text" tabIndex={-1} autoComplete="off" value={website} onChange={e => setWebsite(e.target.value)} name="website" />
@@ -73,7 +73,7 @@ export default function WaitlistForm({ en, source, locale }: { en: boolean; sour
       </label>
       {msg && <p className="mt-3 text-sm font-semibold text-red-600" role="alert">{msg}</p>}
       <button type="submit" disabled={state === 'sending'}
-        className="allgo-tap allgo-cta mt-4 block w-full rounded-full py-3.5 text-center text-base font-extrabold text-white disabled:opacity-60"
+        className="allgo-tap allgo-cta allgo-glow mt-4 block w-full rounded-full py-4 text-center text-lg font-extrabold text-white disabled:opacity-60"
         style={{ backgroundColor: ORANGE }}>
         {state === 'sending' ? (en ? 'Sending…' : 'Enviando…') : (en ? 'Join the waitlist' : 'Quiero entrar a la lista')}
       </button>
