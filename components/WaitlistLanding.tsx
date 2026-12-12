@@ -1,12 +1,20 @@
 import Image from 'next/image'
 import WaitlistForm from '@/components/WaitlistForm'
 import LegalLinks from '@/components/LegalLinks'
+import StickyJoinBar from '@/components/StickyJoinBar'
 import { FOUNDER_PRICE, REGULAR_PRICE } from '@/lib/pricing'
 
 // Página de lista de espera de AllGo Travel App (la app abre a fundadoras en abril de 2027).
 // Mismo lenguaje visual del panel: aurora azul marino, tarjetas de colores, botones con latido y brillo.
 // Sin reseñas, cifras inventadas ni urgencia falsa: solo lo que ya está decidido (50 lugares, $19/$197, luego $29/$290).
 
+// Colores de los botones y tarjetas de las páginas de producto (perro, turismo, apoyo emocional)
+const BUY = '#F5A628'
+const BUY_TEXT = '#3a2400'
+const BUY_SHADOW = '0 6px 20px rgba(245,166,40,.4)'
+const TEAL = '#0E7C86'
+const TEAL_DARK = '#0A4F57'
+const TEAL_LIGHT = '#E3F1F2'
 const ORANGE = '#F97316'
 
 export default function WaitlistLanding({ en, locale, src }: { en: boolean; locale: string; src: string }) {
@@ -32,16 +40,18 @@ export default function WaitlistLanding({ en, locale, src }: { en: boolean; loca
         ['Does joining the list charge my card?', 'No. Joining is free. You only get a payment link when we open.'],
         ['What happens to the founding price?', `It is for the first ${FOUNDER_PRICE.seats} people. While you stay subscribed it stays at $${FOUNDER_PRICE.monthly}/month or $${FOUNDER_PRICE.yearly}/year. If you cancel, you lose it. After that the regular price is $${REGULAR_PRICE.monthly}/month or $${REGULAR_PRICE.yearly}/year.`],
         ['Can I leave the list?', 'Yes, anytime, with the unsubscribe link in every email.'],
+        ['Can I ask a question first?', 'A real person answers on WhatsApp: +1 (954) 546-4344.'],
       ]
     : [
         ['¿Cuándo abre la app?', 'Abre a fundadoras en abril de 2027. Las personas de la lista reciben nuestro correo primero.'],
         ['¿Apuntarme cobra mi tarjeta?', 'No. Apuntarte es gratis. Solo recibes un enlace de pago cuando abramos.'],
         ['¿Cómo funciona el precio de fundadora?', `Es para las primeras ${FOUNDER_PRICE.seats} personas. Mientras sigas suscrita se queda en $${FOUNDER_PRICE.monthly}/mes o $${FOUNDER_PRICE.yearly}/año. Si cancelas, lo pierdes. Después, el precio normal es $${REGULAR_PRICE.monthly}/mes o $${REGULAR_PRICE.yearly}/año.`],
         ['¿Puedo salir de la lista?', 'Sí, cuando quieras, con el enlace de baja que viene en cada correo.'],
+        ['¿Puedo preguntar antes?', 'Te responde una persona real por WhatsApp: +1 (954) 546-4344.'],
       ]
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-blue-50 to-blue-100 text-[#16292b]">
+    <main className="min-h-screen bg-gradient-to-br from-blue-50 to-blue-100 pb-20 text-[#16292b] sm:pb-0">
       {/* HERO */}
       <section className="allgo-aurora relative overflow-hidden px-5 pt-12 pb-28 text-center text-white">
         <div className="allgo-grid pointer-events-none absolute inset-0" />
@@ -63,6 +73,7 @@ export default function WaitlistLanding({ en, locale, src }: { en: boolean; loca
           </p>
         </div>
       </section>
+      <div className="h-1.5" style={{ backgroundColor: '#E0A100' }} />
 
       {/* PRECIO DE FUNDADORA */}
       <section className="-mt-20 px-4">
@@ -109,8 +120,8 @@ export default function WaitlistLanding({ en, locale, src }: { en: boolean; loca
 
       {/* FORMULARIO */}
       <section id="lista" className="px-4 pt-6">
-        <div className="mx-auto max-w-xl rounded-3xl bg-white p-6 shadow-xl" style={{ border: `3px solid ${ORANGE}` }}>
-          <h2 className="text-xl font-extrabold text-[#0E4E85]">
+        <div className="mx-auto max-w-xl rounded-3xl bg-white p-6 shadow-xl" style={{ border: `3px solid ${TEAL}` }}>
+          <h2 className="text-xl font-extrabold tracking-tight" style={{ color: TEAL_DARK }}>
             {en ? 'Reserve your founding spot on the list' : 'Reserva tu lugar en la lista de fundadoras'}
           </h2>
           <p className="mt-1 mb-4 text-sm text-gray-600">
@@ -126,9 +137,9 @@ export default function WaitlistLanding({ en, locale, src }: { en: boolean; loca
         <h2 className="text-center text-2xl font-extrabold text-[#0E4E85]">{en ? 'How it works' : 'Cómo funciona'}</h2>
         <div className="mx-auto mt-5 grid max-w-3xl gap-4 sm:grid-cols-3">
           {steps.map(([n, t, d], i) => (
-            <div key={n} style={{ animationDelay: `${i * 90}ms` }} className="allgo-pop allgo-tap rounded-2xl bg-white p-5 text-center shadow">
-              <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full text-lg font-extrabold text-white" style={{ backgroundColor: ORANGE }}>{n}</span>
-              <p className="mt-3 font-bold text-[#0E4E85]">{t}</p>
+            <div key={n} style={{ animationDelay: `${i * 90}ms`, border: `2px solid ${TEAL_LIGHT}`, boxShadow: '0 4px 18px rgba(14,124,134,.08)' }} className="allgo-pop allgo-tap rounded-[18px] bg-white p-5 text-center">
+              <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full text-lg font-extrabold text-white" style={{ backgroundColor: TEAL }}>{n}</span>
+              <p className="mt-3 font-bold" style={{ color: TEAL_DARK }}>{t}</p>
               <p className="mt-1 text-sm text-gray-600">{d}</p>
             </div>
           ))}
@@ -146,6 +157,20 @@ export default function WaitlistLanding({ en, locale, src }: { en: boolean; loca
               <span className="text-xs leading-tight opacity-85">{c.d}</span>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* PARA QUIÉN ES (mismo bloque de las páginas de producto) */}
+      <section className="mt-10 px-4 py-8" style={{ backgroundColor: TEAL_LIGHT }}>
+        <div className="mx-auto max-w-2xl">
+          <h2 className="text-center text-2xl font-extrabold tracking-tight" style={{ color: TEAL_DARK }}>{en ? 'Who it is for' : 'Para quién es'}</h2>
+          <ul className="mt-4 space-y-2 text-base font-medium text-[#1F2A2E]">
+            {(en
+              ? ['Traveling with my service dog', 'Using a wheelchair or with reduced mobility', 'With sensory needs or invisible conditions', 'Organizing the trip of an older adult']
+              : ['Viajo con mi perro de servicio', 'Uso silla de ruedas o tengo movilidad reducida', 'Tengo necesidades sensoriales o condiciones invisibles', 'Organizo el viaje de una persona mayor']
+            ).map(x => (<li key={x} className="flex gap-2"><span>🐾</span><span>{x}</span></li>))}
+          </ul>
+          <p className="mt-4 text-sm text-[#5B686D]">{en ? 'We are not a travel agency: we do not sell flights or bookings.' : 'No somos una agencia de viajes: no vendemos vuelos ni reservas.'}</p>
         </div>
       </section>
 
@@ -171,7 +196,7 @@ export default function WaitlistLanding({ en, locale, src }: { en: boolean; loca
             {en ? `Founding price: $${FOUNDER_PRICE.monthly}/month or $${FOUNDER_PRICE.yearly}/year, only for the first ${FOUNDER_PRICE.seats}.`
                 : `Precio de fundadora: $${FOUNDER_PRICE.monthly}/mes o $${FOUNDER_PRICE.yearly}/año, solo para las primeras ${FOUNDER_PRICE.seats}.`}
           </p>
-          <a href="#lista" className="allgo-tap allgo-cta allgo-glow relative mt-5 inline-block rounded-full px-8 py-4 text-base font-extrabold text-white" style={{ backgroundColor: ORANGE }}>
+          <a href="#lista" className="allgo-tap allgo-cta relative mt-5 inline-block rounded-full px-8 py-4 text-base font-extrabold" style={{ backgroundColor: BUY, color: BUY_TEXT, boxShadow: BUY_SHADOW }}>
             {en ? 'Join the waitlist →' : 'Quiero mi lugar en la lista →'}
           </a>
         </div>
@@ -185,6 +210,7 @@ export default function WaitlistLanding({ en, locale, src }: { en: boolean; loca
         </p>
         <div className="mt-2 flex justify-center"><LegalLinks en={en} /></div>
       </footer>
+      <StickyJoinBar en={en} price={FOUNDER_PRICE.monthly} />
     </main>
   )
 }

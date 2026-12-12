@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-const ORANGE = '#F97316'
+const BUY = '#F5A628'
 
 // Formulario de la lista de espera. `source` viene de ?src= (ali, app, ig...) para saber de dónde llegó cada persona.
 export default function WaitlistForm({ en, source, locale }: { en: boolean; source: string; locale: string }) {
@@ -73,8 +73,8 @@ export default function WaitlistForm({ en, source, locale }: { en: boolean; sour
       </label>
       {msg && <p className="mt-3 text-sm font-semibold text-red-600" role="alert">{msg}</p>}
       <button type="submit" disabled={state === 'sending'}
-        className="allgo-tap allgo-cta allgo-glow mt-4 block w-full rounded-full py-4 text-center text-lg font-extrabold text-white disabled:opacity-60"
-        style={{ backgroundColor: ORANGE }}>
+        className="allgo-tap allgo-cta mt-4 block w-full rounded-full py-4 text-center text-lg font-extrabold disabled:opacity-60"
+        style={{ backgroundColor: BUY, color: '#3a2400', boxShadow: '0 6px 20px rgba(245,166,40,.4)' }}>
         {state === 'sending' ? (en ? 'Sending…' : 'Enviando…') : (en ? 'Join the waitlist' : 'Quiero entrar a la lista')}
       </button>
     </form>
