@@ -88,7 +88,7 @@ const jsonLd = {
       email: 'hola@allgotravel.app',
       telephone: '+1-954-546-4344',
       legalName: 'All Go Travel LLC',
-      address: { '@type': 'PostalAddress', addressLocality: 'Weston', addressRegion: 'FL', addressCountry: 'US' },
+      address: { '@type': 'PostalAddress', streetAddress: '995 E Oakland Park Blvd, Suite G PMB 1001', addressLocality: 'Oakland Park', addressRegion: 'FL', postalCode: '33334', addressCountry: 'US' },
       sameAs: ['https://instagram.com/allgotravelapp'],
       hasMerchantReturnPolicy: returnPolicy,
     },
