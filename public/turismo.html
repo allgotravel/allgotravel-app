@@ -280,6 +280,64 @@ document.addEventListener('DOMContentLoaded', function(){
 })();
 </script>
 <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","z0dssbdtze");</script>
+<style>
+/* v7 landing corta: arriba = gancho, precio, botón y garantía; el detalle va tras un toque (acordeón) */
+.fold{margin:0}
+.fold>summary{list-style:none;cursor:pointer}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary.fold-btn{display:block;max-width:520px;margin:18px auto;text-align:center;font-weight:800;font-size:1rem;line-height:1.3;color:#0A4F57;background:#fff;border:2px solid #0E7C86;border-radius:40px;padding:13px 20px;box-shadow:none;float:none}
+.fold>summary.fold-btn:after{content:none!important}
+.fold[open]>summary.fold-btn{margin-bottom:22px}
+.foldsec{padding:0 20px}
+.foldsec>.fold>summary.fold-btn{margin-top:26px;margin-bottom:26px}
+.foldsec>.fold[open]>summary.fold-btn{margin-bottom:6px}
+.fold-inline{margin:4px 0 8px}
+.fold-inline>summary{cursor:pointer;color:#0E7C86;font-weight:800;margin:4px 0 10px;list-style:none}
+.fold-inline>summary::-webkit-details-marker{display:none}
+.midcta{padding:30px 20px;text-align:center}
+.midcta .guar,.midcta .pay-note{margin:10px auto 0}
+.faq details.fold,.allgo-faq details.fold{background:none;border:0;border-left:0!important;box-shadow:none;overflow:visible;max-width:none;border-radius:0;margin:0}
+.short{list-style:none;margin:14px 0 6px;padding:0;display:grid;gap:9px;text-align:left}
+.short li{position:relative;padding-left:28px;font-size:1.02rem;line-height:1.45;font-weight:600}
+.short li:before{content:"✓";position:absolute;left:2px;top:0;color:#0E7C86;font-weight:800}
+
+.peek .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;-webkit-overflow-scrolling:touch}
+.peek .shots>figure,.peek .shots>.col{flex:0 0 78%;max-width:330px;scroll-snap-align:start}
+.peek .col{display:grid;gap:14px;align-content:start}
+.upsell .btn{background:#fff;border:2px solid var(--buy);box-shadow:none;color:#8A4B00}
+.final .guar{margin-top:12px}
+@media(min-width:900px){.peek .shots{justify-content:center}}
+
+</style>
+<style>
+/* v8 comparación "por tu cuenta vs con la guía" y línea de confianza */
+.vs2{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:900px;margin:18px auto 0;text-align:left}
+.vs2 .col{border-radius:16px;padding:18px 18px 8px;background:#fff;border:1px solid #d9e3e5}
+.vs2 .col.solo{background:#F3F4F5}
+.vs2 .col.guia{border:2px solid #0E7C86}
+.vs2 h3{font-size:1.05rem;margin:0 0 10px;color:#1F2A2E}
+.vs2 ul{max-width:none!important;margin:0!important;padding:0;list-style:none;display:grid;gap:10px}
+.vs2 li{position:relative;padding-left:26px;font-size:.98rem;line-height:1.45}
+.vs2 .solo li:before{content:"✕";position:absolute;left:0;color:#8a949a;font-weight:800}
+.vs2 .guia li:before{content:"✓";position:absolute;left:0;color:#0E7C86;font-weight:800}
+.trustline{font-size:.84rem;line-height:1.45;margin:8px 0 0;opacity:.92}
+@media(max-width:800px){.vs2{grid-template-columns:1fr}}
+</style>
+<style>
+/* carrusel "vistazo": flechas, puntos y ampliar al tocar */
+.peek .shots{position:relative;scrollbar-width:thin}
+.car-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px auto 0}
+.car-nav[hidden]{display:none}
+.car-arrow{width:46px;height:46px;border-radius:50%;border:2px solid #0E7C86;background:#fff;color:#0A4F57;font-size:1.7rem;line-height:1;font-weight:800;cursor:pointer;display:grid;place-items:center;padding:0 0 4px}
+.car-arrow:disabled{opacity:.35;cursor:default}
+.car-dots{display:flex;gap:8px}
+.car-dot{width:11px;height:11px;border-radius:50%;border:0;background:#b8cbcd;padding:0;cursor:pointer}
+.car-dot.on{background:#0E7C86;transform:scale(1.25)}
+.peek figure{cursor:zoom-in}
+.lbx{position:fixed;inset:0;z-index:2000;background:rgba(10,20,24,.92);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lbx img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:8px;background:#fff}
+.lbx button{position:absolute;top:12px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#111;font-size:1.6rem;font-weight:800;cursor:pointer}
+</style>
 </head>
 <body>
 
@@ -299,6 +357,7 @@ document.addEventListener('DOMContentLoaded', function(){
         </ul>
         <a class="btn" href="https://pay.hotmart.com/O106521584H" target="_blank" rel="noopener">QUIERO PREPARAR SU VIAJE — $37</a>
         <p class="guar">🛡️ Garantía de 7 días sobre el contenido de la guía · Revisado: septiembre 2026</p>
+        <p class="trustline">✔ No somos del gobierno ni vendemos certificados · All Go Travel LLC, empresa de Florida · Te responde una persona real por WhatsApp</p>
         <p class="pay-note">🔒 Pago seguro en Hotmart, con recibo · Acceso inmediato · Tarjeta, PayPal o Venmo · o paga en 30 días con Klarna (según tu país) · Sistema digital en español</p>
       </div>
       <div>
@@ -318,8 +377,6 @@ document.addEventListener('DOMContentLoaded', function(){
       <li>Llamas a la aerolínea y no sabes exactamente qué pedir ni cómo decirlo.</li>
       <li>Te preguntas si van a manejar bien su silla de ruedas o su equipo.</li>
       <li>Revisas un hotel que dice "accesible" y no sabes si de verdad lo es.</li>
-      <li>Piensas en el ruido, las filas y las luces del aeropuerto, y no sabes cómo explicar en el mostrador lo que tu mamá o tu papá necesita si se abruma.</li>
-      <li>Te da miedo olvidarte de pedir algo importante.</li>
       <li>No sabes qué hacer si algo falla a mitad del viaje.</li>
     </ul>
     <p class="close">No quieres descubrir en el aeropuerto lo que tenías que haber preparado semanas antes.</p>
@@ -331,19 +388,19 @@ document.addEventListener('DOMContentLoaded', function(){
   <div class="wrap">
     <h2>“¿Por qué pagar si lo puedo buscar?”</h2>
     <p class="lead"><b>Sí, la información es pública. Esto es lo que pagas:</b></p>
-    <ul>
+    <div class="vs2"><div class="col solo"><h3>Si lo buscas por tu cuenta</h3><ul><li>Horas saltando entre decenas de páginas, casi todas en inglés.</li><li>Reglas viejas en blogs desactualizados.</li><li>Descubres lo que faltaba cuando ya estás en el aeropuerto.</li></ul></div><div class="col guia"><h3>Con Turismo Sin Fronteras</h3><ul>
       <li>Todo en orden en un solo sistema, en español, para no saltar entre decenas de páginas en inglés.</li>
       <li>Ejemplos listos para usar: 4 correos para copiar y enviar y más de 35 frases para el aeropuerto, el avión, el hotel y el transporte.</li>
       <li>Qué confirmar por escrito antes de salir, un plan B si la asistencia falla y qué debe cubrir tu seguro (incluida la pérdida o el daño de la silla y el equipo).</li>
       <li>Las fuentes oficiales citadas (TSA, la norma del DOT 14 CFR 382, el Reglamento europeo 1107/2006), para que lo verifiques tú.</li>
-    </ul>
+    </ul></div></div>
     <div class="cost"><b>Lo que cuesta no prepararse:</b> en 2025, las principales aerolíneas de EE. UU. que reportan al DOT transportaron 907,259 sillas de ruedas y scooters en vuelos nacionales, y el 1.09% (más de 9,800) se extravió, se dañó o se entregó con retraso. Es más de 1 de cada 100.
       <span class="src">Fuente: análisis de <a href="https://wheelchairtravel.org/ranking-airlines-wheelchair-damage-2026/" target="_blank" rel="noopener">WheelchairTravel.org</a> con datos del Departamento de Transporte de EE. UU. (<a href="https://www.transportation.gov/resources/individuals/aviation-consumer-protection/february-2026-air-travel-consumer-report" target="_blank" rel="noopener">Air Travel Consumer Report, feb. 2026</a>).</span>
     </div>
   </div>
 </section>
 
-<!-- HISTORIA -->
+<section class="midcta"><div class="wrap"><a class="btn" href="https://pay.hotmart.com/O106521584H" target="_blank" rel="noopener">QUIERO PREPARAR SU VIAJE — $37</a><p class="guar">🛡️ Garantía de 7 días sobre el contenido de la guía · Revisado: septiembre 2026</p></div></section>
 <!-- MÉTODO -->
 <section class="steps" style="background:#F7FBFB">
   <div class="wrap">
@@ -368,6 +425,44 @@ document.addEventListener('DOMContentLoaded', function(){
   </div>
 </section>
 
+<section class="midcta"><div class="wrap"><a class="btn" href="https://pay.hotmart.com/O106521584H" target="_blank" rel="noopener">QUIERO PREPARAR SU VIAJE — $37</a><p class="guar">🛡️ Garantía de 7 días sobre el contenido de la guía · Revisado: septiembre 2026</p></div></section>
+<!-- TODO LO QUE INCLUYE -->
+<section class="price">
+  <div class="wrap">
+    <h2>Lo que recibes</h2>
+    <div class="card">
+      <ul class="short">
+        <li>La guía central: 17 capítulos y la Guía Rápida de 44 destinos accesibles</li>
+        <li>Checklist Maestro del Viajero Accesible</li>
+        <li>4 correos listos para copiar y más de 35 frases para el aeropuerto, el avión, el hotel y el transporte</li>
+        <li>Tarjetas de Viaje Accesible, plan B y checklist de seguro</li>
+      </ul>
+      <details class="fold"><summary class="fold-btn">Ver todo lo que incluye ▾</summary>
+      <div class="stack-title">Tu Sistema Turismo Sin Fronteras incluye:</div>
+      <div class="files">
+        <div><span>📘</span><b>Guía central de preparación</b><br><span class="why">Para saber qué revisar y cuándo.</span><br><span class="det">17 capítulos (planificación, documentación, transporte, alojamiento, aeropuerto, vuelo, comunicación y más), el capítulo especial de cruceros, destinos accesibles por perfil de viajero y la Guía Rápida de 44 destinos accesibles.</span></div>
+        <div class="grp">Paso 1 · Prepara</div>
+        <div><span>✅</span><b>Checklist Maestro del Viajero Accesible</b> <span class="inc">incluido</span><br><span class="why">Para no depender de la memoria.</span></div>
+        <div class="grp">Paso 2 · Pide y confirma</div>
+        <div><span>✉️</span><b>"Pídelo así"</b> <span class="inc">incluido</span><br><span class="why">Para no tener que inventar qué decir.</span><br><span class="det">4 correos listos para copiar y enviar y más de 35 frases para el aeropuerto, el avión, el hotel y el transporte.</span></div>
+        <div class="grp">Paso 3 · Viaja con plan B</div>
+        <div><span>🪪</span><b>Tarjetas de Viaje Accesible</b> <span class="inc">incluidas</span><br><span class="why">Para comunicar necesidades durante el viaje.</span><br><span class="det">Tarjeta médica y tarjeta de comunicación para imprimir y llevar contigo.</span></div>
+        <div><span>📨</span><b>Plan B y checklist de seguro</b><br><span class="why">Para saber qué hacer cuando algo falla y qué debe cubrir tu seguro.</span></div>
+      </div>
+      <p style="font-size:.9rem;color:var(--grey);margin:-6px 0 18px">Las herramientas incluidas te llegan después de tu compra, junto con la guía.</p>
+      </details>
+      <div class="big">$37</div>
+      <div class="lang-tag">📘 Sistema digital en español</div>
+      <div style="height:14px"></div>
+      <a class="btn" href="https://pay.hotmart.com/O106521584H" target="_blank" rel="noopener">QUIERO PREPARAR SU VIAJE — $37</a>
+      <p class="guar">🛡️ Garantía de 7 días sobre el contenido de la guía · Revisado: septiembre 2026</p>
+      <p class="pay-note">🔒 Pago seguro en Hotmart, con recibo · Acceso inmediato · Tarjeta, PayPal o Venmo · o paga en 30 días con Klarna (según tu país) · Sistema digital en español</p>
+      <p style="margin-top:12px;font-size:.9rem;color:var(--grey)">Si no es para ti, te devolvemos tu dinero dentro de 7 días. La garantía cubre el contenido; la asistencia y la aprobación del viaje dependen de la aerolínea.</p>
+    </div>
+  </div>
+</section>
+
+<div class="foldsec"><details class="fold"><summary class="fold-btn">¿Su necesidad es otra? Ver para qué situaciones sirve ▾</summary>
 <!-- NECESIDADES DE VIAJE -->
 <section class="needs">
   <div class="wrap">
@@ -391,50 +486,47 @@ document.addEventListener('DOMContentLoaded', function(){
   </div>
 </section>
 
-<!-- TODO LO QUE INCLUYE -->
-<section class="price">
-  <div class="wrap">
-    <h2>Todo lo que incluye el sistema</h2>
-    <p class="lead" style="margin-left:auto;margin-right:auto">Cada herramienta tiene su lugar en uno de los 3 pasos. Todo en español, listo para usar.</p>
-    <div class="card">
-      <div class="stack-title">Tu Sistema Turismo Sin Fronteras incluye:</div>
-      <div class="files">
-        <div><span>📘</span><b>Guía central de preparación</b><br><span class="why">Para saber qué revisar y cuándo.</span><br><span class="det">17 capítulos (planificación, documentación, transporte, alojamiento, aeropuerto, vuelo, comunicación y más), el capítulo especial de cruceros, destinos accesibles por perfil de viajero y la Guía Rápida de 44 destinos accesibles.</span></div>
-        <div class="grp">Paso 1 · Prepara</div>
-        <div><span>✅</span><b>Checklist Maestro del Viajero Accesible</b> <span class="inc">incluido</span><br><span class="why">Para no depender de la memoria.</span></div>
-        <div class="grp">Paso 2 · Pide y confirma</div>
-        <div><span>✉️</span><b>"Pídelo así"</b> <span class="inc">incluido</span><br><span class="why">Para no tener que inventar qué decir.</span><br><span class="det">4 correos listos para copiar y enviar y más de 35 frases para el aeropuerto, el avión, el hotel y el transporte.</span></div>
-        <div class="grp">Paso 3 · Viaja con plan B</div>
-        <div><span>🪪</span><b>Tarjetas de Viaje Accesible</b> <span class="inc">incluidas</span><br><span class="why">Para comunicar necesidades durante el viaje.</span><br><span class="det">Tarjeta médica y tarjeta de comunicación para imprimir y llevar contigo.</span></div>
-        <div><span>📨</span><b>Plan B y checklist de seguro</b><br><span class="why">Para saber qué hacer cuando algo falla y qué debe cubrir tu seguro.</span></div>
-      </div>
-      <p style="font-size:.9rem;color:var(--grey);margin:-6px 0 18px">Las herramientas incluidas te llegan después de tu compra, junto con la guía.</p>
-      <div class="big">$37</div>
-      <div class="lang-tag">📘 Sistema digital en español</div>
-      <div style="height:14px"></div>
-      <a class="btn" href="https://pay.hotmart.com/O106521584H" target="_blank" rel="noopener">QUIERO PREPARAR SU VIAJE — $37</a>
-      <p class="guar">🛡️ Garantía de 7 días sobre el contenido de la guía · Revisado: septiembre 2026</p>
-      <p class="pay-note">🔒 Pago seguro en Hotmart, con recibo · Acceso inmediato · Tarjeta, PayPal o Venmo · o paga en 30 días con Klarna (según tu país) · Sistema digital en español</p>
-      <p style="margin-top:12px;font-size:.9rem;color:var(--grey)">Si no es para ti, te devolvemos tu dinero dentro de 7 días. La garantía cubre el contenido; la asistencia y la aprobación del viaje dependen de la aerolínea.</p>
-    </div>
-  </div>
-</section>
+</details></div>
 
 <!-- UN VISTAZO POR DENTRO -->
 <section class="peek">
   <div class="wrap">
     <h2 style="text-align:center">Un vistazo por dentro</h2>
-    <p class="lead" style="margin:0 auto;text-align:center">Páginas reales de la guía. Toca una imagen para verla en grande.</p>
+    <p class="lead" style="margin:0 auto;text-align:center">Páginas reales de la guía. Usa las flechas o desliza. Toca una imagen para verla en grande.</p>
     <div class="shots">
-      <figure><a href="/img/turismo-guiones.webp" target="_blank" rel="noopener"><img src="/img/turismo-guiones.webp" width="700" height="656" loading="lazy" decoding="async" alt="Página Guiones listos para pedir de la guía, con mensajes para reservar, pedir la cabina y una necesidad sensorial"></a><figcaption>Guiones listos para pedir (capítulo de cruceros)</figcaption></figure>
+      <figure><a href="/img/turismo-guiones-vistazo.webp" target="_blank" rel="noopener"><img src="/img/turismo-guiones-vistazo.webp" width="700" height="656" loading="lazy" decoding="async" alt="Página Guiones listos para pedir de la guía, con mensajes para reservar, pedir la cabina y una necesidad sensorial"></a><figcaption>Guiones listos para pedir (capítulo de cruceros) · vista previa</figcaption></figure>
       <figure><a href="/img/turismo-tarjetas.webp" target="_blank" rel="noopener"><img src="/img/turismo-tarjetas.webp" width="700" height="1624" loading="lazy" decoding="async" alt="Tarjeta de comunicación accesible y tarjeta médica de viaje de la guía, en blanco para completar"></a><figcaption>Anexo 2 · Tarjeta de comunicación y tarjeta médica</figcaption></figure>
-      <figure><a href="/img/turismo-cap-aeropuerto.webp" target="_blank" rel="noopener"><img src="/img/turismo-cap-aeropuerto.webp" width="700" height="1048" loading="lazy" decoding="async" alt="Página del capítulo 5, En el aeropuerto, de la guía Turismo Sin Fronteras"></a><figcaption>Capítulo 5 · En el aeropuerto</figcaption></figure>
+      <figure><a href="/img/turismo-cap-aeropuerto-vistazo.webp" target="_blank" rel="noopener"><img src="/img/turismo-cap-aeropuerto-vistazo.webp" width="700" height="1048" loading="lazy" decoding="async" alt="Página del capítulo 5, En el aeropuerto, de la guía Turismo Sin Fronteras"></a><figcaption>Capítulo 5 · En el aeropuerto · vista previa</figcaption></figure>
       <div class="col">
         <figure><a href="/img/turismo-checklists.webp" target="_blank" rel="noopener"><img src="/img/turismo-checklists.webp" width="900" height="605" loading="lazy" decoding="async" alt="Vistazo difuminado de la infografía Checklists visuales de la guía"></a><figcaption>Checklists visuales (vistazo)</figcaption></figure>
         <figure><a href="/img/turismo-info-clara.webp" target="_blank" rel="noopener"><img src="/img/turismo-info-clara.webp" width="900" height="607" loading="lazy" decoding="async" alt="Vistazo difuminado de la infografía Información clara de la guía"></a><figcaption>Información clara: documentación, aeropuerto, vuelo y emergencias (vistazo)</figcaption></figure>
       </div>
     </div>
   </div>
+</section>
+
+<!-- QUIÉN ESTÁ DETRÁS -->
+<section class="agf" id="quien">
+ <div class="wrap">
+  <div class="agf-card">
+   <figure><img src="/img/yadira-papa-luna-aeropuerto.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Yadira Suárez, fundadora de AllGo Travel App, con su papá y Luna, su perra de servicio"></figure>
+   <div>
+    <h2>¿Quién está detrás de AllGo Travel App?</h2>
+    <p class="agf-sub">Una historia real. Una misión que nació en familia. 💙</p>
+    <div class="agf-body">
+     <p>AllGo Travel App nació de mi propia experiencia viajando con mi papá, que utiliza un scooter de movilidad, y con Luna, mi perrita de servicio.</p>
+     <p>Sé lo que significa organizar un viaje cuando existen necesidades especiales: investigar requisitos, preparar documentos, confirmar accesibilidad y tratar de evitar sorpresas de último momento.</p>
+     <details class="fold-inline"><summary>Leer más ▾</summary><p>Esa experiencia me inspiró a crear AllGo Travel App, un proyecto dedicado a ayudar a otras personas y familias a preparar sus viajes con más información, organización y tranquilidad.</p>
+     <p>Porque viajar no debería ser un privilegio reservado para quienes no enfrentan barreras.</p>
+     <p>Detrás de estas guías hay una familia que también vive estos desafíos.</p></details>
+    </div>
+    <p class="agf-sig">Con cariño,<br>Yadira, fundadora de AllGo Travel App 💙</p>
+    <p class="agf-legal">💬 Te responde una persona real: <a href="https://wa.me/19545464344" target="_blank" rel="noopener">WhatsApp +1 (954) 546-4344</a> · <a href="mailto:hola@allgotravel.app">hola@allgotravel.app</a> · All Go Travel LLC, Florida, Estados Unidos</p>
+    <div class="agf-cta"><a class="btn" href="https://pay.hotmart.com/O106521584H" target="_blank" rel="noopener">QUIERO PREPARAR SU VIAJE — $37</a>
+    <p class="guar">🛡️ Garantía de 7 días sobre el contenido de la guía · Revisado: septiembre 2026</p></div>
+   </div>
+  </div>
+ </div>
 </section>
 
 <!-- FUENTES OFICIALES -->
@@ -448,16 +540,17 @@ document.addEventListener('DOMContentLoaded', function(){
       <li>Indicaciones concretas para actuar</li>
       <li>Fuentes identificables</li>
     </ul>
+    <details class="fold"><summary class="fold-btn">Ver las fuentes oficiales ▾</summary>
     <p class="tcat">Algunos ejemplos de lo que cita la guía · aerolíneas · organismos de transporte · aeropuertos · cruceros · normativa aplicable</p>
     <div class="srcs">
       <div class="src">
         <div class="row"><span class="k">Fuente</span><span class="v"><b>TSA Cares</b> · tsa.gov</span></div>
-        <div class="row"><span class="k">Fecha</span><span class="v">Fuente verificada el 29 de septiembre de 2026</span></div>
+        <div class="row"><span class="k">Fecha</span><span class="v">Fuente verificada el 12 de diciembre de 2026</span></div>
         <div class="row"><span class="k">Qué dice</span><span class="v">Para pedir apoyo en el control de seguridad en EE. UU., llama a TSA Cares al menos 72 horas antes. Es una recomendación de TSA, no una ley.</span></div>
       </div>
       <div class="src">
         <div class="row"><span class="k">Fuente</span><span class="v"><b>14 CFR 382.103</b> · ecfr.gov</span></div>
-        <div class="row"><span class="k">Fecha</span><span class="v">Fuente verificada el 29 de septiembre de 2026</span></div>
+        <div class="row"><span class="k">Fecha</span><span class="v">Fuente verificada el 12 de diciembre de 2026</span></div>
         <div class="row"><span class="k">Qué dice</span><span class="v">Si pediste asistencia, la aerolínea no puede dejarte más de 30 minutos sin atención en una silla u otro equipo en el que no puedes moverte solo.</span></div>
       </div>
       <div class="src">
@@ -466,6 +559,7 @@ document.addEventListener('DOMContentLoaded', function(){
         <div class="row"><span class="k">Qué dice</span><span class="v">En Europa, avisa de la asistencia al menos 48 horas antes. Si avisas más tarde, deben hacer lo razonablemente posible, pero ya no está garantizada.</span></div>
       </div>
     </div>
+    </details>
     <p class="tnote">Las políticas cambian: el sistema te indica qué confirmar por escrito antes de viajar.</p>
   </div>
 </section>
@@ -486,74 +580,49 @@ document.addEventListener('DOMContentLoaded', function(){
     <h2 style="text-align:center">Preguntas frecuentes</h2>
     <p class="lead" style="margin:0 auto 26px;text-align:center">Lo que más nos preguntan antes de comprar.</p>
     <div class="qa">
-      <details>
-        <summary>¿La información está verificada y actualizada?</summary>
-        <div class="ans">Sí. Reunimos y verificamos los datos con fuentes oficiales y los mantenemos al día para 2026 (revisado: septiembre 2026). Nada de datos inventados ni copiados sin revisar.</div>
-      </details>
-      <details>
-        <summary>¿Me sirve si viajo con movilidad reducida, silla de ruedas o necesidades especiales?</summary>
-        <div class="ans">Sí. Está preparado para distintas necesidades de viaje: movilidad reducida y silla de ruedas, autismo, baja visión, pérdida auditiva, enfermedades crónicas, oxígeno y equipo médico, dietas especiales y necesidades no visibles, y también para las familias y cuidadores que viajan con ellos.</div>
-      </details>
-      <details>
-        <summary>¿En qué formato la recibo?</summary>
-        <div class="ans">Es un sistema digital: la guía central y 4 herramientas listas para usar, en español. Lo abres en el celular, la tablet o la computadora, y lo puedes usar sin internet mientras viajas.</div>
-      </details>
-      <details>
-        <summary>¿Qué incluye además de la guía?</summary>
-        <div class="ans">El Checklist Maestro del Viajero Accesible, la Guía Rápida de 44 destinos accesibles, "Pídelo así" (4 correos y más de 35 frases) y las Tarjetas de Viaje Accesible.</div>
-      </details>
-      <details>
-        <summary>¿Cómo la recibo después de pagar?</summary>
-        <div class="ans">El pago es seguro por Hotmart. Apenas confirmas, recibes el acceso en tu correo para descargarla al instante.</div>
-      </details>
-      <details>
+<details>
         <summary>¿Y si no es para mí?</summary>
         <div class="ans">Tienes garantía de 7 días. Si no es lo que esperabas, te devolvemos tu dinero, sin complicaciones. La garantía cubre el contenido de la guía; ninguna guía puede garantizar que la aerolínea apruebe tu viaje o tu asistencia.</div>
       </details>
-      <details>
+<details>
+        <summary>¿Me sirve si viajo con movilidad reducida, silla de ruedas o necesidades especiales?</summary>
+        <div class="ans">Sí. Está preparado para distintas necesidades de viaje: movilidad reducida y silla de ruedas, autismo, baja visión, pérdida auditiva, enfermedades crónicas, oxígeno y equipo médico, dietas especiales y necesidades no visibles, y también para las familias y cuidadores que viajan con ellos.</div>
+      </details>
+<details>
+        <summary>¿Cómo la recibo después de pagar?</summary>
+        <div class="ans">El pago es seguro por Hotmart. Apenas confirmas, recibes el acceso en tu correo para descargarla al instante.</div>
+      </details>
+<details>
         <summary>¿Son del gobierno o venden certificados?</summary>
         <div class="ans">No. No somos del gobierno ni vendemos certificados o registros de perro de servicio. Material educativo. Pago seguro con recibo.</div>
       </details>
-      <details>
+<details class="fold"><summary class="fold-btn">Ver más preguntas ▾</summary>
+<details>
+        <summary>¿La información está verificada y actualizada?</summary>
+        <div class="ans">Sí. Reunimos y verificamos los datos con fuentes oficiales y los mantenemos al día para 2026 (revisado: septiembre 2026). Nada de datos inventados ni copiados sin revisar.</div>
+      </details>
+<details>
+        <summary>¿En qué formato la recibo?</summary>
+        <div class="ans">Es un sistema digital: la guía central y 4 herramientas listas para usar, en español. Lo abres en el celular, la tablet o la computadora, y lo puedes usar sin internet mientras viajas.</div>
+      </details>
+<details>
+        <summary>¿Qué incluye además de la guía?</summary>
+        <div class="ans">El Checklist Maestro del Viajero Accesible, la Guía Rápida de 44 destinos accesibles, "Pídelo así" (4 correos y más de 35 frases) y las Tarjetas de Viaje Accesible.</div>
+      </details>
+<details>
         <summary>¿Qué es el Pack Viajero Completo?</summary>
         <div class="ans">Son las 2 guías juntas en un solo pago de $59: Turismo Sin Fronteras (solo en español) y Viaja con tu Perro de Servicio (español e inglés). Por separado costarían $74, así que tienes un 20% de ahorro. También tiene garantía de 7 días.</div>
       </details>
+</details>
     </div>
   </div>
-</section>
-
-<!-- FINAL -->
-<section class="agf" id="quien">
- <div class="wrap">
-  <div class="agf-card">
-   <figure><img src="/img/yadira-papa-luna-aeropuerto.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Yadira Suárez, fundadora de AllGo Travel App, con su papá y Luna, su perra de servicio"></figure>
-   <div>
-    <h2>¿Quién está detrás de AllGo Travel App?</h2>
-    <p class="agf-sub">Una historia real. Una misión que nació en familia. 💙</p>
-    <div class="agf-body">
-     <p>AllGo Travel App nació de mi propia experiencia viajando con mi papá, que utiliza un scooter de movilidad, y con Luna, mi perrita de servicio.</p>
-     <p>Sé lo que significa organizar un viaje cuando existen necesidades especiales: investigar requisitos, preparar documentos, confirmar accesibilidad y tratar de evitar sorpresas de último momento.</p>
-     <p>Esa experiencia me inspiró a crear AllGo Travel App, un proyecto dedicado a ayudar a otras personas y familias a preparar sus viajes con más información, organización y tranquilidad.</p>
-     <p>Porque viajar no debería ser un privilegio reservado para quienes no enfrentan barreras.</p>
-     <p>Detrás de estas guías hay una familia que también vive estos desafíos.</p>
-    </div>
-    <p class="agf-sig">Con cariño,<br>Yadira, fundadora de AllGo Travel App 💙</p>
-    <p class="agf-legal">💬 Te responde una persona real: <a href="https://wa.me/19545464344" target="_blank" rel="noopener">WhatsApp +1 (954) 546-4344</a> · <a href="mailto:hola@allgotravel.app">hola@allgotravel.app</a> · All Go Travel LLC, Florida, Estados Unidos</p>
-    <div class="agf-cta"><a class="btn" href="https://pay.hotmart.com/O106521584H" target="_blank" rel="noopener">QUIERO PREPARAR SU VIAJE — $37</a>
-    <p class="guar">🛡️ Garantía de 7 días sobre el contenido de la guía · Revisado: septiembre 2026</p></div>
-   </div>
-  </div>
- </div>
 </section>
 
 <section class="final">
   <div class="wrap">
     <h2>El viaje empieza mucho antes de llegar al aeropuerto.</h2>
     <div class="closing">
-      <p>Cuando organizas el viaje de tu mamá o tu papá, no quieres descubrir demasiado tarde que había una asistencia que pedir, una condición que confirmar o un reclamo que preparar.</p>
-      <p>Turismo Sin Fronteras reúne en un solo sistema lo que necesitas revisar antes, durante y después del viaje, para que no tengas que organizarlo improvisando entre decenas de búsquedas.</p>
       <p class="strong">Prepara la asistencia. Confirma la accesibilidad. Lleva tus pedidos por escrito. Y sabe qué hacer si algo no sale como esperabas.</p>
-      <p>Porque no se trata solamente de llegar al destino. Se trata de poder decir: “Hice todo lo necesario para que podamos viajar tranquilos.”</p>
     </div>
     <div class="bridge">
       <p class="bt">Estás a un paso de preparar su viaje 💛</p>
@@ -583,6 +652,27 @@ document.addEventListener('DOMContentLoaded', function(){
   </div>
 </section>
 
+<section id="optin" style="background:#0f6f77;color:#fff;padding:46px 20px;text-align:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+ <div style="max-width:560px;margin:0 auto;">
+  <h2 style="font-size:1.5rem;margin:0 0 10px;font-weight:800;">💛 ¿Todavía no te decides?</h2>
+  <p style="font-size:1.02rem;opacity:.95;margin:0 0 18px;line-height:1.5;">Déjame tu correo y te mando el enlace de compra de la guía. Sin spam.</p>
+  <form id="optinForm" onsubmit="return sendOptin(event)" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:450px;margin:0 auto;">
+   <input id="optinEmail" type="email" required placeholder="tu@correo.com" style="flex:1;min-width:220px;padding:14px 16px;border:none;border-radius:10px;font-size:1rem;box-sizing:border-box;">
+   <button type="submit" style="background:transparent;color:#fff;border:2px solid #fff;border-radius:10px;padding:12px 22px;font-weight:700;font-size:1rem;cursor:pointer;">Mándame el enlace</button>
+  </form>
+  <div id="optinMsg" style="margin-top:16px;font-weight:800;font-size:1.05rem;display:none;">¡Listo! 🎉 Gracias, te escribiré pronto. 💛</div>
+ </div>
+</section>
+<script>
+function sendOptin(ev){ev.preventDefault();
+ var el=document.getElementById('optinEmail');var e=(el.value||'').trim();
+ if(!e||e.indexOf('@')<0||e.indexOf('.')<0){el.style.outline='2px solid #ffb3b3';return false;}
+ try{fetch('https://ywtkkxpuebwqvmylzwew.supabase.co/rest/v1/leads',{method:'POST',headers:{'apikey':'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl3dGtreHB1ZWJ3cXZteWx6d2V3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI0MjE0MjEsImV4cCI6MjA5Nzk5NzQyMX0.8xGdNeqpGygiA3w8QhCxk3rmKOfkJb4btbbOqCJfDxk','Authorization':'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl3dGtreHB1ZWJ3cXZteWx6d2V3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI0MjE0MjEsImV4cCI6MjA5Nzk5NzQyMX0.8xGdNeqpGygiA3w8QhCxk3rmKOfkJb4btbbOqCJfDxk','Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({email:e,source:'turismo-ebook',meta:{origen:'turismo-page'}})}).catch(function(){});}catch(_){}
+ document.getElementById('optinForm').style.display='none';
+ document.getElementById('optinMsg').style.display='block';
+ return false;}
+</script>
+
 <div class="buybar" id="buybar">
   <b>Turismo Sin Fronteras · $37 · Garantía 7 días</b>
   <a class="btn" href="https://pay.hotmart.com/O106521584H" target="_blank" rel="noopener">QUIERO PREPARAR SU VIAJE — $37</a>
@@ -597,7 +687,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
 <footer>
   <strong>AllGo Travel App</strong> · Turismo accesible con información verificada · Todos merecen descubrir el mundo.
-  <p class="trust" style="display:block;margin:10px auto 0;padding:0;max-width:760px;font-size:.85rem;line-height:1.6;font-style:normal;color:inherit;background:none;opacity:1;text-align:center">AllGo Travel App es una marca de All Go Travel LLC · Weston, Florida, EE.UU. · Contacto: <a href="mailto:hola@allgotravel.app" style="display:inline;white-space:nowrap;color:inherit;text-decoration:underline;font-weight:600;background:none;padding:0;margin:0;opacity:1">hola@allgotravel.app</a> · WhatsApp: <a href="https://wa.me/19545464344" target="_blank" rel="noopener" style="display:inline;white-space:nowrap;color:inherit;text-decoration:underline;font-weight:600;background:none;padding:0;margin:0;opacity:1">+1 (954) 546-4344</a> · Pago seguro con Hotmart · Garantía de 7 días</p>
+  <p class="trust" style="display:block;margin:10px auto 0;padding:0;max-width:760px;font-size:.85rem;line-height:1.6;font-style:normal;color:inherit;background:none;opacity:1;text-align:center">AllGo Travel App es una marca de All Go Travel LLC · 995 E Oakland Park Blvd, Suite G PMB 1001, Oakland Park, FL 33334, EE. UU. · Contacto: <a href="mailto:hola@allgotravel.app" style="display:inline;white-space:nowrap;color:inherit;text-decoration:underline;font-weight:600;background:none;padding:0;margin:0;opacity:1">hola@allgotravel.app</a> · WhatsApp: <a href="https://wa.me/19545464344" target="_blank" rel="noopener" style="display:inline;white-space:nowrap;color:inherit;text-decoration:underline;font-weight:600;background:none;padding:0;margin:0;opacity:1">+1 (954) 546-4344</a> · Pago seguro con Hotmart · Garantía de 7 días</p>
   <p style="margin-top:8px;font-size:.85rem">No somos del gobierno ni vendemos certificados o registros de perro de servicio. Material educativo. Pago seguro con recibo.</p>
 </footer>
 
@@ -630,5 +720,42 @@ document.addEventListener('click', function (e) {
 }, true);
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>
+(function(){
+  function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt)e.textContent=txt;return e}
+  function build(s){
+    var items=[].slice.call(s.children); if(items.length<2) return;
+    var nav=el('div','car-nav'); nav.hidden=true;
+    var prev=el('button','car-arrow','‹'); prev.type='button'; prev.setAttribute('aria-label','Anterior');
+    var next=el('button','car-arrow','›'); next.type='button'; next.setAttribute('aria-label','Siguiente');
+    var dots=el('div','car-dots'), ds=[];
+    items.forEach(function(_,i){var d=el('button','car-dot'); d.type='button'; d.setAttribute('aria-label','Lámina '+(i+1)); d.onclick=function(){go(i)}; dots.appendChild(d); ds.push(d)});
+    nav.appendChild(prev); nav.appendChild(dots); nav.appendChild(next);
+    s.parentNode.insertBefore(nav,s.nextSibling);
+    function cur(){var best=0,bd=1e9; items.forEach(function(it,i){var d=Math.abs(it.offsetLeft-s.scrollLeft); if(d<bd){bd=d;best=i}}); if(s.scrollLeft+s.clientWidth>=s.scrollWidth-4) best=items.length-1; return best}
+    function go(i){i=Math.max(0,Math.min(items.length-1,i)); s.scrollTo({left:items[i].offsetLeft-items[0].offsetLeft,behavior:'smooth'})}
+    function upd(){var c=cur(); ds.forEach(function(d,i){d.classList.toggle('on',i===c)}); prev.disabled=c===0; next.disabled=c===items.length-1; nav.hidden=!(s.scrollWidth>s.clientWidth+8)}
+    prev.onclick=function(){go(cur()-1)}; next.onclick=function(){go(cur()+1)};
+    s.addEventListener('scroll',function(){window.requestAnimationFrame(upd)},{passive:true});
+    window.addEventListener('resize',upd); window.addEventListener('load',upd); upd();
+  }
+  function lightbox(src,alt){
+    var o=el('div','lbx'); o.setAttribute('role','dialog'); o.setAttribute('aria-label','Imagen ampliada');
+    var i=el('img'); i.src=src; i.alt=alt||''; var x=el('button','', '×'); x.type='button'; x.setAttribute('aria-label','Cerrar');
+    function close(){document.removeEventListener('keydown',k); o.remove()}
+    function k(e){if(e.key==='Escape')close()}
+    o.onclick=close; document.addEventListener('keydown',k); o.appendChild(i); o.appendChild(x); document.body.appendChild(o);
+  }
+  function init(){
+    document.querySelectorAll('.peek .shots').forEach(build);
+    document.addEventListener('click',function(e){
+      var f=e.target.closest&&e.target.closest('.peek figure'); if(!f) return;
+      var img=f.querySelector('img'); if(!img) return;
+      e.preventDefault(); lightbox(img.currentSrc||img.src,img.alt);
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
 </body>
 </html>
