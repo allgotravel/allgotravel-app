@@ -85,6 +85,7 @@ export default function HomeClient() {
               <a href="#guias">{t('h3NavGuides')}</a>
               <a href="#historia">{t('navAbout')}</a>
               <a href="#faq">{t('navFaq')}</a>
+              <a href={`/${locale}/membresia?src=web`}>{t('wlNav')}</a>
             </nav>
             <a href={`/${other}`} className="pill" style={{ cursor: 'pointer', background: '#fff', border: '1.5px solid var(--tealb)', color: 'var(--teal)', fontWeight: 800 }}>{t('toggleLabel')}</a>
             <Link href="/login" className="pill" style={{ fontWeight: 700 }}>{t('navLogin')}</Link>
@@ -125,6 +126,18 @@ export default function HomeClient() {
           </div>
         </div>
       </section>
+
+      {/* ── LISTA DE ESPERA DE LA APP (abre a fundadoras en abril de 2027) ── */}
+      <section className="section waitband" id="lista-espera">
+        <div className="wrap reveal">
+          <span className="kicker">{t('wlKicker')}</span>
+          <h2>{t('wlTitle')}</h2>
+          <p>{t('wlText')}</p>
+          <a className="btn btn-primary" href={`/${locale}/membresia?src=web`}>{t('wlCta')}</a>
+          <p className="waitfine">{t('wlFine')}</p>
+        </div>
+      </section>
+
 
       {/* ── ¿NO SABES CUÁL ELEGIR? 4 situations, right after the hero ── */}
       <section className="section selector" id="viaje">
@@ -351,7 +364,7 @@ export default function HomeClient() {
       </section>
 
       {/* ── PRÓXIMAMENTE: one short line only (out of the main flow) ── */}
-      <p className="soonline" id="pronto">{t('h3SoonLine')}</p>
+      <p className="soonline" id="pronto"><a href={`/${locale}/membresia`} style={{ textDecoration: 'underline' }}>{t('h3SoonLine')}</a></p>
 
       {/* ── FOOTER ── */}
       <footer>
@@ -369,7 +382,10 @@ export default function HomeClient() {
               <a href="/mexico.html">{locale === 'en' ? 'Dog travel US ⇄ Mexico' : 'Viajar con tu perro EE. UU. ⇄ México'}</a>
               <a href="/kit.html">{locale === 'en' ? 'Pre-flight review' : 'Revisión Pre-Vuelo'}</a>
               <a href={`/${locale}/nosotros`}>{locale === 'en' ? 'About us' : 'Quiénes somos'}</a>
-              <a href="https://ig.me/m/allgotravelapp" target="_blank" rel="noopener">{t('footLinkContact')}</a></div>
+              <a href="https://ig.me/m/allgotravelapp" target="_blank" rel="noopener">{t('footLinkContact')}</a>
+              <a href={`/${locale}/membresia`}>{locale === 'en' ? 'AllGo Travel App plans' : 'Planes de AllGo Travel App'}</a>
+              <a href={`/${locale}/terminos`}>{locale === 'en' ? 'Terms' : 'Términos'}</a>
+              <a href={`/${locale}/privacidad`}>{locale === 'en' ? 'Privacy' : 'Privacidad'}</a></div>
             <div><h4>{t('footCommunity')}</h4><a href="https://instagram.com/allgotravelapp" target="_blank" rel="noopener">Instagram @allgotravelapp</a></div>
           </div>
           <div className="legal">{t('footLegal')}</div>
