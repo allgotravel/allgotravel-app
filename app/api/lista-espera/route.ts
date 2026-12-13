@@ -43,8 +43,9 @@ export async function POST(req: Request) {
   try {
     const { error } = await getSupabaseAdmin()
       .from('waitlist')
-      .upsert({ email, name: name || null, source, locale }, { onConflict: 'email', ignoreDuplicates: true })
-    if (error) console.error('[waitlist] supabase:', error.message)
+      .insert({ email, name: name || null, source, locale })
+    // 23505 = ese correo ya estaba en la lista: cuenta como guardado.
+    if (error && error.code !== '23505') console.error('[waitlist] supabase:', error.message)
     else saved = true
   } catch (e) {
     console.error('[waitlist] supabase:', e instanceof Error ? e.message : e)
