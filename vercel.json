@@ -9,8 +9,6 @@
     { "source": "/checklist-vuelo-perro.pdf", "destination": "/perro.html", "permanent": true },
     { "source": "/verificador-perro.html", "destination": "/perro.html", "permanent": true },
     { "source": "/verificador-perro", "destination": "/perro.html", "permanent": true },
-    { "source": "/gratis.html", "destination": "/perro.html", "permanent": true },
-    { "source": "/gratis", "destination": "/perro.html", "permanent": true },
     { "source": "/kit-gratis-perro.pdf", "destination": "/perro.html", "permanent": true },
 
     { "source": "/checklist-viaje.html", "destination": "/turismo.html", "permanent": true },
