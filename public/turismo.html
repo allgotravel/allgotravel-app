@@ -323,6 +323,21 @@ document.addEventListener('DOMContentLoaded', function(){
 .trustline{font-size:.84rem;line-height:1.45;margin:8px 0 0;opacity:.92}
 @media(max-width:800px){.vs2{grid-template-columns:1fr}}
 </style>
+<style>
+/* carrusel "vistazo": flechas, puntos y ampliar al tocar */
+.peek .shots{position:relative;scrollbar-width:thin}
+.car-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px auto 0}
+.car-nav[hidden]{display:none}
+.car-arrow{width:46px;height:46px;border-radius:50%;border:2px solid #0E7C86;background:#fff;color:#0A4F57;font-size:1.7rem;line-height:1;font-weight:800;cursor:pointer;display:grid;place-items:center;padding:0 0 4px}
+.car-arrow:disabled{opacity:.35;cursor:default}
+.car-dots{display:flex;gap:8px}
+.car-dot{width:11px;height:11px;border-radius:50%;border:0;background:#b8cbcd;padding:0;cursor:pointer}
+.car-dot.on{background:#0E7C86;transform:scale(1.25)}
+.peek figure{cursor:zoom-in}
+.lbx{position:fixed;inset:0;z-index:2000;background:rgba(10,20,24,.92);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lbx img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:8px;background:#fff}
+.lbx button{position:absolute;top:12px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#111;font-size:1.6rem;font-weight:800;cursor:pointer}
+</style>
 </head>
 <body>
 
@@ -477,7 +492,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <section class="peek">
   <div class="wrap">
     <h2 style="text-align:center">Un vistazo por dentro</h2>
-    <p class="lead" style="margin:0 auto;text-align:center">Páginas reales de la guía. Desliza para ver más →</p>
+    <p class="lead" style="margin:0 auto;text-align:center">Páginas reales de la guía. Usa las flechas o desliza. Toca una imagen para verla en grande.</p>
     <div class="shots">
       <figure><a href="/img/turismo-guiones.webp" target="_blank" rel="noopener"><img src="/img/turismo-guiones.webp" width="700" height="656" loading="lazy" decoding="async" alt="Página Guiones listos para pedir de la guía, con mensajes para reservar, pedir la cabina y una necesidad sensorial"></a><figcaption>Guiones listos para pedir (capítulo de cruceros)</figcaption></figure>
       <figure><a href="/img/turismo-tarjetas.webp" target="_blank" rel="noopener"><img src="/img/turismo-tarjetas.webp" width="700" height="1624" loading="lazy" decoding="async" alt="Tarjeta de comunicación accesible y tarjeta médica de viaje de la guía, en blanco para completar"></a><figcaption>Anexo 2 · Tarjeta de comunicación y tarjeta médica</figcaption></figure>
@@ -684,5 +699,42 @@ document.addEventListener('click', function (e) {
 }, true);
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>
+(function(){
+  function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt)e.textContent=txt;return e}
+  function build(s){
+    var items=[].slice.call(s.children); if(items.length<2) return;
+    var nav=el('div','car-nav'); nav.hidden=true;
+    var prev=el('button','car-arrow','‹'); prev.type='button'; prev.setAttribute('aria-label','Anterior');
+    var next=el('button','car-arrow','›'); next.type='button'; next.setAttribute('aria-label','Siguiente');
+    var dots=el('div','car-dots'), ds=[];
+    items.forEach(function(_,i){var d=el('button','car-dot'); d.type='button'; d.setAttribute('aria-label','Lámina '+(i+1)); d.onclick=function(){go(i)}; dots.appendChild(d); ds.push(d)});
+    nav.appendChild(prev); nav.appendChild(dots); nav.appendChild(next);
+    s.parentNode.insertBefore(nav,s.nextSibling);
+    function cur(){var best=0,bd=1e9; items.forEach(function(it,i){var d=Math.abs(it.offsetLeft-s.scrollLeft); if(d<bd){bd=d;best=i}}); if(s.scrollLeft+s.clientWidth>=s.scrollWidth-4) best=items.length-1; return best}
+    function go(i){i=Math.max(0,Math.min(items.length-1,i)); s.scrollTo({left:items[i].offsetLeft-items[0].offsetLeft,behavior:'smooth'})}
+    function upd(){var c=cur(); ds.forEach(function(d,i){d.classList.toggle('on',i===c)}); prev.disabled=c===0; next.disabled=c===items.length-1; nav.hidden=!(s.scrollWidth>s.clientWidth+8)}
+    prev.onclick=function(){go(cur()-1)}; next.onclick=function(){go(cur()+1)};
+    s.addEventListener('scroll',function(){window.requestAnimationFrame(upd)},{passive:true});
+    window.addEventListener('resize',upd); window.addEventListener('load',upd); upd();
+  }
+  function lightbox(src,alt){
+    var o=el('div','lbx'); o.setAttribute('role','dialog'); o.setAttribute('aria-label','Imagen ampliada');
+    var i=el('img'); i.src=src; i.alt=alt||''; var x=el('button','', '×'); x.type='button'; x.setAttribute('aria-label','Cerrar');
+    function close(){document.removeEventListener('keydown',k); o.remove()}
+    function k(e){if(e.key==='Escape')close()}
+    o.onclick=close; document.addEventListener('keydown',k); o.appendChild(i); o.appendChild(x); document.body.appendChild(o);
+  }
+  function init(){
+    document.querySelectorAll('.peek .shots').forEach(build);
+    document.addEventListener('click',function(e){
+      var f=e.target.closest&&e.target.closest('.peek figure'); if(!f) return;
+      var img=f.querySelector('img'); if(!img) return;
+      e.preventDefault(); lightbox(img.currentSrc||img.src,img.alt);
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
 </body>
 </html>
