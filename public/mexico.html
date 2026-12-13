@@ -339,6 +339,11 @@ var HOTMART_MEXICO_URL = 'https://pay.hotmart.com/T107935222A';
 .lbx img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:8px;background:#fff}
 .lbx button{position:absolute;top:12px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#111;font-size:1.6rem;font-weight:800;cursor:pointer}
 </style>
+<style>
+.calgrid figure{position:relative}
+.peek figure:has(.pv){cursor:default}
+.blurtag{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:78%;text-align:center;background:#0B1F3A;color:#fff;font-weight:800;font-size:.84rem;line-height:1.3;padding:9px 14px;border-radius:999px}
+</style>
 </head>
 <body>
 
@@ -454,11 +459,11 @@ var HOTMART_MEXICO_URL = 'https://pay.hotmart.com/T107935222A';
   <h2>Tu calendario de ida y regreso</h2>
   <p class="lead">Fechas reales para saber qué día vas a cada veterinario, y una página para llenar con las fechas de tu viaje.</p>
   <div class="calgrid">
-   <figure><img src="/img/mexico/calendario-ida.jpg" width="820" height="1162" loading="lazy" alt="Página del calendario de ida: qué día ir al veterinario en EE. UU. según la fecha de llegada a México"><figcaption>🗓️ Ida: ¿qué día voy al veterinario?</figcaption></figure>
-   <figure><img src="/img/mexico/calendario-regreso.jpg" width="820" height="1162" loading="lazy" alt="Página del calendario de regreso: qué día ir al veterinario en México según la fecha de regreso"><figcaption>🏠 Regreso: el veterinario en México</figcaption></figure>
-   <figure><img src="/img/mexico/calendario-para-llenar.jpg" width="820" height="1162" loading="lazy" alt="Página Mi calendario para llenar con las fechas del viaje"><figcaption>✍️ Mi calendario, para llenar</figcaption></figure>
+   <figure><img src="/img/mexico/calendario-ida-vistazo.jpg" width="820" height="1162" loading="lazy" alt="Página del calendario de ida: qué día ir al veterinario en EE. UU. según la fecha de llegada a México"><figcaption>🗓️ Ida: ¿qué día voy al veterinario?</figcaption><span class="blurtag">Vistazo · el contenido completo está en la guía</span></figure>
+   <figure><img src="/img/mexico/calendario-regreso-vistazo.jpg" width="820" height="1162" loading="lazy" alt="Página del calendario de regreso: qué día ir al veterinario en México según la fecha de regreso"><figcaption>🏠 Regreso: el veterinario en México</figcaption><span class="blurtag">Vistazo · el contenido completo está en la guía</span></figure>
+   <figure><img src="/img/mexico/calendario-para-llenar-vistazo.jpg" width="820" height="1162" loading="lazy" alt="Página Mi calendario para llenar con las fechas del viaje"><figcaption>✍️ Mi calendario, para llenar</figcaption><span class="blurtag">Vistazo · el contenido completo está en la guía</span></figure>
   </div>
-  <p class="note">Las fechas de ejemplo son de diciembre de 2026 y enero de 2027. Con la regla de cada página calculas las tuyas para cualquier fecha.</p>
+  <p class="note">Aquí ves los encabezados; las tablas con las fechas completas están en la guía. Las fechas de ejemplo son de diciembre de 2026 y enero de 2027. Con la regla de cada página calculas las tuyas para cualquier fecha.</p>
  </div>
 </section>
 
@@ -716,7 +721,7 @@ document.addEventListener('click', function (e) {
   function init(){
     document.querySelectorAll('.peek .shots').forEach(build);
     document.addEventListener('click',function(e){
-      var f=e.target.closest&&e.target.closest('.peek figure'); if(!f) return;
+      var f=e.target.closest&&e.target.closest('.peek figure'); if(!f) return; if(f.querySelector('.pv')) return;
       var img=f.querySelector('img'); if(!img) return;
       e.preventDefault(); lightbox(img.currentSrc||img.src,img.alt);
     });
