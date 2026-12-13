@@ -652,6 +652,27 @@ document.addEventListener('DOMContentLoaded', function(){
   </div>
 </section>
 
+<section id="optin" style="background:#0f6f77;color:#fff;padding:46px 20px;text-align:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+ <div style="max-width:560px;margin:0 auto;">
+  <h2 style="font-size:1.5rem;margin:0 0 10px;font-weight:800;">💛 ¿Todavía no te decides?</h2>
+  <p style="font-size:1.02rem;opacity:.95;margin:0 0 18px;line-height:1.5;">Déjame tu correo y te mando el enlace de compra de la guía. Sin spam.</p>
+  <form id="optinForm" onsubmit="return sendOptin(event)" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:450px;margin:0 auto;">
+   <input id="optinEmail" type="email" required placeholder="tu@correo.com" style="flex:1;min-width:220px;padding:14px 16px;border:none;border-radius:10px;font-size:1rem;box-sizing:border-box;">
+   <button type="submit" style="background:transparent;color:#fff;border:2px solid #fff;border-radius:10px;padding:12px 22px;font-weight:700;font-size:1rem;cursor:pointer;">Mándame el enlace</button>
+  </form>
+  <div id="optinMsg" style="margin-top:16px;font-weight:800;font-size:1.05rem;display:none;">¡Listo! 🎉 Gracias, te escribiré pronto. 💛</div>
+ </div>
+</section>
+<script>
+function sendOptin(ev){ev.preventDefault();
+ var el=document.getElementById('optinEmail');var e=(el.value||'').trim();
+ if(!e||e.indexOf('@')<0||e.indexOf('.')<0){el.style.outline='2px solid #ffb3b3';return false;}
+ try{fetch('https://ywtkkxpuebwqvmylzwew.supabase.co/rest/v1/leads',{method:'POST',headers:{'apikey':'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl3dGtreHB1ZWJ3cXZteWx6d2V3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI0MjE0MjEsImV4cCI6MjA5Nzk5NzQyMX0.8xGdNeqpGygiA3w8QhCxk3rmKOfkJb4btbbOqCJfDxk','Authorization':'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl3dGtreHB1ZWJ3cXZteWx6d2V3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI0MjE0MjEsImV4cCI6MjA5Nzk5NzQyMX0.8xGdNeqpGygiA3w8QhCxk3rmKOfkJb4btbbOqCJfDxk','Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({email:e,source:'turismo-ebook',meta:{origen:'turismo-page'}})}).catch(function(){});}catch(_){}
+ document.getElementById('optinForm').style.display='none';
+ document.getElementById('optinMsg').style.display='block';
+ return false;}
+</script>
+
 <div class="buybar" id="buybar">
   <b>Turismo Sin Fronteras · $37 · Garantía 7 días</b>
   <a class="btn" href="https://pay.hotmart.com/O106521584H" target="_blank" rel="noopener">QUIERO PREPARAR SU VIAJE — $37</a>
