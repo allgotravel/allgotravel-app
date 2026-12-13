@@ -100,8 +100,13 @@ fbq('init','1402403141746407');fbq('track','PageView');
    iPostal1/USPS aprueben la dirección; con texto se muestra sola.        */
 var POSTAL = '';
 /* ML_FORM_ACTION: formulario incrustado de MailerLite (suscribe directo, sin función).
-   Un formulario por regalo si se quiere un grupo distinto; si falta, usa "default". */
-var ML_FORM_ACTION = { 'default': 'https://assets.mailerlite.com/jsonp/2599249/forms/203435852292949159/subscribe' };
+   Un formulario (grupo) por regalo; viaje y pack usan "default" hasta tener el suyo. */
+var ML_FORM_ACTION = {
+ 'papas': 'https://assets.mailerlite.com/jsonp/2599249/forms/206708621380158514/subscribe',
+ 'mexico': 'https://assets.mailerlite.com/jsonp/2599249/forms/206708672246580233/subscribe',
+ 'perro': 'https://assets.mailerlite.com/jsonp/2599249/forms/206708746219423427/subscribe',
+ 'default': 'https://assets.mailerlite.com/jsonp/2599249/forms/206708746219423427/subscribe'
+};
 var SB_URL = 'https://ywtkkxpuebwqvmylzwew.supabase.co/rest/v1/leads';
 var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl3dGtreHB1ZWJ3cXZteWx6d2V3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI0MjE0MjEsImV4cCI6MjA5Nzk5NzQyMX0.8xGdNeqpGygiA3w8QhCxk3rmKOfkJb4btbbOqCJfDxk';
 /* GIFTS: qué regalo se muestra según ?src=  (links = botones que aparecen al enviar) */
