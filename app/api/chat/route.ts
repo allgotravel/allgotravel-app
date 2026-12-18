@@ -122,6 +122,7 @@ export async function POST(req: NextRequest) {
             system,
             messages: convo,
             usage,
+            model: trial ? 'claude-haiku-4-5' : undefined,
             onText: (t) => {
               assistantText += t
               controller.enqueue(encoder.encode(t))
@@ -142,7 +143,7 @@ export async function POST(req: NextRequest) {
         }
 
         // Registro best-effort antes de cerrar (no debe romper la respuesta).
-        await recordUsageDetails(usageId, { model: MODEL, ...usage, status })
+        await recordUsageDetails(usageId, { model: trial ? 'claude-haiku-4-5' : MODEL, ...usage, status })
         if (assistantText && userId && !trial) {
           try {
             await getAdmin().from('conversations').insert([
