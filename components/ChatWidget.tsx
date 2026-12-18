@@ -217,17 +217,6 @@ export default function ChatWidget({ userId }: ChatWidgetProps) {
     const text = input.trim()
     if (!text || loading) return
 
-    // Sin sesión no se llama a la API: Alli solo responde a cuentas con sesión.
-    if (!userId) {
-      setMessages(prev => [
-        ...prev,
-        { role: 'user', content: text, ts: new Date().toISOString() },
-        { role: 'assistant', content: en ? 'Log in to talk to Alli, your AI assistant.' : 'Inicia sesión para hablar con Alli, tu asistente con IA.', ts: new Date().toISOString() },
-      ])
-      setInput('')
-      return
-    }
-
     const userMsg: Message = { role: 'user', content: text, ts: new Date().toISOString() }
     const nextMessages = [...messages, userMsg]
     setMessages(nextMessages)
@@ -252,7 +241,12 @@ export default function ChatWidget({ userId }: ChatWidgetProps) {
       if (res.status === 401 || res.status === 403 || res.status === 429) {
         const body = (await res.json().catch(() => ({}))) as { error?: string; tier?: string; resets_at?: string }
         let note: string
-        if (res.status === 401) {
+        if (body.error === 'trial_over') {
+          note = en
+            ? "You've used your 2 free questions. Join AllGo Travel App to keep talking to Alli:"
+            : 'Ya usaste tus 2 preguntas gratis. Hazte parte de AllGo Travel App para seguir hablando con Ali:'
+          setGate(true)
+        } else if (res.status === 401) {
           note = en ? 'Log in to talk to Alli, your AI assistant.' : 'Inicia sesión para hablar con Alli, tu asistente con IA.'
         } else if (body.error === 'monthly_cap') {
           // Tope de gasto del mes: se renueva el día 1. Sin acceso de pago, se muestran los planes del app.
