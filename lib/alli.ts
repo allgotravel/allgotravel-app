@@ -441,6 +441,7 @@ export async function runAlli(opts: {
   onText?: (text: string) => void
   onTool?: (name: string, input: unknown) => void
   usage?: AlliUsage
+  model?: string
 }): Promise<{ text: string; usage: AlliUsage }> {
   const { anthropic, system, onText, onTool } = opts
   const convo = [...opts.messages]
@@ -450,7 +451,7 @@ export async function runAlli(opts: {
   // Límite de seguridad para no ciclar indefinidamente.
   for (let turno = 0; turno < 5; turno++) {
     const stream = anthropic.messages.stream({
-      model: MODEL,
+      model: opts.model ?? MODEL,
       max_tokens: 1000,
       temperature: 0.3,
       system,

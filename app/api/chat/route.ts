@@ -5,6 +5,7 @@ import { MODEL, STATIC_SYSTEM, buildUserContext, runAlli, type AlliUsage, type C
 import { getSessionUser, checkRateLimitWithId, recordUsageDetails } from '@/lib/apiGuard'
 import { createSupabaseServer } from '@/lib/supabase-server'
 import { hasPaidAccess } from '@/lib/access'
+import { ALI_TRIAL_MAX, ALI_TRIAL_COOKIE, readCookieCount, cookieValue, ipKey, ipCount, bumpIp } from '@/lib/aliTrial'
 import { ALLI_FREE_ACCESS, ALLI_MONTHLY_CAP_USD, monthWindow, monthlySpendUSD, type SpendTier } from '@/lib/alliSpend'
 
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
@@ -25,12 +26,9 @@ const MAX_CHARS = 2000
 
 export async function POST(req: NextRequest) {
   try {
-    // Solo con sesión. El usuario sale SIEMPRE de la sesión del servidor, nunca del body.
+    // Con sesión y acceso de pago: Alli completa. Sin sesión o sin pago: prueba gratis de 2 preguntas.
     const user = await getSessionUser()
-    if (!user) {
-      return NextResponse.json({ error: 'auth_required' }, { status: 401 })
-    }
-    const userId = user.id
+    const userId = user?.id ?? null
 
     const { messages, conversationId, locale = 'es' } = await req.json()
 
@@ -41,23 +39,35 @@ export async function POST(req: NextRequest) {
     // Perfil y documentos con el cliente del propio usuario (RLS: solo ve lo suyo),
     // y solo las columnas que hacen falta.
     const supabase = await createSupabaseServer()
-    const { data: profileData } = await supabase
-      .from('profiles')
-      .select('full_name, disability_types, service_dog, preferred_language, primary_language, subscription_status, subscription_expires_at')
-      .eq('id', userId)
-      .maybeSingle()
+    const { data: profileData } = userId
+      ? await supabase
+          .from('profiles')
+          .select('full_name, disability_types, service_dog, preferred_language, primary_language, subscription_status, subscription_expires_at')
+          .eq('id', userId)
+          .maybeSingle()
+      : { data: null }
     const profile = profileData as (ContextProfile & { subscription_status?: string; subscription_expires_at?: string | null }) | null
 
     // Acceso de pago: suscripción activa y no vencida (incluye el bono de 30 días por guía).
     const isDev = process.env.NODE_ENV === 'development'
     const tier: SpendTier = hasPaidAccess(profile) ? 'paid' : 'free'
-    if (!ALLI_FREE_ACCESS && !isDev && tier === 'free') {
-      return NextResponse.json({ error: 'membership_required' }, { status: 403 })
+    const trial = !userId || (!ALLI_FREE_ACCESS && !isDev && tier === 'free')
+    let trialSetCookie: string | null = null
+    if (trial) {
+      const fwd = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || req.headers.get('x-real-ip') || 'unknown'
+      const key = ipKey(fwd)
+      const c = readCookieCount(req.cookies.get(ALI_TRIAL_COOKIE)?.value)
+      const used = Math.max(c.count, await ipCount(key))
+      if (used >= ALI_TRIAL_MAX) {
+        return NextResponse.json({ error: 'trial_over', max: ALI_TRIAL_MAX }, { status: 403 })
+      }
+      await bumpIp(key, used + 1)
+      trialSetCookie = `${ALI_TRIAL_COOKIE}=${cookieValue(c.id, used + 1)}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax`
     }
 
     // Tope de gasto de IA del mes (estimado con los tokens registrados en api_usage).
-    const spent = await monthlySpendUSD(userId, 'chat')
-    if (spent !== null && spent >= ALLI_MONTHLY_CAP_USD[tier]) {
+    const spent = userId && !trial ? await monthlySpendUSD(userId, 'chat') : null
+    if (userId && !trial && spent !== null && spent >= ALLI_MONTHLY_CAP_USD[tier]) {
       return NextResponse.json(
         { error: 'monthly_cap', tier, resets_at: monthWindow().next.toISOString() },
         { status: 429 },
@@ -65,23 +75,24 @@ export async function POST(req: NextRequest) {
     }
 
     // Límite por persona: 30 preguntas por hora. Cada pregunta queda registrada en api_usage.
-    const { allowed, usageId } = await checkRateLimitWithId(userId, 'chat', 30, 60 * 60 * 1000)
+    const { allowed, usageId } = userId && !trial
+      ? await checkRateLimitWithId(userId, 'chat', 30, 60 * 60 * 1000)
+      : { allowed: true, usageId: null }
     if (!allowed) {
       return NextResponse.json({ error: 'rate_limited' }, { status: 429 })
     }
 
     // Documentos: solo tipo, dueño (persona/perro) y fecha de vencimiento.
-    const { data: docsData } = await supabase
-      .from('documents')
-      .select('owner, doc_type, expiry_date')
-      .eq('user_id', userId)
+    const { data: docsData } = userId && !trial
+      ? await supabase.from('documents').select('owner, doc_type, expiry_date').eq('user_id', userId)
+      : { data: null }
     const docs = (docsData ?? []) as ContextDoc[]
 
     const hoy = new Date().toISOString().slice(0, 10)
     // Parte fija cacheada (instrucciones + conocimiento) y parte variable (fecha + contexto).
     const system: Anthropic.TextBlockParam[] = [
       { type: 'text', text: STATIC_SYSTEM, cache_control: { type: 'ephemeral' } },
-      { type: 'text', text: `Fecha de hoy: ${hoy}.\n\n${buildUserContext(profile, docs, locale)}` },
+      { type: 'text', text: `Fecha de hoy: ${hoy}.\n\n${buildUserContext(trial ? null : profile, docs, locale)}` },
     ]
 
     // Historial de la conversación en formato de la API (recortado).
@@ -111,6 +122,7 @@ export async function POST(req: NextRequest) {
             system,
             messages: convo,
             usage,
+            model: trial ? 'claude-haiku-4-5' : undefined,
             onText: (t) => {
               assistantText += t
               controller.enqueue(encoder.encode(t))
@@ -131,8 +143,8 @@ export async function POST(req: NextRequest) {
         }
 
         // Registro best-effort antes de cerrar (no debe romper la respuesta).
-        await recordUsageDetails(usageId, { model: MODEL, ...usage, status })
-        if (assistantText) {
+        await recordUsageDetails(usageId, { model: trial ? 'claude-haiku-4-5' : MODEL, ...usage, status })
+        if (assistantText && userId && !trial) {
           try {
             await getAdmin().from('conversations').insert([
               { user_id: userId, role: 'user', content: messages[messages.length - 1]?.content ?? '' },
@@ -151,6 +163,7 @@ export async function POST(req: NextRequest) {
         'Content-Type': 'text/plain; charset=utf-8',
         'Transfer-Encoding': 'chunked',
         'X-Conversation-Id': conversationId ?? '',
+        ...(trialSetCookie ? { 'Set-Cookie': trialSetCookie } : {}),
       },
     })
   } catch (err) {
