@@ -28,9 +28,9 @@ async function main() {
     for (const k of ['checkout_phone', 'document']) assert.ok(!(k in n))
   })
 
-  await test('los 6 productos de guías; el Club y otros IDs no son guías', () => {
-    assert.deepEqual([8150917, 8020788, 8605596, 8335262, 8374052, 8681979].map(id => guideProduct(id)?.group),
-      ['Compradores · Perro', 'Compradores · Turismo', 'Compradores · Pack', 'Compradores · Kit', 'Compradores · Kit', 'Compradores · México'])
+  await test('los 7 productos de guías; el Club y otros IDs no son guías', () => {
+    assert.deepEqual([8150917, 8020788, 8605596, 8335262, 8374052, 8681979, 9232134].map(id => guideProduct(id)?.group),
+      ['Compradores · Perro', 'Compradores · Turismo', 'Compradores · Pack', 'Compradores · Kit', 'Compradores · Kit', 'Compradores · México', 'Compradores · Apoyo emocional'])
     assert.equal(guideProduct(1234), undefined)
     assert.equal(guideProduct(undefined), undefined)
   })

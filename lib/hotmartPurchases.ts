@@ -2,7 +2,7 @@
 // Lo usa app/api/webhooks/hotmart/route.ts. No toca la membresía del Club.
 // Sin imports con alias "@/" para poder probarlo fuera de Next (lib/hotmartPurchases.test.ts).
 
-export type ProductKey = 'perro' | 'turismo' | 'pack' | 'kit' | 'kit_silla' | 'mexico'
+export type ProductKey = 'perro' | 'turismo' | 'pack' | 'kit' | 'kit_silla' | 'mexico' | 'apoyo'
 
 // IDs de producto de Hotmart -> producto y grupo de MailerLite (los grupos ya existen)
 export const GUIDE_PRODUCTS: Record<string, { key: ProductKey; group: string; groupId: string }> = {
@@ -12,6 +12,7 @@ export const GUIDE_PRODUCTS: Record<string, { key: ProductKey; group: string; gr
   '8335262': { key: 'kit', group: 'Compradores · Kit', groupId: '200797009951590302' },
   '8374052': { key: 'kit_silla', group: 'Compradores · Kit', groupId: '200797009951590302' },
   '8681979': { key: 'mexico', group: 'Compradores · México', groupId: '200797006221804568' },
+  '9232134': { key: 'apoyo', group: 'Compradores · Apoyo emocional', groupId: '208230822637995697' },
 }
 
 export function guideProduct(productId: unknown) {
