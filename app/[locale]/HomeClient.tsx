@@ -12,6 +12,7 @@ const GUIDE = {
   turismo: '/turismo.html?src=home',
   pack: '/perro.html?src=home-pack#pack',
   mexico: '/mexico.html?src=home',
+  apoyo: '/apoyo.html?src=home',
 }
 
 // ── Named testimonials ──
@@ -204,6 +205,22 @@ export default function HomeClient() {
               <div className="gnewrow">
                 <div className="price">$17</div>
                 <a className="btn btn-primary gbtn" href={GUIDE.mexico}>{t('h3MxCta')}</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        {/* Apoyo emocional → /apoyo.html (la guía está solo en español) */}
+        <div className="wrap reveal">
+          <article className="prodcard gnew">
+            <a className="ph" href={GUIDE.apoyo}><span aria-hidden="true" style={{fontSize:'4.5rem'}}>💙🐶</span></a>
+            <div className="bd">
+              <span className="tag gnewtag">{t('h3ApBadge')}</span>
+              <h3>{t('h3ApName')}</h3>
+              <p className="gsys">{t('h3ApLine')}</p>
+              <span className="prodsub">{t('h3ApLang')}</span>
+              <div className="gnewrow">
+                <div className="price">$27</div>
+                <a className="btn btn-primary gbtn" href={GUIDE.apoyo}>{t('h3ApCta')}</a>
               </div>
             </div>
           </article>
