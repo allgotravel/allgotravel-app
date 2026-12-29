@@ -427,6 +427,47 @@ document.addEventListener('DOMContentLoaded', function(){
 
 <section class="midcta"><div class="wrap"><a class="btn" href="https://pay.hotmart.com/O106521584H" target="_blank" rel="noopener">QUIERO PREPARAR SU VIAJE — $37</a><p class="guar">🛡️ Garantía de 7 días sobre el contenido de la guía · Revisado: septiembre 2026</p></div></section>
 <!-- TODO LO QUE INCLUYE -->
+<!-- Para quién SÍ / Para quién NO (dic-2026) -->
+<style>
+ .fit2{background:var(--tealL)}
+ .fit2 h2{text-align:center;margin-bottom:22px}
+ .fit2 .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:900px;margin:0 auto}
+ .fit2 .col{background:#fff;border-radius:16px;padding:22px 20px;box-shadow:0 8px 26px rgba(14,124,134,.08)}
+ .fit2 .col.no{border-top:5px solid #C9D3D5}
+ .fit2 .col.si{border-top:5px solid var(--buy)}
+ .fit2 h3{font-size:1.2rem;margin-bottom:14px}
+ .fit2 ul{list-style:none;display:grid;gap:12px}
+ .fit2 li{position:relative;padding-left:30px;font-size:1rem;line-height:1.5}
+ .fit2 li:before{position:absolute;left:0;top:0;font-weight:800}
+ .fit2 .no li:before{content:"✕";color:var(--grey)}
+ .fit2 .si li:before{content:"✓";color:#C77F00}
+ @media(max-width:800px){ .fit2 .cols{grid-template-columns:1fr} }
+</style>
+<section class="fit2" id="para-quien">
+ <div class="wrap">
+  <h2>¿Es para ti? Mira antes de decidir 😊</h2>
+  <div class="cols">
+   <div class="col si">
+    <h3>Es para ti si…</h3>
+    <ul>
+     <li>Organizas el viaje de tu mamá, tu papá o de un familiar con movilidad reducida o alguna necesidad especial.</li>
+     <li>Quieres saber qué pedir, cuándo pedirlo y qué confirmar antes de salir de casa.</li>
+     <li>Prefieres guiones y checklists listos para usar, en español, paso a paso.</li>
+     <li>Quieres un plan B por si la asistencia no sale como esperabas.</li>
+    </ul>
+   </div>
+   <div class="col no">
+    <h3>No es para ti si…</h3>
+    <ul>
+     <li>Buscas que alguien reserve o haga los trámites por ti: es una guía, tú haces los pasos y ella te lleva de la mano.</li>
+     <li>Esperas una promesa de que la aerolínea o el hotel darán cierto servicio: la guía te prepara, pero la decisión final es de cada empresa.</li>
+     <li>Necesitas consejo médico o legal personalizado: es material educativo, no sustituye a un profesional.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section class="price">
   <div class="wrap">
     <h2>Lo que recibes</h2>
