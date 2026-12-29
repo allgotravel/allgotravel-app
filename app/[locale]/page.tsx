@@ -120,7 +120,7 @@ const jsonLd = {
     },
     {
       '@type': 'Product',
-      name: 'Pack Viajero Completo — las 2 guías de AllGo Travel App',
+      name: 'Pack Viajero Completo — Guía Perro de Servicio + Guía Turismo + Kit del Viajero + bonos',
       description: 'Viaja con tu Perro de Servicio (español e inglés) y Turismo Sin Fronteras (en español) en un solo pago.',
       image: `${SITE}/og/og-home.jpg`,
       url: `${SITE}/perro.html#pack`,
